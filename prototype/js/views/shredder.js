@@ -102,7 +102,7 @@ export function renderShredder(state) {
 
           <div class="evidence-box" style="border-left-color:var(--color-brand-teal);">
             <div style="font-size:0.75rem; font-weight:700; text-transform:uppercase; color:var(--color-brand-teal); margin-bottom:0.3rem;">
-              Tham chiếu Luật Đấu thầu 22/2023 &amp; NĐ 24/2024
+              Tham chiếu Luật 22/2023 · NĐ 24/2024 · Phụ lục 10 TT 22/2024/TT-BKHĐT
             </div>
             <div>${selected.legalRef}</div>
           </div>

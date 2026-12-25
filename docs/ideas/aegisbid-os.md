@@ -1,7 +1,8 @@
 # AegisBid OS — Hệ điều hành Đấu thầu Có Chủ quyền & Kiểm toán Phản biện AI
 
-> **Tagline (VN):** *Săn đúng gói thầu · Bóc sạch bẫy hồ sơ · Giả lập Tổ Chấm thầu trước khi nộp — 100% Có Chủ quyền Dữ liệu.*  
+> **Tagline (VN):** *Sàng lọc đúng gói thầu · Bóc sạch bẫy Phụ lục 10 TT 22/2024 · Giả lập Tổ Chấm thầu trước khi nộp — 100% Có Chủ quyền Dữ liệu.*  
 > **Tagline (EN):** *Sovereign Bidding Intelligence & Adversarial Tender Audit OS for Vietnamese Enterprises.*  
+> **Đội thi:** **Hustler** — Thái Trọng Đăng *(Leader)* · Vi Tuấn Khoa · Lê Huỳnh Tấn Vũ  
 > **Cuộc thi:** VNPT AI Hackathon 2026 – *Sovereign Intelligence, NOW!*  
 > **Hạng mục:** Track 1 (*The Dreamer*) · **Chủ đề:** 06 (AI Đấu thầu Doanh nghiệp — Giải thưởng riêng G-AsiaPacific)
 
@@ -18,12 +19,16 @@
 
 ---
 
-## 2. Recommended Direction — Kiến trúc 4 Module Lõi & 5 Tài nguyên VNPT AI
+## 2. Recommended Direction — Kiến trúc 4 Module Lõi (v2.0 Hợp nhất) & 5 Tài nguyên VNPT AI
 
-1. **Sovereign Capability Vault (`SmartReader` + `VNPT eKYC`):** Số hóa & xác thực kho năng lực nội bộ (Pháp lý, BCTC, Hợp đồng tương tự & biên bản nghiệm thu, Nhân sự chủ chốt & lịch huy động, Datasheet giải pháp CNTT/Cloud). Triển khai 100% trong **VNPT Cloud** (ISO 27001, ATTT cấp độ 3) hoặc **AWS Private VPC** (G-AsiaPacific), ẩn danh PII theo **Nghị định 13/2023/NĐ-CP**.
-2. **E-HSMT Deep Shredder & Trap Radar (`SmartReader` + `SmartBot nâng cao` RAG Luật 22/2023 & NĐ 24/2024):** Xé PDF/scan thành Compliance Matrix (Tiên quyết vs Chấm điểm), phát hiện điều khoản rủi ro hạn chế cạnh tranh → 1-click sinh **Công văn đề nghị làm rõ E-HSMT**, chấm **Go/No-Go Fit Score** trong 60 giây.
-3. **Citation-Locked Auto-Drafting & Voice War-Room (`SmartBot nâng cao` + `SmartVoice`):** Tự động soạn Bảng Đáp ứng Kỹ thuật & nháp E-HSDT gắn thẻ nguồn `[Source: File#Page]` chống bịa thông số (thiếu chứng từ lập tức khóa cờ `[MISSING EVIDENCE]`); ghi âm/tóm tắt họp Go/No-Go qua `SmartVoice` đẩy thẳng action items vào Compliance Matrix.
-4. **Adversarial 3-Agent Tender Simulator & Role-Adaptive UI (`Hybrid Deterministic Rule Engine + LLM` + `SmartUX` SDK):** Giả lập Tổ Chuyên gia chấm thầu 3 góc nhìn (Pháp lý & Bảo lãnh / Năng lực & Xung đột lịch nhân sự / Kỹ thuật & Citation Audit) → trả **Bid Survival Score** & danh sách lỗi loại trực tiếp trước khi nộp; giao diện tự thích ứng theo 3 vai trò (*Giám đốc kinh doanh / SA-Bid Manager / Pháp chế*).
+1. **Sovereign Capability Vault (`SmartReader` + `VNPT eKYC` cho chuyên gia/liên danh):** Số hóa kho năng lực nội bộ (Pháp lý, BCTC, Hợp đồng tương tự & biên bản nghiệm thu, Nhân sự chủ chốt & lịch huy động, Datasheet CNTT/Cloud); `VNPT eKYC` xác thực chuyên gia thuê ngoài & nhân sự đối tác liên danh (chống giả mạo/mượn tên), ẩn danh PII theo **Nghị định 13/2023/NĐ-CP**.
+2. **Batch Opportunity Triage, E-HSMT Shredder & Trap Radar (`SmartReader` + `SmartBot nâng cao` RAG Luật 22/2023, NĐ 24/2024 & Phụ lục 10 TT 22/2024/TT-BKHĐT):** Nạp hàng loạt 5–10 E-HSMT/RFP xếp hạng Go/No-Go + Gap Analysis trong <2 phút; xé PDF/scan thành Compliance Matrix; phát hiện tiêu chí hạn chế cạnh tranh (bị coi là vô hiệu theo Khoản 4 Điều 44 Luật 22/2023) → 1-click sinh **Công văn đề nghị làm rõ E-HSMT**.
+3. **Citation-Locked Auto-Drafting & Voice War-Room (`SmartBot nâng cao` + `SmartVoice`):** Tự động soạn Bảng Đáp ứng Kỹ thuật & nháp E-HSDT gắn thẻ nguồn `[Source: File#Page]` chống bịa thông số (thiếu chứng từ lập tức khóa cờ `[MISSING EVIDENCE]`); ghi âm/tóm tắt họp Go/No-Go qua `SmartVoice` đẩy thẳng action items vào Compliance Matrix + Audio Brief 90s cho lãnh đạo.
+4. **Adversarial 3-Agent Tender Simulator & Role-Adaptive UI (`Hybrid Deterministic Rule Engine + LLM` + `SmartUX` SDK):** Giả lập Tổ Chuyên gia chấm thầu 3 góc nhìn — Agent 1 kiểm toán **Webform↔PDF, ngày bảo lãnh, ngưỡng 20 triệu & tính đồng nhất bảo lãnh liên danh**; Agent 2 bắt xung đột **"nhân sự đeo nhiều tròng"** + xác thực eKYC chuyên gia; Agent 3 kiểm tra kỹ thuật & Citation Lock → nâng **Bid Survival Score (`68% → 97%`)**. Giao diện thích ứng 3 vai trò qua `SmartUX` SDK (hành vi + RBAC).
+
+### Phân tầng Ưu tiên Sprint 4 ngày Vòng 2 (29/12/2026 – 02/01/2027)
+- **P0 (Bắt buộc live 100%):** `VNPT SmartReader` + `VNPT SmartBot nâng cao` + `Batch Opportunity Triage` + `Deterministic Rule Engine (Webform↔PDF, bảo lãnh, trùng lịch)` + `Adversarial 3-Agent Simulator`.
+- **P1 (Tích hợp tăng cường có fallback an toàn):** `VNPT SmartVoice`, `VNPT eKYC` (chuyên gia thuê ngoài/liên danh), `VNPT SmartUX SDK`.
 
 ---
 

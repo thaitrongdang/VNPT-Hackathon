@@ -104,7 +104,7 @@ def build_sheet1_tam(wb):
     style_banner(
         ws, 7,
         "AEGISBID OS — MÔ HÌNH QUY MÔ THỊ TRƯỜNG (TAM – SAM – SOM) & LỘ TRÌNH DOANH THU 3 NĂM",
-        "VNPT AI Hackathon 2026 | Chủ đề 06 (Track 1) | Đơn vị tiền tệ: Triệu VNĐ (trừ khi ghi chú khác) | Mọi ô tính toán sử dụng công thức động"
+        "Đội thi Hustler (Thái Trọng Đăng, Vi Tuấn Khoa, Lê Huỳnh Tấn Vũ) | VNPT AI Hackathon 2026 | Chủ đề 06 | Công thức động 100%"
     )
 
     # Context macro data
@@ -253,22 +253,22 @@ def build_sheet2_roi(wb):
     style_table_header(ws, 5, ["Chỉ số Vận hành / Tài chính", "Trước AegisBid OS", "Với AegisBid OS (Mục tiêu)", "Kịch bản Thận trọng", "Đơn vị", "Cơ sở giả định"])
 
     roi_rows = [
-        ("Số gói thầu tham gia / tháng", 4, 10, 6, "#,##0", "Đề bài 06: Tăng 1,5x–2,5x cơ hội mà không tăng nhân sự"),
-        ("Số gói thầu tham gia / năm", "=B6*12", "=C6*12", "=D6*12", "#,##0", "Tính tự động theo 12 tháng"),
-        ("Giờ công làm 1 bộ E-HSDT (SA + Bid Mgr + Pháp chế)", 52, 18.2, 26.0, "#,##0.0", "Giảm 50%–65% thời gian (từ ~6,5 ngày xuống ~2,3 ngày)"),
+        ("Số gói thầu tham gia / tháng (xét trần triển khai SME)", 4, 8, 6, "#,##0", "Đề bài 06: Tăng thực tế 1,5x–2,0x (giữ trong trần triển khai & hạn mức bảo lãnh)"),
+        ("Số gói thầu tham gia / năm", "=B6*12", "=C6*12", "=D6*12", "#,##0", "Tính tự động theo 12 tháng (48 -> 72 gói thận trọng / 96 gói mục tiêu)"),
+        ("Giờ công làm 1 bộ E-HSDT (SA + Bid Mgr + Pháp chế)", 52, 20.8, 26.0, "#,##0.0", "Giảm 50%–60% thời gian (từ ~6,5 ngày xuống ~2,6 ngày)"),
         ("Đơn giá giờ công bình quân đội thầu + SA", 0.45, 0.45, 0.45, "#,##0.00", "Triệu VNĐ/giờ (~35–50 Tr/tháng/nhân sự kỹ thuật-thầu)"),
         ("Chi phí nhân công nội bộ / 1 bộ E-HSDT (Tr VNĐ)", "=B8*B9", "=C8*C9", "=D8*D9", "#,##0.0", "Chi phí tự thân doanh nghiệp lập 1 bộ hồ sơ"),
-        ("Tỷ lệ vượt vòng đánh giá Kỹ thuật & Năng lực", 0.62, 0.88, 0.78, "0.0%", "Giảm >50% lỗi loại trực tiếp nhờ Adversarial Audit & Trap Radar"),
-        ("Tỷ lệ thắng thầu tổng thể (Win Rate)", 0.18, 0.24, 0.20, "0.0%", "Tăng +2% (thận trọng) đến +6% (mục tiêu)"),
-        ("Số gói thầu trúng / năm", "=B7*B12", "=C7*C12", "=D7*D12", "#,##0.0", "Số hợp đồng mới tạo ra trên cùng đội ngũ"),
-        ("Giá trị trung bình 1 gói thầu CNTT trúng (Tr VNĐ)", 10000, 10000, 10000, "#,##0", "10 Tỷ VNĐ/gói (gói tầm trung CNTT/Chuyển đổi số)"),
-        ("Biên lợi nhuận ròng dự án CNTT (%)", 0.10, 0.10, 0.10, "0.0%", "Giả định thận trọng 10% lợi nhuận ròng"),
+        ("Tỷ lệ vượt vòng đánh giá Kỹ thuật & Năng lực", 0.62, 0.86, 0.78, "0.0%", "Giảm >50% lỗi loại trực tiếp nhờ Adversarial Audit, Webform↔PDF & Trap Radar"),
+        ("Tỷ lệ thắng thầu tổng thể (Win Rate)", 0.18, 0.22, 0.20, "0.0%", "Tăng thực tế +2% (thận trọng) đến +4% (mục tiêu)"),
+        ("Số gói thầu trúng / năm", "=B7*B12", "=C7*C12", "=D7*D12", "#,##0.0", "Số hợp đồng mới trong giới hạn năng lực triển khai của DN CNTT vừa"),
+        ("Giá trị trung bình 1 gói thầu CNTT SME trúng (Tr VNĐ)", 8000, 8000, 8000, "#,##0", "8 Tỷ VNĐ/gói (giả định thận trọng cho gói CNTT/SI tầm trung)"),
+        ("Biên lợi nhuận ròng dự án CNTT (%)", 0.08, 0.08, 0.08, "0.0%", "Giả định thận trọng 8% lợi nhuận ròng sau thuế & chi phí tài chính"),
         ("Chi phí thuê bao AegisBid OS Pro / năm (Tr VNĐ)", 0, 72.0, 72.0, "#,##0.0", "6 Triệu VNĐ/tháng × 12 tháng"),
         ("Tiết kiệm chi phí nhân công / gói (quy đổi năm, Tr VNĐ)", 0, "=(B10-C10)*B7", "=(B10-D10)*B7", "#,##0.0", "Tiết kiệm trực tiếp trên chính 48 gói thầu nền ban đầu"),
-        ("Lợi nhuận ròng tăng thêm từ gói thắng mới (Tr VNĐ/năm)", 0, "=(C13-B13)*C14*C15*0.15", "=(D13-B13)*D14*D15*0.15", "#,##0.0", "Hệ số quy công AI thận trọng: chỉ tính 15% đóng góp thuộc về phần mềm!"),
+        ("Lợi nhuận ròng tăng thêm từ gói thắng mới (Tr VNĐ/năm)", 0, "=(C13-B13)*C14*C15*0.15", "=(D13-B13)*D14*D15*0.15", "#,##0.0", "Hệ số quy công AI rất chặt: chỉ tính 15% đóng góp thuộc về phần mềm"),
         ("TỔNG GIÁ TRỊ KINH TẾ RÒNG TẠO RA / NĂM (Tr VNĐ)", 0, "=C17+C18-C16", "=D17+D18-D16", "#,##0.0", "Giá trị ròng sau khi trừ 100% phí bản quyền AegisBid OS"),
-        ("ROI Năm đầu (Số lần hoàn vốn)", 0, "=(C17+C18)/C16", "=(D17+D18)/D16", "0.0\"x\"", "Ngay cả kịch bản thận trọng vẫn đạt ROI vượt trội"),
-        ("Thời gian hoàn vốn (Payback Period — Tháng)", 0, "=C16/((C17+C18)/12)", "=D16/((D17+D18)/12)", "0.0\" tháng\"", "Hoàn vốn trong vòng < 1 tháng vận hành"),
+        ("ROI Năm đầu (Số lần hoàn vốn)", 0, "=(C17+C18)/C16", "=(D17+D18)/D16", "0.0\"x\"", "Thận trọng 15,5x · Mục tiêu thực tế 26,0x (đáng tin cậy trước CFO/CBO)"),
+        ("Thời gian hoàn vốn (Payback Period — Tháng)", 0, "=C16/((C17+C18)/12)", "=D16/((D17+D18)/12)", "0.0\" tháng\"", "Hoàn vốn trong vòng 0,5 – 0,8 tháng vận hành"),
     ]
     for i, (label, b, c, d, fmt, note) in enumerate(roi_rows, start=6):
         ws.cell(i, 1, label)
@@ -291,7 +291,7 @@ def build_sheet2_roi(wb):
         ("VNPT SmartReader (OCR + Bóc tách bảng)", 200, 350, "=B25*C25", "=D25*10", "Chỉ OCR các trang scan/bảng phức tạp; text-PDF dùng parser nội bộ"),
         ("VNPT SmartBot Nâng cao (RAG + Drafting + 3-Agent)", 120, 450, "=B26*C26", "=D26*10", "Đơn vị: nghìn token (120K tokens/gói); rule toán/ngày chạy Python 0đ"),
         ("VNPT SmartVoice (War-Room STT 15' + Brief TTS 2')", 17, 1200, "=B27*C27", "=D27*10", "Đơn vị: phút audio xử lý cho mỗi gói thầu"),
-        ("VNPT eKYC (Xác thực CCCD/chứng chỉ nhân sự mới)", 8, 2500, "=B28*C28", "=D28*10", "Chỉ gọi 1 lần khi nạp mới nhân sự vào Vault (tái sử dụng nhiều gói)"),
+        ("VNPT eKYC (Xác thực chuyên gia thuê ngoài / liên danh)", 8, 2500, "=B28*C28", "=D28*10", "Gọi khi xác thực chuyên gia thuê ngoài/đối tác liên danh chống giả chứng chỉ"),
         ("VNPT Cloud / AWS VPC (Compute + Vector DB + Storage)", 1, 25000, "=B29*C29", "=D29*10", "Phân bổ chi phí hạ tầng private container & encrypted storage"),
     ]
     for i, row_d in enumerate(cogs, start=25):
@@ -345,17 +345,17 @@ def build_sheet3_competitive(wb):
 
     features = [
         (1, "Bóc tách E-HSMT tiếng Việt dạng PDF scan & bảng thông số phức tạp (SmartReader OCR)", 1.0, 0.0, 0.5, 0.5, 0.5),
-        (2, "Radar Soi bẫy hạn chế cạnh tranh theo Luật Đấu thầu 22/2023/QH15 & NĐ 24/2024", 1.0, 0.5, 0.0, 0.0, 0.0),
+        (2, "Radar Soi bẫy hạn chế cạnh tranh theo Luật 22/2023 (K3-4 Đ44) & Phụ lục 10 TT 22/2024", 1.0, 0.5, 0.0, 0.0, 0.0),
         (3, "Tự động sinh Công văn Đề nghị Làm rõ E-HSMT đúng thể thức pháp lý Việt Nam", 1.0, 0.0, 0.0, 0.0, 0.5),
-        (4, "Chấm điểm Go/No-Go tự động đối chiếu Kho năng lực nội bộ doanh nghiệp", 1.0, 0.5, 0.5, 1.0, 0.0),
+        (4, "Batch Opportunity Triage & Go/No-Go ngữ nghĩa hàng loạt đối chiếu Kho năng lực", 1.0, 0.5, 0.5, 1.0, 0.0),
         (5, "Soạn thảo E-HSDT & Bảng Đáp ứng Kỹ thuật có Khóa Trích dẫn (Citation Lock 0% bịa)", 1.0, 0.0, 1.0, 0.5, 0.0),
         (6, "Giả lập Tổ Chuyên gia Chấm thầu 3 Agent phản biện (Pháp lý / Năng lực / Kỹ thuật)", 1.0, 0.0, 0.5, 0.0, 0.0),
-        (7, "Deterministic Rule Engine: Kiểm tra ngày bảo lãnh, khung 3–5 năm HĐ & lệch Webform", 1.0, 0.0, 0.0, 0.5, 0.0),
-        (8, "Phát hiện Xung đột Lịch Huy động Nhân sự Chủ chốt đa gói thầu (Cross-Bid Graph)", 1.0, 0.0, 0.0, 0.0, 0.0),
-        (9, "Xác thực giấy tờ nhân sự bằng VNPT eKYC & Ẩn danh PII theo Nghị định 13/2023", 1.0, 0.0, 0.0, 0.0, 0.0),
-        (10, "Voice Bid War-Room (SmartVoice STT/TTS) tự trích Action Items từ họp Go/No-Go", 1.0, 0.0, 0.0, 0.0, 0.5),
-        (11, "Triển khai AI Có Chủ quyền tại Việt Nam (VNPT Cloud ATTT L3 / AWS Private VPC)", 1.0, 1.0, 0.0, 0.0, 0.0),
-        (12, "Giao diện thích ứng theo vai trò Lãnh đạo / SA / Pháp chế (VNPT SmartUX SDK)", 1.0, 0.5, 0.5, 0.5, 0.0),
+        (7, "Deterministic Rule Engine: Webform↔PDF, ngày bảo lãnh, ngưỡng 20Tr & bảo lãnh liên danh", 1.0, 0.0, 0.0, 0.5, 0.0),
+        (8, "Phát hiện Xung đột Lịch Huy động Nhân sự đa gói ('đeo nhiều tròng' — Cross-Bid Graph)", 1.0, 0.0, 0.0, 0.0, 0.0),
+        (9, "Triển khai AI Có Chủ quyền tại Việt Nam (VNPT Cloud ATTT L3 / AWS Private VPC)", 1.0, 1.0, 0.0, 0.0, 0.0),
+        (10, "[Hệ sinh thái] Xác thực chuyên gia thuê ngoài/liên danh VNPT eKYC & ẩn danh NĐ 13/2023", 1.0, 0.0, 0.0, 0.0, 0.0),
+        (11, "[Hệ sinh thái] Voice Bid War-Room & Audio Brief 90s (VNPT SmartVoice STT/TTS)", 1.0, 0.0, 0.0, 0.0, 0.5),
+        (12, "[Hệ sinh thái] Giao diện thích ứng 3 vai trò theo hành vi + RBAC (VNPT SmartUX SDK)", 1.0, 0.5, 0.5, 0.5, 0.0),
     ]
 
     for idx, row_d in enumerate(features, start=5):
@@ -427,6 +427,30 @@ def build_sheet3_competitive(wb):
     ws.cell(r_pass, 3).border = BORDER_CELL
     ws.row_dimensions[r_pass].height = 26
 
+    # Anti-Cherry-Picking Sensitivity Check (Core 9 Pure Bidding Capabilities Only: Rows 5-13)
+    r_sens_hdr = 22
+    style_section(ws, r_sens_hdr, 7, "KIỂM CHỨNG ĐỘ NHẠY CHỐNG CHERRY-PICKING: CHỈ SO SÁNH 9 TÍNH NĂNG LÕI THUẦN ĐẤU THẦU (LOẠI TRỪ eKYC, SmartVoice, SmartUX)")
+    r_c9 = 23
+    ws.cell(r_c9, 2, "Tổng điểm trên 9 tính năng lõi thuần Đấu thầu (Dòng 1–9)")
+    for c_i in range(3, 8):
+        col = get_column_letter(c_i)
+        c = ws.cell(r_c9, c_i, f"=SUM({col}5:{col}13)")
+        c.number_format = "0.0"
+        c.alignment = Alignment(horizontal="center", vertical="center")
+    apply_row_style(ws, r_c9, 7, fill_hex=SLATE_BG, bold=True)
+    ws.row_dimensions[r_c9].height = 24
+
+    r_c9_diff = 24
+    ws.cell(r_c9_diff, 2, "Khác biệt thuần trên 9 tính năng lõi (vẫn vượt xa ngưỡng ≥ 30%!)")
+    ws.cell(r_c9_diff, 3, "Chuẩn (9,0/9)").alignment = Alignment(horizontal="center", vertical="center")
+    for c_i in range(4, 8):
+        col = get_column_letter(c_i)
+        c = ws.cell(r_c9_diff, c_i, f"=($C$23-{col}23)/$C$23")
+        c.number_format = "0.0%"
+        c.alignment = Alignment(horizontal="center", vertical="center")
+    apply_row_style(ws, r_c9_diff, 7, fill_hex=GREEN_BG, bold=True, total=True)
+    ws.row_dimensions[r_c9_diff].height = 26
+
     set_col_widths(ws, [7, 56, 17, 17, 17, 18, 18])
     ws.freeze_panes = "A5"
 
@@ -442,9 +466,9 @@ def build_sheet4_eval(wb):
 
     metrics = [
         ("SmartReader OCR & Table Shredder", "Character Error Rate (CER) & Table Cell F1 trên phụ lục scan", "CER 6–9% / Table F1 ~72%", "CER ≤ 3% / Table F1 ≥ 90%", "CER ≤ 1,5% / Table F1 ≥ 96%", "5 bộ E-HSMT CNTT thật (150+ trang scan bảng thông số)", "So khớp Ground-Truth gán nhãn thủ công + Human 1-click verify"),
-        ("Trap Radar (Legal RAG Luật 22/2023)", "Recall phát hiện điều khoản rủi ro & Precision trích dẫn đúng điều luật", "Recall ~45% (đọc thủ công vội)", "Recall ≥ 85% / Precision ≥ 80%", "Recall ≥ 94% / Precision ≥ 90%", "30 tình huống E-HSMT có cài cắm nhãn hiệu/chứng chỉ (Bộ đề chuẩn)", "Đánh giá đối chứng bởi chuyên gia pháp chế đấu thầu"),
+        ("Trap Radar (Legal RAG TT 22/2024)", "Recall phát hiện điều khoản rủi ro & Precision trích dẫn Phụ lục 10 TT 22/2024", "Recall ~45% (đọc thủ công vội)", "Recall ≥ 85% / Precision ≥ 80%", "Recall ≥ 94% / Precision ≥ 90%", "30 tình huống E-HSMT có cài cắm nhãn hiệu/BHXH/chứng chỉ (Bộ đề chuẩn)", "Đánh giá đối chứng bởi chuyên gia pháp chế đấu thầu"),
         ("Citation-Locked Auto-Drafting", "Unsupported Claim Rate (Tỷ lệ bịa thông số không có nguồn)", "12%–22% (LLM không khóa nguồn)", "< 1,0% (100% claim có thẻ nguồn)", "0,0% (chặn cứng cấp hệ thống)", "100 câu hỏi kỹ thuật CNTT/Cloud (70 có nguồn, 30 thiếu nguồn cố ý)", "Automated Citation Verifier + Abstention Rate test trên 30 câu thiếu nguồn"),
-        ("Deterministic Rule Engine Audit", "Độ chính xác bắt lỗi ngày bảo lãnh, khung 3–5 năm & trùng lịch nhân sự", "Sai sót 15%–25% khi dùng LLM thuần", "100% Precision & 100% Recall", "100% Precision & 100% Recall", "50 test cases biên (ngày bảo lãnh thiếu 1 ngày, HĐ quá 1 ngày, trùng lịch)", "Automated Unit & Property-Based Testing (Pytest)"),
+        ("Deterministic Rule Engine Audit", "Chính xác bắt lỗi Webform↔PDF, ngày bảo lãnh, ngưỡng 20Tr, liên danh & trùng lịch", "Sai sót 15%–25% khi dùng LLM thuần", "100% Precision & 100% Recall", "100% Precision & 100% Recall", "50 test cases biên (lệch Webform↔PDF, thiếu 1 ngày bảo lãnh, trùng lịch)", "Automated Unit & Property-Based Testing (Pytest)"),
         ("SmartVoice Bid War-Room", "Word Error Rate (WER) tiếng Việt chuyên ngành & Action Item Recall", "Ghi chép miệng mất ~40% action", "WER ≤ 10% / Action Recall ≥ 85%", "WER ≤ 6% / Action Recall ≥ 93%", "10 đoạn ghi âm họp Go/No-Go mô phỏng thuật ngữ CNTT & đấu thầu", "JiWER benchmark + đối chiếu danh sách action chuẩn"),
         ("VNPT eKYC & Hiệu năng End-to-End", "Độ chính xác xác thực giấy tờ & Tổng thời gian phân tích 1 E-HSMT 150 trang", "Đọc & lập matrix: 16–24 giờ", "eKYC ≥ 98% · End-to-End ≤ 90 giây", "eKYC ≥ 99,5% · End-to-End ≤ 45 giây", "Load test xử lý đồng thời 10 hồ sơ PDF 150–200 trang", "Locust load benchmark + P95 latency monitoring"),
     ]
@@ -467,7 +491,7 @@ def build_sheet5_risk(wb):
     style_banner(
         ws, 8,
         "MA TRẬN QUẢN TRỊ RỦI RO & TUÂN THỦ PHÁP LÝ (RISK & COMPLIANCE REGISTER)",
-        "Đáp ứng Tiêu chí 6.2 (Vòng 1) & 3.4 (Vòng 2): Luật Đấu thầu 22/2023/QH15, Nghị định 24/2024/NĐ-CP & Nghị định 13/2023/NĐ-CP"
+        "Đáp ứng Tiêu chí 6.2 (Vòng 1) & 3.4 (Vòng 2): Luật 22/2023/QH15, NĐ 24/2024, Thông tư 22/2024/TT-BKHĐT & NĐ 13/2023"
     )
     style_table_header(ws, 4, ["Mã", "Nhóm Rủi ro", "Mô tả Rủi ro Trọng yếu", "Xác suất (1–5)", "Tác động (1–5)", "Điểm Rủi ro Gốc", "Biện pháp Kiểm soát & Phòng ngừa", "Điểm Rủi ro Còn lại"])
 

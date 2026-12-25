@@ -49,9 +49,9 @@ export function renderVault(state) {
       <div class="card-header">
         <div>
           <h2 class="card-title">Nhân sự Chủ chốt &amp; Đồ thị Lịch Huy động (Cross-Bid Conflict Graph)</h2>
-          <div class="card-subtitle">Xác thực giấy tờ/chân dung qua VNPT eKYC · Tự phát hiện xung đột giữa các gói thầu đang chạy</div>
+          <div class="card-subtitle">VNPT eKYC xác thực giấy tờ chuyên gia thuê ngoài &amp; đối tác liên danh (chống giả mạo/mượn tên) · Tự phát hiện xung đột đa gói</div>
         </div>
-        <span class="badge badge-teal">VNPT eKYC Verified</span>
+        <span class="badge badge-teal">VNPT eKYC · Chuyên gia/Liên danh</span>
       </div>
       <div class="table-wrap">
         <table class="data-table">

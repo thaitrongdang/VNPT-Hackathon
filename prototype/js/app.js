@@ -1,4 +1,5 @@
-import { AUDIT_RED_FLAGS, CLARIFICATION_LETTER_TEMPLATE, REQUIREMENTS } from './data.js';
+import { AUDIT_RED_FLAGS, BATCH_OPPORTUNITIES, CLARIFICATION_LETTER_TEMPLATE, REQUIREMENTS } from './data.js';
+import { renderTriage } from './views/triage.js';
 import { renderOverview } from './views/overview.js';
 import { renderShredder } from './views/shredder.js';
 import { renderDrafting } from './views/drafting.js';
@@ -74,6 +75,7 @@ function updateNavBadges() {
 function render() {
   updateNavBadges();
   const views = {
+    triage: renderTriage,
     overview: renderOverview,
     shredder: renderShredder,
     drafting: renderDrafting,
@@ -133,7 +135,18 @@ appContent.addEventListener('click', e => {
   const action = actionBtn.dataset.action;
 
   if (action === 'go-audit') { state.view = 'audit'; render(); }
+  else if (action === 'go-overview') { state.view = 'overview'; render(); }
   else if (action === 'go-drafting') { state.view = 'drafting'; render(); }
+  else if (action === 'triage-inspect') {
+    const t = BATCH_OPPORTUNITIES.find(x => x.id === actionBtn.dataset.tenderId);
+    if (t) {
+      openModal(
+        `Phân tích Nhanh Cơ hội (${t.id})`,
+        `${t.investor} · Giá gói ${t.budget} · Độ khớp Vault: ${t.fitScore}%`,
+        `<div class="evidence-box"><strong>Gói thầu:</strong> ${t.name}<br/><br/><strong>Gap Analysis &amp; Khuyến nghị:</strong> ${t.gapSummary}</div>`
+      );
+    }
+  }
   else if (action === 'toggle-voice') {
     state.voiceBriefPlaying = !state.voiceBriefPlaying;
     render();
@@ -170,7 +183,7 @@ appContent.addEventListener('click', e => {
   else if (action === 'open-letter') {
     openModal(
       'Dự thảo Công văn Đề nghị Làm rõ E-HSMT (Tự động sinh từ Trap Radar)',
-      'Căn cứ Luật Đấu thầu 22/2023/QH15 & Nghị định 24/2024/NĐ-CP · Yêu cầu Pháp chế phê duyệt trước khi ký số',
+      'Căn cứ Luật Đấu thầu 22/2023/QH15 (Khoản 3 & 4 Điều 44), NĐ 24/2024 & Phụ lục 10 Thông tư 22/2024/TT-BKHĐT · Yêu cầu Pháp chế duyệt',
       `<div class="letter-paper">${CLARIFICATION_LETTER_TEMPLATE}</div>
        <div style="margin-top:1rem; display:flex; justify-content:flex-end; gap:0.5rem;">
          <button class="btn btn-primary btn-sm" id="copyLetterBtn">Sao chép nội dung công văn</button>

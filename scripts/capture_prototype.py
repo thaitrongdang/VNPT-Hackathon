@@ -53,7 +53,15 @@ def main():
         page.goto(url, wait_until="networkidle")
         page.wait_for_timeout(600)
 
+        # 0. Batch Opportunity Triage screen
+        page.click('button[data-view="triage"]')
+        page.wait_for_timeout(300)
+        page.screenshot(path=str(OUT_DIR / "00_batch_opportunity_triage.png"), full_page=False)
+        print("Captured 00_batch_opportunity_triage.png")
+
         # 1. Overview screen
+        page.click('button[data-view="overview"]')
+        page.wait_for_timeout(300)
         page.screenshot(path=str(OUT_DIR / "01_overview_gonogo.png"), full_page=False)
         print("Captured 01_overview_gonogo.png")
 
@@ -80,14 +88,17 @@ def main():
         page.wait_for_timeout(350)
         score_text = page.locator("main").inner_text()
         assert "97%" in score_text, "Expected Survival Score to update to 97% after fixing all red flags"
+        page.evaluate("document.getElementById('toast').hidden = true")
+        page.wait_for_timeout(100)
         page.screenshot(path=str(OUT_DIR / "04b_audit_simulator_resolved.png"), full_page=False)
         print("Captured 04b_audit_simulator_resolved.png (Verified 68% -> 97% transition)")
 
-        # 5. Sovereign Vault & eKYC screen
+        # 5. Sovereign Vault & eKYC screen (toast cleanly hidden!)
         page.click('button[data-view="vault"]')
+        page.evaluate("document.getElementById('toast').hidden = true")
         page.wait_for_timeout(300)
         page.screenshot(path=str(OUT_DIR / "05_sovereign_vault_ekyc.png"), full_page=False)
-        print("Captured 05_sovereign_vault_ekyc.png")
+        print("Captured 05_sovereign_vault_ekyc.png (clean, toast hidden)")
 
         # Quick responsive check at 375px mobile width
         page.set_viewport_size({"width": 375, "height": 812})

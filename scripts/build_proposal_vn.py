@@ -2,11 +2,12 @@
 from pathlib import Path
 from proposal_styles import PROPOSAL_CSS, architecture_svg, img_data_uri
 
-TEAM_NAME = "Đội thi AegisBid (Track 1 – The Dreamer)"
+TEAM_NAME = "Hustler"
+TEAM_MEMBERS = "Thái Trọng Đăng (Leader) · Vi Tuấn Khoa · Lê Huỳnh Tấn Vũ"
 
 
 def build_vn_html() -> str:
-    shot_overview = img_data_uri("01_overview_gonogo.png")
+    shot_triage = img_data_uri("00_batch_opportunity_triage.png")
     shot_shredder = img_data_uri("02_shredder_trap_radar.png")
     shot_audit_before = img_data_uri("04_audit_simulator_redflags.png")
     shot_audit_after = img_data_uri("04b_audit_simulator_resolved.png")
@@ -36,20 +37,20 @@ def build_vn_html() -> str:
 
     <div class="cover-kpis">
       <div class="cover-kpi">
-        <div class="cover-kpi-val">1,5x – 2,5x</div>
-        <div class="cover-kpi-lbl">Tăng số gói thầu tham gia trên cùng nhân sự</div>
+        <div class="cover-kpi-val">1,5x – 2,0x</div>
+        <div class="cover-kpi-lbl">Tăng số gói thầu chất lượng trong trần triển khai</div>
       </div>
       <div class="cover-kpi">
-        <div class="cover-kpi-val">75% – 87,5%</div>
-        <div class="cover-kpi-lbl">Khác biệt tính năng cốt lõi (vượt chuẩn ≥ 30%)</div>
+        <div class="cover-kpi-val">72% – 89%</div>
+        <div class="cover-kpi-lbl">Khác biệt ngay cả khi chỉ xét 9 tính năng lõi (&gt;30%)</div>
       </div>
       <div class="cover-kpi">
         <div class="cover-kpi-val">5 VNPT AI</div>
         <div class="cover-kpi-lbl">SmartReader · SmartBot+ · SmartVoice · eKYC · SmartUX</div>
       </div>
       <div class="cover-kpi">
-        <div class="cover-kpi-val">19,8x – 52,1x</div>
-        <div class="cover-kpi-lbl">ROI khách hàng năm đầu (Hoàn vốn &lt; 1 tháng)</div>
+        <div class="cover-kpi-val">15,5x – 26,0x</div>
+        <div class="cover-kpi-lbl">ROI khách hàng thực tế (Hoàn vốn 0,5 – 0,8 tháng)</div>
       </div>
     </div>
   </div>
@@ -61,9 +62,9 @@ def build_vn_html() -> str:
       <strong>Phiên bản tài liệu:</strong> Bản Tiếng Việt (Kèm bản Tiếng Anh song song)
     </div>
     <div>
-      <strong>Đơn vị thực hiện:</strong> {TEAM_NAME}<br/>
-      <strong>Phụ lục đi kèm:</strong> Proposal EN · Pitch Deck · Excel Model (.xlsx)<br/>
-      <strong>Thời điểm nộp:</strong> Tháng 12/2026
+      <strong>Đội thi:</strong> {TEAM_NAME}<br/>
+      <strong>Thành viên:</strong> {TEAM_MEMBERS}<br/>
+      <strong>Phụ lục đi kèm:</strong> Proposal EN · Pitch Deck · Excel Model (.xlsx) · 12/2026
     </div>
   </div>
 </section>
@@ -72,7 +73,7 @@ def build_vn_html() -> str:
 <h1 class="sec-title">Tóm tắt Điều hành &amp; Bản đồ Ánh xạ Tiêu chí Chấm điểm <span class="pts-pill">100 / 100 điểm</span></h1>
 
 <div class="callout teal">
-  <strong>Tuyên ngôn giải pháp:</strong> <strong>AegisBid OS</strong> là nền tảng AI có chủ quyền đầu tiên tại Việt Nam kết hợp <strong>Kiến trúc Lai (Deterministic Rule Engine + Multi-Agent LLM)</strong> và <strong>5 tài nguyên cốt lõi VNPT AI</strong> để tự động hóa toàn trình từ bóc tách E-HSMT, soi "bẫy" điều khoản hạn chế cạnh tranh theo <em>Luật Đấu thầu 22/2023/QH15 &amp; Nghị định 24/2024/NĐ-CP</em>, soạn thảo đề xuất khóa trích dẫn chống bịa thông số (<em>Citation Lock</em>), đến <strong>Giả lập Tổ Chuyên gia Chấm thầu 3 Agent</strong> phát hiện lỗi loại trực tiếp trước khi nộp hồ sơ.
+  <strong>Tuyên ngôn giải pháp:</strong> <strong>AegisBid OS</strong> là nền tảng AI có chủ quyền đầu tiên tại Việt Nam kết hợp <strong>Kiến trúc Lai (Deterministic Rule Engine + Multi-Agent LLM)</strong> và <strong>5 tài nguyên cốt lõi VNPT AI</strong> để tự động hóa toàn trình từ <strong>sàng lọc ngữ nghĩa hàng loạt cơ hội thầu (Batch Opportunity Triage)</strong>, bóc tách E-HSMT, soi "bẫy" hạn chế cạnh tranh theo <em>Luật Đấu thầu 22/2023/QH15 (Khoản 3–4 Điều 44) &amp; Phụ lục 10 Thông tư 22/2024/TT-BKHĐT</em>, soạn thảo khóa trích dẫn (<em>Citation Lock</em>), đến <strong>Giả lập Tổ Chấm thầu 3 Agent</strong> kiểm chéo Webform↔PDF và bảo lãnh liên danh trước khi nộp.
 </div>
 
 <p>Thay vì xây dựng một chatbot tóm tắt PDF rời rạc dễ gây sai lệch thông số kỹ thuật và rò rỉ bí mật đơn giá lên nền tảng nước ngoài, AegisBid OS khởi đầu từ phân khúc đau nhất — <strong>các doanh nghiệp CNTT, Tích hợp hệ thống (SI), Cloud và Chuyển đổi số tại Việt Nam</strong> (nhóm thường xuyên đối mặt với hồ sơ RFP/E-HSMT hàng trăm trang scan và thiếu hụt nghiêm trọng kỹ sư Solutions Architect) — trước khi mở rộng ra toàn bộ hệ sinh thái <strong>220.360 nhà thầu</strong> trên Hệ thống mạng đấu thầu quốc gia (<span class="mono">muasamcong.mpi.gov.vn</span>).</p>
@@ -210,14 +211,14 @@ def build_vn_html() -> str:
   </thead>
   <tbody>
     <tr>
-      <td><strong>1. Sàng lọc &amp; Go/No-Go</strong></td>
-      <td>Đọc thủ công 150–300 trang E-HSMT mất 1–2 ngày; quyết định cảm tính, dễ bỏ lỡ gói tốt.</td>
-      <td><strong>SmartReader</strong> xé E-HSMT trong &lt;60 giây → <strong>Go/No-Go Fit Score</strong> đối chiếu Vault + <strong>Audio Brief 90s (SmartVoice)</strong>.</td>
+      <td><strong>1. Sàng lọc Hàng loạt &amp; Go/No-Go</strong></td>
+      <td>Đọc thủ công từng bộ 150–300 trang mất 1–2 ngày; bỏ sót nhiều gói tốt vì không kịp lọc.</td>
+      <td><strong>Batch Opportunity Triage</strong> nạp 5–10 bộ E-HSMT/RFP email cùng lúc → xếp hạng <strong>Go/No-Go + Gap Analysis</strong> trong 2 phút + <strong>Audio Brief 90s (SmartVoice)</strong>.</td>
     </tr>
     <tr>
       <td><strong>2. Phát hiện Bẫy E-HSMT</strong></td>
-      <td>Thường chỉ phát hiện điều khoản cài cắm khi đã gần sát hạn đóng thầu, không kịp làm rõ.</td>
-      <td><strong>Trap Radar</strong> (Legal RAG Luật 22/2023 &amp; NĐ 24/2024) gắn cờ đỏ ngay lập tức + <strong>1-click sinh Công văn làm rõ E-HSMT</strong>.</td>
+      <td>Thường chỉ phát hiện điều khoản cài cắm khi đã sát hạn đóng thầu, không kịp làm rõ.</td>
+      <td><strong>Trap Radar</strong> (Legal RAG Luật 22/2023 &amp; <strong>Phụ lục 10 TT 22/2024</strong> — điều khoản bị tuyên vô hiệu) + <strong>1-click sinh Công văn làm rõ</strong>.</td>
     </tr>
     <tr>
       <td><strong>3. Họp &amp; Soạn E-HSDT</strong></td>
@@ -226,8 +227,8 @@ def build_vn_html() -> str:
     </tr>
     <tr>
       <td><strong>4. Rà soát trước nộp</strong></td>
-      <td>Kiểm tra mắt thường dễ sót hạn bảo lãnh, hợp đồng quá 3 năm, nhân sự trùng lịch dự án khác.</td>
-      <td><strong>Adversarial 3-Agent + Deterministic Rule Engine + VNPT eKYC</strong> chấm <strong>Bid Survival Score</strong>, bắt sạch lỗi Pass/Fail trước khi ký số.</td>
+      <td>Kiểm tra mắt thường dễ sót lệch Webform↔PDF, hạn bảo lãnh/liên danh, HĐ quá 3 năm, nhân sự trùng lịch.</td>
+      <td><strong>Adversarial 3-Agent + Deterministic Engine + VNPT eKYC (chuyên gia/liên danh)</strong> kiểm chéo Webform↔PDF, ngưỡng 20Tr &amp; tính <strong>Bid Survival Score</strong>.</td>
     </tr>
   </tbody>
 </table>
@@ -283,44 +284,44 @@ def build_vn_html() -> str:
   </thead>
   <tbody>
     <tr>
-      <td>Số gói thầu tham gia / năm (không tăng headcount)</td>
+      <td>Số gói thầu tham gia / năm (trong trần triển khai SME)</td>
       <td class="td-right">48 gói (4/tháng)</td>
       <td class="td-right"><strong>72 gói (1,5x)</strong></td>
-      <td class="td-right"><strong>120 gói (2,5x)</strong></td>
+      <td class="td-right"><strong>96 gói (2,0x)</strong></td>
     </tr>
     <tr>
       <td>Giờ công lập 1 bộ E-HSDT / Chi phí nhân công nội bộ</td>
       <td class="td-right">52,0 giờ (23,4 Tr)</td>
       <td class="td-right">26,0 giờ (11,7 Tr · -50%)</td>
-      <td class="td-right">18,2 giờ (8,2 Tr · -65%)</td>
+      <td class="td-right">20,8 giờ (9,4 Tr · -60%)</td>
     </tr>
     <tr>
       <td>Tỷ lệ vượt vòng Kỹ thuật / Tỷ lệ thắng thầu (Win Rate)</td>
       <td class="td-right">62% / 18%</td>
       <td class="td-right">78% / 20% (+2%)</td>
-      <td class="td-right">88% / 24% (+6%)</td>
+      <td class="td-right">86% / 22% (+4%)</td>
     </tr>
     <tr>
       <td>Tiết kiệm chi phí nhân công trực tiếp (trên 48 gói nền)</td>
       <td class="td-right">—</td>
       <td class="td-right">561,6 Tr VNĐ/năm</td>
-      <td class="td-right">730,1 Tr VNĐ/năm</td>
+      <td class="td-right">673,9 Tr VNĐ/năm</td>
     </tr>
     <tr>
       <td>Lợi nhuận ròng tăng thêm (chỉ quy công 15% cho AI)*</td>
       <td class="td-right">—</td>
-      <td class="td-right">864,0 Tr VNĐ/năm</td>
-      <td class="td-right">3.024,0 Tr VNĐ/năm</td>
+      <td class="td-right">553,0 Tr VNĐ/năm</td>
+      <td class="td-right">1.198,1 Tr VNĐ/năm</td>
     </tr>
     <tr class="ok">
       <td><strong>Tổng Giá trị Ròng / ROI Năm đầu / Thời gian Hoàn vốn</strong></td>
       <td class="td-right">—</td>
-      <td class="td-right"><strong>1.353,6 Tr · 19,8x · 0,6 tháng</strong></td>
-      <td class="td-right"><strong>3.682,1 Tr · 52,1x · 0,2 tháng</strong></td>
+      <td class="td-right"><strong>1.042,6 Tr · 15,5x · 0,8 tháng</strong></td>
+      <td class="td-right"><strong>1.800,0 Tr · 26,0x · 0,5 tháng</strong></td>
     </tr>
   </tbody>
 </table>
-<p style="font-size:8pt; color:#475569;"><em>*Ghi chú giả định chặt chẽ: Giá trị TB 10 tỷ/gói, biên ròng 10%, chỉ ghi nhận 15% đóng góp thuộc về phần mềm AegisBid OS để tránh thổi phồng ROI. Về tác động xã hội: bình đẳng hóa cơ hội tiếp cận mua sắm công cho doanh nghiệp SME Việt, nâng cao minh bạch thị trường thông qua phát hiện điều khoản hạn chế cạnh tranh theo Luật Đấu thầu 2023.</em></p>
+<p style="font-size:8pt; color:#475569;"><em>*Ghi chú giả định thận trọng: Giá trị TB 8 tỷ/gói CNTT SME, biên ròng sau thuế 8%, khống chế ở mức tăng 1,5x–2,0x để phù hợp trần năng lực triển khai dự án &amp; hạn mức bảo lãnh thực hiện hợp đồng của SME, và chỉ quy công 15% lợi nhuận tăng thêm cho phần mềm. Về tác động xã hội: bình đẳng hóa cơ hội mua sắm công cho SME Việt và tăng minh bạch thông qua nhận diện điều khoản hạn chế cạnh tranh theo Phụ lục 10 Thông tư 22/2024/TT-BKHĐT.</em></p>
 
 <!-- ==================== SECTION 3: INNOVATION & GTM (15 PTS) ==================== -->
 <div class="page-break"></div>
@@ -342,32 +343,32 @@ def build_vn_html() -> str:
   </thead>
   <tbody>
     <tr><td>1. Bóc tách E-HSMT tiếng Việt PDF scan &amp; bảng phức tạp (SmartReader)</td><td class="td-center ok">1,0</td><td class="td-center no">0,0</td><td class="td-center mid">0,5</td><td class="td-center mid">0,5</td><td class="td-center mid">0,5</td></tr>
-    <tr><td>2. Radar Soi bẫy hạn chế cạnh tranh theo Luật 22/2023 &amp; NĐ 24/2024</td><td class="td-center ok">1,0</td><td class="td-center mid">0,5</td><td class="td-center no">0,0</td><td class="td-center no">0,0</td><td class="td-center no">0,0</td></tr>
+    <tr><td>2. Radar Soi bẫy hạn chế cạnh tranh (Luật 22/2023 K3–4 Đ44 &amp; Phụ lục 10 TT 22/2024)</td><td class="td-center ok">1,0</td><td class="td-center mid">0,5</td><td class="td-center no">0,0</td><td class="td-center no">0,0</td><td class="td-center no">0,0</td></tr>
     <tr><td>3. Tự động sinh Công văn Đề nghị Làm rõ E-HSMT chuẩn pháp lý VN</td><td class="td-center ok">1,0</td><td class="td-center no">0,0</td><td class="td-center no">0,0</td><td class="td-center no">0,0</td><td class="td-center mid">0,5</td></tr>
-    <tr><td>4. Chấm điểm Go/No-Go tự động đối chiếu Kho năng lực nội bộ</td><td class="td-center ok">1,0</td><td class="td-center mid">0,5</td><td class="td-center mid">0,5</td><td class="td-center ok">1,0</td><td class="td-center no">0,0</td></tr>
+    <tr><td>4. Batch Opportunity Triage &amp; Go/No-Go ngữ nghĩa hàng loạt đối chiếu Vault</td><td class="td-center ok">1,0</td><td class="td-center mid">0,5</td><td class="td-center mid">0,5</td><td class="td-center ok">1,0</td><td class="td-center no">0,0</td></tr>
     <tr><td>5. Soạn E-HSDT &amp; Bảng Đáp ứng Kỹ thuật với Khóa Nguồn Citation Lock</td><td class="td-center ok">1,0</td><td class="td-center no">0,0</td><td class="td-center ok">1,0</td><td class="td-center mid">0,5</td><td class="td-center no">0,0</td></tr>
     <tr><td>6. Giả lập Tổ Chuyên gia Chấm thầu 3 Agent Phản biện độc lập</td><td class="td-center ok">1,0</td><td class="td-center no">0,0</td><td class="td-center mid">0,5</td><td class="td-center no">0,0</td><td class="td-center no">0,0</td></tr>
-    <tr><td>7. Deterministic Rule Engine kiểm ngày bảo lãnh, khung 3–5 năm &amp; Webform</td><td class="td-center ok">1,0</td><td class="td-center no">0,0</td><td class="td-center no">0,0</td><td class="td-center mid">0,5</td><td class="td-center no">0,0</td></tr>
-    <tr><td>8. Phát hiện Xung đột Lịch Huy động Nhân sự đa gói (Cross-Bid Graph)</td><td class="td-center ok">1,0</td><td class="td-center no">0,0</td><td class="td-center no">0,0</td><td class="td-center no">0,0</td><td class="td-center no">0,0</td></tr>
-    <tr><td>9. Xác thực giấy tờ nhân sự VNPT eKYC &amp; Ẩn danh PII (NĐ 13/2023)</td><td class="td-center ok">1,0</td><td class="td-center no">0,0</td><td class="td-center no">0,0</td><td class="td-center no">0,0</td><td class="td-center no">0,0</td></tr>
-    <tr><td>10. Voice Bid War-Room (SmartVoice STT/TTS) trích Action Items họp</td><td class="td-center ok">1,0</td><td class="td-center no">0,0</td><td class="td-center no">0,0</td><td class="td-center no">0,0</td><td class="td-center mid">0,5</td></tr>
-    <tr><td>11. Triển khai Có Chủ quyền tại VN (VNPT Cloud ATTT L3 / AWS VPC)</td><td class="td-center ok">1,0</td><td class="td-center ok">1,0</td><td class="td-center no">0,0</td><td class="td-center no">0,0</td><td class="td-center no">0,0</td></tr>
-    <tr><td>12. Giao diện thích ứng 3 vai trò Lãnh đạo / SA / Pháp chế (SmartUX)</td><td class="td-center ok">1,0</td><td class="td-center mid">0,5</td><td class="td-center mid">0,5</td><td class="td-center mid">0,5</td><td class="td-center no">0,0</td></tr>
+    <tr><td>7. Deterministic Engine: Webform↔PDF, hạn bảo lãnh, ngưỡng 20Tr &amp; liên danh</td><td class="td-center ok">1,0</td><td class="td-center no">0,0</td><td class="td-center no">0,0</td><td class="td-center mid">0,5</td><td class="td-center no">0,0</td></tr>
+    <tr><td>8. Phát hiện Xung đột Lịch Huy động Nhân sự đa gói ("đeo nhiều tròng")</td><td class="td-center ok">1,0</td><td class="td-center no">0,0</td><td class="td-center no">0,0</td><td class="td-center no">0,0</td><td class="td-center no">0,0</td></tr>
+    <tr><td>9. Triển khai Có Chủ quyền tại VN (VNPT Cloud ATTT L3 / AWS VPC)</td><td class="td-center ok">1,0</td><td class="td-center ok">1,0</td><td class="td-center no">0,0</td><td class="td-center no">0,0</td><td class="td-center no">0,0</td></tr>
+    <tr><td>10. [Hệ sinh thái] Xác thực chuyên gia thuê ngoài/liên danh eKYC &amp; NĐ 13</td><td class="td-center ok">1,0</td><td class="td-center no">0,0</td><td class="td-center no">0,0</td><td class="td-center no">0,0</td><td class="td-center no">0,0</td></tr>
+    <tr><td>11. [Hệ sinh thái] Voice Bid War-Room &amp; Audio Brief 90s (SmartVoice)</td><td class="td-center ok">1,0</td><td class="td-center no">0,0</td><td class="td-center no">0,0</td><td class="td-center no">0,0</td><td class="td-center mid">0,5</td></tr>
+    <tr><td>12. [Hệ sinh thái] Giao diện thích ứng 3 vai trò theo hành vi + RBAC (SmartUX)</td><td class="td-center ok">1,0</td><td class="td-center mid">0,5</td><td class="td-center mid">0,5</td><td class="td-center mid">0,5</td><td class="td-center no">0,0</td></tr>
     <tr>
-      <td><strong>TỔNG ĐIỂM ĐÁP ỨNG (TRÊN 12 TÍNH NĂNG CỐT LÕI)</strong></td>
+      <td><strong>TỔNG 12 TÍNH NĂNG / CHÊNH LỆCH KHÁC BIỆT</strong></td>
       <td class="td-center"><strong>12,0 (100%)</strong></td>
-      <td class="td-center"><strong>2,5 (20,8%)</strong></td>
-      <td class="td-center"><strong>3,0 (25,0%)</strong></td>
-      <td class="td-center"><strong>3,0 (25,0%)</strong></td>
-      <td class="td-center"><strong>1,5 (12,5%)</strong></td>
+      <td class="td-center"><strong>2,5 (+79,2%)</strong></td>
+      <td class="td-center"><strong>3,0 (+75,0%)</strong></td>
+      <td class="td-center"><strong>3,0 (+75,0%)</strong></td>
+      <td class="td-center"><strong>1,5 (+87,5%)</strong></td>
     </tr>
     <tr class="ok">
-      <td><strong>CHÊNH LỆCH KHÁC BIỆT CỦA AEGISBID OS (NGƯỠNG ĐẠT ≥ 30%)</strong></td>
-      <td class="td-center"><strong>Chuẩn</strong></td>
-      <td class="td-center"><strong>+79,2% ĐẠT</strong></td>
-      <td class="td-center"><strong>+75,0% ĐẠT</strong></td>
-      <td class="td-center"><strong>+75,0% ĐẠT</strong></td>
-      <td class="td-center"><strong>+87,5% ĐẠT</strong></td>
+      <td><strong>KIỂM CHỨNG CHỐNG CHERRY-PICKING (CHỈ 9 TÍNH NĂNG LÕI 1–9)</strong></td>
+      <td class="td-center"><strong>9,0 (Chuẩn)</strong></td>
+      <td class="td-center"><strong>+77,8% ĐẠT</strong></td>
+      <td class="td-center"><strong>+72,2% ĐẠT</strong></td>
+      <td class="td-center"><strong>+72,2% ĐẠT</strong></td>
+      <td class="td-center"><strong>+88,9% ĐẠT</strong></td>
     </tr>
   </tbody>
 </table>
@@ -414,28 +415,28 @@ def build_vn_html() -> str:
       <td>Kết hợp tiền xử lý ảnh + Open-source Table Layout Parser (MIT/Apache) + UI hiện ảnh crop trang gốc cho kỹ sư xác nhận 1-click.</td>
     </tr>
     <tr>
-      <td><strong>VNPT SmartBot Nâng cao</strong><br/><span class="mono">(VNPT AI)</span></td>
-      <td>Vận hành 2 kho RAG riêng: (1) Legal KB (Luật 22/2023, NĐ 24/2024); (2) Sovereign Vault để đối chiếu kỹ thuật &amp; soạn E-HSDT.</td>
+      <td><strong>VNPT SmartBot Nâng cao</strong><br/><span class="mono">(VNPT AI · P0)</span></td>
+      <td>Vận hành 2 kho RAG riêng: (1) Legal KB (Luật 22/2023, NĐ 24/2024, <strong>TT 22/2024</strong>); (2) Sovereign Vault để đối chiếu kỹ thuật &amp; soạn E-HSDT.</td>
       <td><em>Ưu:</em> Hiểu sâu ngữ cảnh tiếng Việt, triển khai nội bộ bảo mật.<br/><em>Hạn chế:</em> LLM vẫn có xác suất suy diễn khi thiếu dữ liệu.</td>
       <td>Ép đầu ra Structured JSON + <strong>Citation Lock Middleware</strong> kiểm tra ID chunk nguồn; không khớp nguồn lập tức khóa cờ <span class="mono">[MISSING EVIDENCE]</span>.</td>
     </tr>
     <tr>
-      <td><strong>VNPT SmartVoice</strong><br/><span class="mono">(VNPT AI)</span></td>
+      <td><strong>VNPT SmartVoice</strong><br/><span class="mono">(VNPT AI · P1)</span></td>
       <td>STT + tóm tắt cuộc họp Go/No-Go (Bid War-Room) trích xuất Action Items; TTS tạo Audio Brief 90s cho Ban Giám đốc.</td>
       <td><em>Ưu:</em> Nhận diện giọng 3 miền Việt Nam &amp; tóm tắt GenAI tích hợp.<br/><em>Hạn chế:</em> Từ viết tắt CNTT tiếng Anh (HSM, FIPS, SLA) dễ sai chính tả.</td>
       <td>Bổ sung từ điển hậu xử lý thuật ngữ CNTT/Đấu thầu trước khi đẩy Action Items vào Compliance Matrix.</td>
     </tr>
     <tr>
-      <td><strong>VNPT eKYC</strong><br/><span class="mono">(VNPT AI)</span></td>
-      <td>OCR CCCD, kiểm tra thật/giả giấy tờ &amp; đối chiếu hồ sơ nhân sự chủ chốt khi nạp vào Sovereign Vault.</td>
-      <td><em>Ưu:</em> Chuẩn xác thực định danh hàng đầu VN (liveness/card check).<br/><em>Hạn chế:</em> Chứa dữ liệu cá nhân nhạy cảm (CCCD).</td>
-      <td>Gọi 1 lần khi onboarding nhân sự; lập tức băm/ẩn danh PII (<span class="mono">079092***418</span>) trước khi lưu trữ theo NĐ 13/2023.</td>
+      <td><strong>VNPT eKYC</strong><br/><span class="mono">(VNPT AI · P1)</span></td>
+      <td>Xác thực CCCD/thật-giả hồ sơ <strong>chuyên gia thuê ngoài, cộng tác viên dự án &amp; nhân sự đối tác liên danh</strong> (nhóm có rủi ro giả chứng chỉ/mượn tên cao).</td>
+      <td><em>Ưu:</em> Chuẩn xác thực định danh hàng đầu VN (không dùng gượng ép cho nhân viên nội bộ HR đã nắm).<br/><em>Hạn chế:</em> Chứa dữ liệu PII nhạy cảm.</td>
+      <td>Gọi 1 lần khi onboarding chuyên gia/liên danh; lập tức ẩn danh PII (<span class="mono">001090***825</span>) trước khi lưu trữ theo NĐ 13/2023.</td>
     </tr>
     <tr>
-      <td><strong>VNPT SmartUX</strong><br/><span class="mono">(SDK — Không API)</span></td>
-      <td>Tích hợp SDK vào Web App để tự động điều chỉnh bố cục &amp; ưu tiên thông tin theo 3 vai trò (GĐ Kinh doanh / SA / Pháp chế).</td>
-      <td><em>Ưu:</em> Giảm quá tải nhận thức trên màn hình nhiều dữ liệu.<br/><em>Hạn chế:</em> Cung cấp dạng SDK frontend, không có REST API.</td>
-      <td>Nhúng trực tiếp SDK ở lớp Next.js/React, ánh xạ telemetry hành vi với Profile Role RBAC của doanh nghiệp.</td>
+      <td><strong>VNPT SmartUX</strong><br/><span class="mono">(SDK · P1)</span></td>
+      <td>Nhúng SDK vào Web App để tự động tối ưu bố cục theo <strong>hành vi thao tác thực tế + phân quyền RBAC</strong> cho 3 vai trò (GĐ / SA / Pháp chế).</td>
+      <td><em>Ưu:</em> Giảm quá tải nhận thức trên màn hình nhiều bảng dữ liệu.<br/><em>Hạn chế:</em> Cung cấp dạng SDK frontend, không có REST API.</td>
+      <td>Dropdown trên Prototype là <em>chế độ mô phỏng nhanh cho BGK</em>; bản Vòng 2/Production tích hợp trực tiếp SmartUX SDK theo hành vi người dùng.</td>
     </tr>
     <tr>
       <td><strong>Deterministic Engine &amp; Dual Cloud</strong><br/><span class="mono">(Mở rộng)</span></td>
@@ -477,20 +478,20 @@ def build_vn_html() -> str:
 
 <div class="figure-grid">
   <div class="figure">
-    <img src="{shot_overview}" alt="Màn hình Tổng quan Go/No-Go và SmartVoice Audio Brief" />
-    <div class="figure-cap"><strong>Hình 5.1:</strong> Màn hình Tổng quan thích ứng theo vai trò (SmartUX), Go/No-Go Matrix (86/100), cảnh báo 2 bẫy E-HSMT và Audio Brief 90s (SmartVoice TTS).</div>
+    <img src="{shot_triage}" alt="Màn hình Batch Opportunity Triage sàng lọc hàng loạt 5 gói E-HSMT" />
+    <div class="figure-cap"><strong>Hình 5.1:</strong> <em>Batch Opportunity Triage</em> — Nạp hàng loạt 5 bộ E-HSMT (842 trang), AI chấm khớp ngữ nghĩa Vault &amp; Gap Analysis trong &lt;2 phút giúp tiếp cận gấp 1,5x–2x cơ hội.</div>
   </div>
   <div class="figure">
-    <img src="{shot_shredder}" alt="Màn hình Shredder và Trap Radar Luật Đấu thầu 2023" />
-    <div class="figure-cap"><strong>Hình 5.2:</strong> E-HSMT Deep Shredder &amp; Trap Radar — SmartReader trích xuất bảng scan, đối chiếu Khoản 3 Điều 44 Luật 22/2023 &amp; nút 1-click sinh Công văn làm rõ.</div>
+    <img src="{shot_shredder}" alt="Màn hình Shredder và Trap Radar Phụ lục 10 Thông tư 22/2024" />
+    <div class="figure-cap"><strong>Hình 5.2:</strong> <em>Shredder &amp; Trap Radar</em> — SmartReader OCR bóc phụ lục scan, dẫn chuẩn Khoản 3–4 Điều 44 Luật 22/2023 &amp; <strong>Phụ lục 10 TT 22/2024/TT-BKHĐT</strong> + 1-click sinh Công văn.</div>
   </div>
   <div class="figure">
     <img src="{shot_audit_before}" alt="Hội đồng Giả lập Tổ Chấm thầu 3 Agent phát hiện 3 Red-Flags" />
-    <div class="figure-cap"><strong>Hình 5.3:</strong> Adversarial 3-Agent Tender Simulator phát hiện 3 lỗi Pass/Fail chí mạng (Bảo lãnh thiếu 12 ngày, Nhân sự trùng lịch, Thiếu datasheet HSM) — Survival Score 68%.</div>
+    <div class="figure-cap"><strong>Hình 5.3:</strong> <em>Adversarial 3-Agent Simulator</em> bắt 3 lỗi Pass/Fail (Bảo lãnh thiếu 12 ngày &amp; lệch Webform↔PDF 15Tr, Trùng lịch nhân sự, Thiếu datasheet HSM) — Survival Score 68%.</div>
   </div>
   <div class="figure">
     <img src="{shot_audit_after}" alt="Sau khi áp dụng khắc phục Bid Survival Score tăng lên 97%" />
-    <div class="figure-cap"><strong>Hình 5.4:</strong> Sau khi áp dụng 3 đề xuất khắc phục (hoán đổi kỹ sư đã xác thực eKYC, gia hạn bảo lãnh, nạp datasheet mở Citation Lock) — Survival Score đạt 97% sẵn sàng ký số.</div>
+    <div class="figure-cap"><strong>Hình 5.4:</strong> Sau khi áp dụng khắc phục (hoán đổi chuyên gia liên danh xác thực eKYC, gia hạn bảo lãnh, khớp Webform↔PDF, nạp datasheet) — Survival Score đạt 97% sẵn sàng ký số.</div>
   </div>
 </div>
 
@@ -501,7 +502,7 @@ def build_vn_html() -> str:
 </div>
 
 <h2 class="sub-title">5.3. Kế hoạch &amp; Phạm vi MVP Vòng 2 (Sprint 4 Ngày: 29/12/2026 – 02/01/2027) (5đ)</h2>
-<p>Để đảm bảo bàn giao sản phẩm MVP <strong>chạy thật End-to-End 100%</strong> trong điều kiện chỉ có 4 ngày (vắt qua Tết Dương lịch), đội thi đã hoàn thiện trước khung giao diện Frontend ngay từ Vòng 1 và phân chia chặt chẽ phạm vi <strong>In-Scope vs. Not Doing</strong>:</p>
+<p>Để đảm bảo bàn giao sản phẩm MVP <strong>chạy thật End-to-End 100%</strong> trong điều kiện chỉ có 4 ngày (vắt qua Tết Dương lịch), đội thi đã dựng sẵn khung giao diện Frontend từ Vòng 1 và phân tầng ưu tiên rõ ràng <strong>P0 (Bắt buộc live 100%: SmartReader + SmartBot+ + Deterministic Engine + 3-Agent + Batch Triage)</strong> và <strong>P1 (Tích hợp tăng cường có fallback an toàn: SmartVoice, VNPT eKYC, SmartUX SDK)</strong>:</p>
 <table>
   <thead>
     <tr>
@@ -608,7 +609,7 @@ def build_vn_html() -> str:
 
 <h2 class="sub-title">Danh mục Nguồn Tài liệu Tham khảo &amp; Trích dẫn Chính thức</h2>
 <ol style="font-size:8pt; color:#334155;">
-  <li><strong>Quốc hội nước CHXHCN Việt Nam (2023):</strong> <em>Luật Đấu thầu số 22/2023/QH15</em> (có hiệu lực từ 01/01/2024) &amp; <strong>Chính phủ (2024):</strong> <em>Nghị định số 24/2024/NĐ-CP</em> quy định chi tiết một số điều và biện pháp thi hành Luật Đấu thầu.</li>
+  <li><strong>Quốc hội nước CHXHCN Việt Nam (2023):</strong> <em>Luật Đấu thầu số 22/2023/QH15</em> (Khoản 3–4 Điều 44), <strong>Chính phủ (2024):</strong> <em>Nghị định số 24/2024/NĐ-CP</em> &amp; <strong>Bộ KH&amp;ĐT (2024):</strong> <em>Thông tư số 22/2024/TT-BKHĐT (Phụ lục 10 về tiêu chí hạn chế cạnh tranh)</em>.</li>
   <li><strong>Chính phủ nước CHXHCN Việt Nam (2023):</strong> <em>Nghị định số 13/2023/NĐ-CP</em> về Bảo vệ dữ liệu cá nhân.</li>
   <li><strong>Báo Đấu thầu / Dân Trí / Thanh Niên / Công Lý (2025):</strong> Số liệu tổng kết Hệ thống mạng đấu thầu quốc gia e-GP 2024–2025 (99,99% đấu thầu qua mạng, 106.113 gói qua mạng / 124.304 gói đăng tải, 1,2–1,435 triệu tỷ VNĐ, 220.360 nhà thầu, 96.290 chủ đầu tư, 2,78 nhà thầu/gói, tiết kiệm 7,29%).</li>
   <li><strong>Bộ Thông tin và Truyền thông / Báo Đấu thầu / HTV (2024–2025):</strong> Thống kê hệ sinh thái doanh nghiệp công nghệ số Việt Nam (73.788 DN cuối 2024; 75.000–76.000 DN giữa 2025; doanh thu gần 158 tỷ USD).</li>
