@@ -20,25 +20,42 @@ export function renderTriage(state) {
   const sorted = [...BATCH_OPPORTUNITIES].sort((a, b) => b.fitScore - a.fitScore);
   const goItems = sorted.filter(x => x.recommendation === 'GO');
   const goTotal = goItems.reduce((acc, x) => acc + parseBudgetBillion(x.budget), 0);
+  const goTotalStr = fmtBillion(goTotal);
   const condItem = sorted.find(x => x.recommendation === 'CONDITIONAL');
   const riskCount = sorted.filter(x => x.recommendation === 'RISK').length;
   const noGoCount = sorted.filter(x => x.recommendation === 'NO_GO').length;
   const topItem = sorted[0];
 
+  const dongNaiValidCount = state.getValidContractsForTender('IB2500489210-00').length;
+
   const rows = sorted.map((item, idx) => {
-    const isConflictBlocked = item.id === 'IB2500491044-00' && !state.sharedArchitectResolved;
+    const isCanTho = item.id === 'IB2500491044-00';
+    const isDongNai = item.id === 'IB2500489210-00';
+    const isConflictBlocked = isCanTho && !state.sharedArchitectResolved;
     const isActive = item.id === state.activeTenderId;
+
+    // Dynamically update Dong Nai gap summary when NL-03 reaches 2/2
+    let dynamicGap = item.gapSummary;
+    if (isDongNai && dongNaiValidCount >= 2) {
+      dynamicGap = '✓ Đủ 2/2 HĐ tương tự hợp lệ trong 36 tháng (≥ 08/01/2024 & ≥ 24,25 tỷ); còn 2 tiêu chí chờ Pháp chế làm rõ & kiểm toán độc lập.';
+    }
+
+    let staffNote = '';
+    if (isConflictBlocked) {
+      staffNote = '<div style="margin-top:0.25rem;"><span class="badge badge-warning">! Trùng KTS trưởng với gói Đồng Nai · Chờ phân bổ chuyên gia dự phòng</span></div>';
+    } else if (isCanTho && state.sharedArchitectResolved) {
+      staffNote = '<div style="margin-top:0.25rem;"><span class="badge badge-teal">✓ Đã bố trí chuyên gia dự phòng Trần Q. T. (eKYC)</span></div>';
+    } else if (isDongNai && state.sharedArchitectResolved) {
+      staffNote = '<div style="margin-top:0.25rem;"><span class="badge badge-primary">✓ Gán riêng KTS nội bộ Phạm Q. B. (không chồng lấn Cần Thơ)</span></div>';
+    }
+
     return `
       <tr class="${isActive ? 'is-selected' : ''}">
         <td class="mono" style="font-weight:700; white-space:nowrap;">${item.id}</td>
         <td>
           <div style="font-weight:700; color:var(--color-text-primary);">${item.name}</div>
           <div style="font-size:0.75rem; color:var(--color-text-muted);">${item.investor} · Đóng thầu: ${item.deadline}</div>
-          ${isConflictBlocked
-            ? '<div style="margin-top:0.25rem;"><span class="badge badge-warning">! Trùng KTS trưởng với gói 48,5 Tỷ · Chờ phân bổ dự phòng</span></div>'
-            : (item.needsSharedArchitect && state.sharedArchitectResolved
-              ? '<div style="margin-top:0.25rem;"><span class="badge badge-teal">✓ Đã bố trí chuyên gia dự phòng Trần Q. T. (eKYC)</span></div>'
-              : '')}
+          ${staffNote}
         </td>
         <td class="mono" style="font-weight:600; white-space:nowrap;">${item.budget}</td>
         <td>
@@ -49,7 +66,7 @@ export function renderTriage(state) {
             </div>
           </div>
         </td>
-        <td style="font-size:0.8125rem; color:var(--color-text-secondary);">${item.gapSummary}</td>
+        <td style="font-size:0.8125rem; color:var(--color-text-secondary);">${dynamicGap}</td>
         <td>${recBadge(item.recommendation)}</td>
         <td style="white-space:nowrap;">
           <div style="display:flex; flex-direction:column; gap:0.3rem; align-items:stretch;">
@@ -66,7 +83,10 @@ export function renderTriage(state) {
   }).join('');
 
   const availableGoCount = state.sharedArchitectResolved ? goItems.length : Math.max(1, goItems.length - 1);
-  const hoursRemaining = state.sharedArchitectResolved ? '624h–499h quỹ giờ dư dự phóng/năm' : '1 gói đang chờ bố trí chuyên gia';
+  const goBudgetsLabel = goItems.map(g => g.budget).join(' & ');
+  const hoursRemaining = state.sharedArchitectResolved
+    ? '2/2 gói GO có 2 KTS trưởng tách biệt (Phạm Q. B. & Trần Q. T.)'
+    : '1 gói GO đang chờ xác nhận bố trí chuyên gia dự phòng';
 
   return `
     <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:1rem; flex-wrap:wrap;">
@@ -91,7 +111,7 @@ export function renderTriage(state) {
       <article class="kpi-card">
         <div class="kpi-label"><span>Gói khuyến nghị GO</span><span class="badge badge-success">ƯU TIÊN ĐÁNH</span></div>
         <div class="kpi-value mono">${String(goItems.length).padStart(2, '0')}</div>
-        <div class="kpi-meta">Tổng giá trị cơ hội đạt chuẩn: ${fmtBillion(goTotal)} Tỷ VNĐ</div>
+        <div class="kpi-meta">Tổng giá trị cơ hội đạt chuẩn: ${goTotalStr} Tỷ VNĐ</div>
       </article>
       <article class="kpi-card">
         <div class="kpi-label"><span>GO Có điều kiện (Gap)</span><span class="badge badge-warning">CẦN HỢP ĐỒNG / LIÊN DANH</span></div>
@@ -109,13 +129,13 @@ export function renderTriage(state) {
       <div>
         <div style="font-weight:700; margin-bottom:0.2rem;">
           ${state.sharedArchitectResolved
-            ? 'Điều phối Đa gói GO: Đã giải phóng xung đột — Cả 2/2 gói GO (70,5 Tỷ) sẵn sàng triển khai song song!'
-            : 'Phát hiện 2 gói GO (48,5 Tỷ & 22,0 Tỷ) cùng cần 1 Kiến trúc sư trưởng trong lịch chồng lấn Q1/2027'}
+            ? `Điều phối Đa gói GO: Đã giải phóng xung đột — Cả ${availableGoCount}/${goItems.length} gói GO (${goTotalStr} Tỷ) bố trí 2 KTS trưởng độc lập!`
+            : `Phát hiện ${goItems.length} gói GO (${goBudgetsLabel} · tổng ${goTotalStr} Tỷ) cùng cần KTS trưởng khả dụng trong Q1/2027`}
         </div>
         <div style="font-size:0.84rem;">
           ${state.sharedArchitectResolved
-            ? `Đã bố trí chuyên gia dự phòng Trần Q. T. (VNPT eKYC Verified) cho gói thứ hai -> khả dụng ${availableGoCount}/${goItems.length} gói GO (${hoursRemaining}).`
-            : `Nếu giữ nguyên 1 nhân sự nội bộ, đội chỉ theo đuổi được ${availableGoCount}/${goItems.length} gói GO (gói 22,0 Tỷ chuyển sang chờ nhân sự). Thử phân bổ chuyên gia dự phòng Trần Q. T. để mở rộng cơ hội trên cùng đội ngũ.`}
+            ? `Gói Đồng Nai giữ KTS nội bộ Phạm Q. B.; gói Cần Thơ nhận chuyên gia dự phòng Trần Q. T. (VNPT eKYC Verified) -> ${hoursRemaining}.`
+            : `KTS Nguyễn M. H. đã bận 100% ở gói IB2500411802; KTS nội bộ Phạm Q. B. chỉ đảm nhận được 1 gói Q1/2027 nên gói Cần Thơ đang chờ nhân sự. Thử phân bổ chuyên gia dự phòng Trần Q. T. riêng cho gói Cần Thơ.`}
         </div>
       </div>
       <button class="btn ${state.sharedArchitectResolved ? 'btn-secondary' : 'btn-primary'} btn-sm" data-action="toggle-shared-architect">
@@ -127,7 +147,7 @@ export function renderTriage(state) {
       <div class="card-header">
         <div>
           <h2 class="card-title">Bảng Xếp hạng Cơ hội Đấu thầu &amp; Phân tích Khoảng thiếu (Gap Analysis)</h2>
-          <div class="card-subtitle">Phạm vi mẫu chi tiết: 2 gói GO có hồ sơ phân tích sâu; 3 gói còn lại xem nhanh Gap Analysis</div>
+          <div class="card-subtitle">Phạm vi mẫu chi tiết: 2 gói GO có hồ sơ phân tích độc lập (Đồng Nai &amp; Cần Thơ); 3 gói còn lại xem nhanh Gap Analysis</div>
         </div>
         <span class="badge badge-primary">Sắp xếp động theo % khớp</span>
       </div>

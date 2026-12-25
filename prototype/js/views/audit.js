@@ -1,28 +1,36 @@
 export function renderAudit(state) {
+  const tender = state.getActiveTender();
+  const tState = state.getTenderState();
+  const spec = tender.auditSpec;
   const reviewScore = state.getReviewScore();
   const openBlockers = state.getOpenBlockerCount();
   const canExport = openBlockers === 0;
   const tone = canExport ? 'success' : openBlockers <= 2 ? 'warning' : 'danger';
 
-  const f1a = state.flags['RED-01'];
-  const f1b = state.flags['RED-01B'];
-  const f2 = state.flags['RED-02'];
-  const f3 = state.flags['RED-03'];
+  const f1a = tState.flags['RED-01'];
+  const f1b = tState.flags['RED-01B'];
+  const f2 = tState.flags['RED-02'];
+  const f3 = tState.flags['RED-03'];
   const agent1Pass = f1a.resolved && f1b.resolved;
+
+  const nl03Req = state.getRequirements().find(r => r.id === 'NL-03');
+  const nl03Pass = Boolean(nl03Req?.resolved);
+  const validContractCount = state.getValidContractsForTender().length;
+  const minValLabel = String(tender.nl03MinBillion).replace('.', ',');
 
   return `
     <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:1rem; flex-wrap:wrap;">
       <div>
         <h1 style="font-size:1.375rem; font-weight:800;">Hội đồng Giả lập Tổ Chuyên gia Chấm thầu (3 Adversarial Agents)</h1>
         <p style="font-size:0.875rem; color:var(--color-text-secondary); margin-top:0.25rem;">
-          Mỗi lỗi độc lập phải được xác minh bằng chứng riêng biệt. Cổng xuất hồ sơ chỉ mở khi còn 0 lỗi chặn. (Điểm hiển thị là điểm rà soát minh họa, không phải xác suất thắng).
+          Gói ${tender.id} (${tender.budgetShort}) · Mỗi điều kiện bắt buộc phải được xác minh độc lập (gồm cả hợp đồng tương tự NL-03). Cổng xuất hồ sơ chỉ mở khi 0 điều kiện chặn còn mở.
         </p>
       </div>
       <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
         <button class="btn btn-secondary" data-action="reset-audit">↺ Khôi phục trạng thái đầu</button>
         ${!canExport
           ? `<button class="btn btn-primary" data-action="fix-all-flags">⚡ Mô phỏng khắc phục toàn bộ (${openBlockers} mục)</button>`
-          : `<button class="btn btn-success" data-action="export-ready">⬇ Xuất Báo cáo Kiểm toán &amp; E-HSDT (.json)</button>`}
+          : `<button class="btn btn-success" data-action="export-ready">⬇ Xuất Báo cáo Kiểm toán (.json)</button>`}
       </div>
     </div>
 
@@ -30,7 +38,7 @@ export function renderAudit(state) {
       <div class="card-body" style="display:flex; align-items:center; justify-content:space-between; gap:1.5rem; flex-wrap:wrap;">
         <div style="min-width:260px;">
           <div style="font-size:0.75rem; font-weight:700; text-transform:uppercase; color:var(--color-text-muted);">
-            Điểm Rà Soát Minh Họa (Tách rời Cổng Đủ Điều Kiện Nộp)
+            Điểm Rà Soát Minh Họa (Tách rời Cổng Đủ Điều Kiện Xuất)
           </div>
           <div style="display:flex; align-items:baseline; gap:0.75rem; margin-top:0.25rem; flex-wrap:wrap;">
             <span class="mono" style="font-size:2.25rem; font-weight:800; color:var(--color-${tone});">${reviewScore}%</span>
@@ -44,13 +52,25 @@ export function renderAudit(state) {
             <div class="progress-fill ${tone}" style="width:${reviewScore}%"></div>
           </div>
           <div style="display:flex; justify-content:space-between; font-size:0.75rem; color:var(--color-text-muted); margin-top:0.4rem;">
-            <span>Còn lỗi chặn = Khóa xuất</span>
+            <span>Còn bất kỳ mục Pass/Fail nào chưa đạt = Khóa xuất</span>
             <span>Yêu cầu bắt buộc: 0 lỗi chặn</span>
             <span>100%</span>
           </div>
         </div>
       </div>
     </section>
+
+    ${!nl03Pass ? `
+      <section class="alert alert-warning" role="region" aria-label="Điều kiện chặn NL-03">
+        <div>
+          <strong>✕ Điều kiện chặn NL-03 (Chưa đủ hợp đồng tương tự):</strong> Cần 2 hợp đồng ≥ ${minValLabel} Tỷ nghiệm thu trong khung 36 tháng (${tender.cutoff36m} – ${tender.closingDate}). Hiện mới đạt <strong>${validContractCount}/2</strong> nên Cổng Xuất vẫn khóa cứng.
+        </div>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <button class="btn btn-primary btn-sm" data-action="add-valid-contract">+ Nạp HĐ 09/2024 (15/05/2024)</button>
+          <button class="btn btn-secondary btn-sm" data-action="go-shredder">Rà soát ma trận →</button>
+        </div>
+      </section>
+    ` : ''}
 
     <section class="grid-3" aria-label="Kết quả kiểm toán của 3 tác nhân phản biện">
       <!-- Agent 1: TWO independent checks (RED-01 Bond Date + RED-01B Webform/PDF Price) -->
@@ -66,23 +86,27 @@ export function renderAudit(state) {
         <!-- Check 1A -->
         <div class="evidence-box" style="padding:0.65rem; border-left-color:${f1a.resolved ? 'var(--color-success)' : 'var(--color-danger)'};">
           <div style="font-weight:700; font-size:0.8125rem; color:${f1a.resolved ? 'var(--color-success)' : 'var(--color-danger)'};">
-            ${f1a.resolved ? '✓ [ĐÃ ĐÓNG] 1A. Hạn bảo lãnh dự thầu: 155 ngày (≥ 150)' : '✕ 1A. Bảo lãnh thiếu 12 ngày hiệu lực (138 < 150)'}
+            ${f1a.resolved
+              ? `✓ [ĐÃ ĐÓNG] 1A. Hạn bảo lãnh dự thầu: ${spec.bondFixedDays} ngày (≥ ${spec.bondReqDays})`
+              : `✕ 1A. Bảo lãnh thiếu ${spec.bondReqDays - spec.bondReadDays} ngày hiệu lực (${spec.bondReadDays} < ${spec.bondReqDays})`}
           </div>
           <div style="font-size:0.75rem; color:var(--color-text-secondary); margin:0.25rem 0;">
-            Yêu cầu E-HSMT: ≥ 150 ngày (đến 07/06/2027) · Đọc được: 138 ngày (26/05/2027) · Nguồn: <span class="mono">Vault:BL-Draft#p.1</span> · Phụ trách: Tài chính.
+            Giá trị bảo lãnh: ${spec.bondAmount} · Yêu cầu: ≥ ${spec.bondReqDays} ngày (đến ${spec.bondReqUntil}) · Đọc được: ${spec.bondReadDays} ngày (${spec.bondReadUntil}) · Nguồn: <span class="mono">${spec.bondSource}</span>.
           </div>
           ${f1a.resolved
             ? '<span class="badge badge-success">Đạt mốc ngày</span>'
-            : '<button class="btn btn-primary btn-sm" data-action="fix-flag" data-flag-id="RED-01">Mô phỏng nạp bảo lãnh 155 ngày</button>'}
+            : `<button class="btn btn-primary btn-sm" data-action="fix-flag" data-flag-id="RED-01">Mô phỏng nạp bảo lãnh ${spec.bondFixedDays} ngày</button>`}
         </div>
 
         <!-- Check 1B -->
         <div class="evidence-box" style="padding:0.65rem; border-left-color:${f1b.resolved ? 'var(--color-success)' : 'var(--color-danger)'};">
           <div style="font-weight:700; font-size:0.8125rem; color:${f1b.resolved ? 'var(--color-success)' : 'var(--color-danger)'};">
-            ${f1b.resolved ? '✓ [ĐÃ ĐÓNG] 1B. Webform khớp 100% PDF (48.120.000.000 VNĐ)' : '✕ 1B. Chênh Webform ↔ PDF 15.000.000 VNĐ'}
+            ${f1b.resolved
+              ? `✓ [ĐÃ ĐÓNG] 1B. Webform khớp 100% PDF (${spec.webformPrice})`
+              : `✕ 1B. Chênh Webform ↔ PDF ${spec.priceGap}`}
           </div>
           <div style="font-size:0.75rem; color:var(--color-text-secondary); margin:0.25rem 0;">
-            Webform e-GP: <strong class="mono">48.120.000.000 VNĐ</strong> · Biểu giá PDF: <strong class="mono">48.135.000.000 VNĐ</strong> (cùng VAT) · Nguồn: <span class="mono">E-HSDT:Price#p.3</span> · Phụ trách: Bid Mgr.
+            Webform e-GP: <strong class="mono">${spec.webformPrice}</strong> · Biểu giá PDF: <strong class="mono">${spec.pdfPrice}</strong> (cùng VAT) · Nguồn: <span class="mono">${spec.priceSource}</span>.
           </div>
           ${f1b.resolved
             ? '<span class="badge badge-success">Đã khớp giá</span>'
@@ -105,16 +129,16 @@ export function renderAudit(state) {
         </div>
         <div style="font-size:0.75rem; color:var(--color-text-muted);" class="mono">Cross-Bid Graph + VNPT eKYC (Chuyên gia / Liên danh)</div>
         <div style="font-weight:700; font-size:0.9375rem; color:${f2.resolved ? 'var(--color-success)' : 'var(--color-danger)'};">
-          ${f2.resolved ? '[ĐÃ ĐÓNG] Đã bố trí chuyên gia Trần Q. T. (eKYC Verified)' : 'Xung đột lịch huy động Kiến trúc sư trưởng (Nguyễn M. H.)'}
+          ${f2.resolved ? spec.staffResolvedTitle : spec.staffConflictTitle}
         </div>
         <p style="font-size:0.8125rem; color:var(--color-text-secondary); flex:1;">
-          Kỹ sư nội bộ Nguyễn M. H. đang cam kết 100% thời gian tại gói IB2500411802 đến 06/2027. Đề xuất thay bằng chuyên gia hợp tác/liên danh Trần Q. T. (CCCD 001090***825 — đã xác thực VNPT eKYC, ẩn danh NĐ 13/2023, lịch trống 100%).
+          ${spec.staffConflictDetail}
         </p>
         <div style="display:flex; justify-content:space-between; align-items:center; padding-top:0.5rem; border-top:1px solid var(--color-border-default);">
           <span class="mono" style="font-size:0.75rem; font-weight:700; color:var(--color-brand-primary);">Phụ trách: HR / Bid Mgr</span>
           ${f2.resolved
             ? '<span class="badge badge-success">Đã xác minh</span>'
-            : '<button class="btn btn-primary btn-sm" data-action="fix-flag" data-flag-id="RED-02">Mô phỏng hoán đổi Trần Q. T.</button>'}
+            : `<button class="btn btn-primary btn-sm" data-action="fix-flag" data-flag-id="RED-02">${spec.staffFixBtn}</button>`}
         </div>
       </article>
 
@@ -123,21 +147,25 @@ export function renderAudit(state) {
         <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap;">
           <span style="font-weight:700; font-size:0.875rem;">Agent 3 · Kỹ thuật &amp; Citation Lock</span>
           <span class="badge ${f3.resolved ? 'badge-success' : 'badge-danger'}">
-            ${f3.resolved ? '✓ ĐẠT KIỂM TOÁN' : '✕ CHẶN XUẤT HỒ SƠ'}
+            ${f3.resolved ? '✓ ĐẠT KIỂM TOÁN' : (tState.kt14Status === 'pending_review' ? '⏳ CHỜ ĐỐI CHIẾU' : '✕ CHẶN XUẤT HỒ SƠ')}
           </span>
         </div>
         <div style="font-size:0.75rem; color:var(--color-text-muted);" class="mono">SmartBot RAG + Citation Lock Guardrail</div>
         <div style="font-weight:700; font-size:0.9375rem; color:${f3.resolved ? 'var(--color-success)' : 'var(--color-danger)'};">
-          ${f3.resolved ? `[ĐÃ ĐÓNG] Đã nạp ${state.kt14FileName} mở khóa KT-14` : 'Mục KT-14 (HSM FIPS 140-2 Level 3) chưa có datasheet gốc'}
+          ${f3.resolved
+            ? `[ĐÃ ĐÓNG] Đã mô phỏng đối chiếu ${tState.kt14FileName || spec.techSampleFile}`
+            : (tState.kt14Status === 'pending_review'
+              ? `Đã nhận tệp ngoài "${tState.kt14FileName}" — Chờ OCR & kỹ sư đối chiếu`
+              : spec.techMissingTitle)}
         </div>
         <p style="font-size:0.8125rem; color:var(--color-text-secondary); flex:1;">
-          Hệ thống phát hiện 1/22 hạng mục kỹ thuật chưa có trích dẫn tài liệu nguồn [Source#Page]. Bắt buộc đính kèm hoặc xác minh datasheet Thales Luna HSM v7.4 để mở khóa xuất hồ sơ.
+          ${spec.techMissingDetail}
         </p>
         <div style="display:flex; justify-content:space-between; align-items:center; padding-top:0.5rem; border-top:1px solid var(--color-border-default);">
           <span class="mono" style="font-size:0.75rem; font-weight:700; color:var(--color-brand-primary);">Phụ trách: SA</span>
           ${f3.resolved
             ? '<span class="badge badge-success">Đã xác minh</span>'
-            : '<button class="btn btn-primary btn-sm" data-action="fix-flag" data-flag-id="RED-03">Mô phỏng nạp Datasheet HSM</button>'}
+            : `<button class="btn btn-primary btn-sm" data-action="fix-flag" data-flag-id="RED-03">${spec.techFixBtn}</button>`}
         </div>
       </article>
     </section>

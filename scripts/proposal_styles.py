@@ -307,7 +307,7 @@ def architecture_svg(lang: str = "vi") -> str:
     if lang == "vi":
         l1 = "LỚP GIAO DIỆN THÍCH ỨNG VAI TRÒ (VNPT SmartUX SDK · Next.js / React)"
         l1_boxes = ["Giám đốc Kinh doanh\n(Go/No-Go · Audio Brief)", "Bid Manager / SA\n(Matrix · Citation Drafting)", "Pháp chế & Kiểm toán\n(Trap Radar · Audit Log)"]
-        l2 = "LỚP CỔNG BẢO MẬT & CHỦ QUYỀN DỮ LIỆU (RBAC · PII Masking NĐ 13/2023 · SHA-256 Audit)"
+        l2 = "LỚP CỔNG BẢO MẬT & CHỦ QUYỀN DỮ LIỆU (RBAC · Ẩn danh PII Luật 91/2025 & NĐ 356/2025 · SHA-256 Audit)"
         l3 = "LỚP ĐIỀU PHỐI LAI (HYBRID NEURO-SYMBOLIC ORCHESTRATION ENGINE)"
         l3_a = "Deterministic Rule Engine\n(Python — Kiểm chứng 100%)\n• Webform↔PDF · Mốc 36 tháng\n• Bảo lãnh (<50Tr mẫu) & liên danh\n• Trùng nhân sự đa gói & Phụ lục diff"
         l3_b = "Adversarial 3-Agent Panel\n(Tách Cổng Đủ Điều Kiện Xuất)\n• Agent 1: Luật 22/2023 & TT 79/2025\n• Agent 2: Năng lực & eKYC Liên danh\n• Agent 3: Kỹ thuật & Citation Lock"
@@ -319,7 +319,7 @@ def architecture_svg(lang: str = "vi") -> str:
     else:
         l1 = "ROLE-ADAPTIVE PRESENTATION LAYER (VNPT SmartUX SDK · Next.js / React)"
         l1_boxes = ["Executive / Bid Sponsor\n(Go/No-Go · Audio Brief)", "Bid Manager / Solutions Architect\n(Matrix · Citation Drafting)", "Legal & Bid Auditor\n(Trap Radar · Audit Log)"]
-        l2 = "SOVEREIGN SECURITY & PRIVACY GATEWAY (RBAC · Decree 13/2023 PII Masking · SHA-256 Audit)"
+        l2 = "SOVEREIGN SECURITY & PRIVACY GATEWAY (RBAC · Law 91/2025 & Decree 356/2025 PII Masking · SHA-256 Audit)"
         l3 = "HYBRID NEURO-SYMBOLIC ORCHESTRATION ENGINE (FastAPI)"
         l3_a = "Deterministic Rule Engine\n(Python — 100% Verifiable)\n• Webform↔PDF · 36-mo cutoff\n• Bid bond (<50M rule) & JV format\n• Cross-bid staff & Addendum Diff"
         l3_b = "Adversarial 3-Agent Panel\n(Hard Pass/Fail Export Gate)\n• Agent 1: Law 22/2023 & Cir. 79/2025\n• Agent 2: Capacity & Partner eKYC\n• Agent 3: Tech & Citation Lock"

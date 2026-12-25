@@ -122,7 +122,7 @@ def build_vn_html() -> str:
     <tr>
       <td><strong>Phần 6.</strong> Khả thi &amp; Rủi ro</td>
       <td class="td-center"><strong>10đ</strong></td>
-      <td>6.1 Nguồn dữ liệu e-GP công khai hợp pháp · 6.2 Quản trị 7 rủi ro trọng yếu, tuân thủ NĐ 13/2023/NĐ-CP &amp; bản quyền Open-Source.</td>
+      <td>6.1 Nguồn dữ liệu e-GP công khai hợp pháp · 6.2 Quản trị 7 rủi ro trọng yếu, thiết kế RBAC/PII theo Luật 91/2025/QH15 &amp; NĐ 356/2025/NĐ-CP và bản quyền Open-Source.</td>
       <td>Risk Register (giảm rủi ro 17,1 → 2,9, -83,3%) tại Sheet <span class="mono">5_Risk_Compliance_Register</span>.</td>
     </tr>
   </tbody>
@@ -194,7 +194,7 @@ def build_vn_html() -> str:
   <li><strong>Nút thắt nhân lực &amp; xung đột nguồn lực đa gói:</strong> Thời gian chuẩn bị E-HSDT trong nước tối thiểu 10 ngày, thực tế một ê-kíp mất <strong>3–10 ngày làm việc (~52 giờ công)</strong> cho mỗi hồ sơ. Ngay cả khi thấy 2 gói GO hấp dẫn cùng lúc, đội thầu dễ rơi vào cảnh <strong>2 gói cùng tranh 1 Kiến trúc sư trưởng</strong> và buộc phải bỏ 1 gói.</li>
   <li><strong>Tỷ lệ bị loại trực tiếp ("Chết từ vòng gửi xe") rất cao (20%–50%+ ở gói phức tạp):</strong> Nhà thầu thường bị loại do các lỗi hoàn toàn kiểm tra được bằng quy tắc xác định: <em>lệch giá Webform e-GP ↔ file PDF</em>; <em>bảo lãnh thiếu ngày hiệu lực hoặc không đồng nhất thể thức liên danh</em>; <em>hợp đồng tương tự ngoài khung 36 tháng</em>; và <strong>nhân sự chủ chốt trùng lịch</strong>.</li>
   <li><strong>Tiêu chí có dấu hiệu hạn chế cạnh tranh &amp; Phụ lục sửa đổi E-HSMT giữa chừng:</strong> Các phụ lục scan vẫn dễ xuất hiện thông số định hướng hãng; đồng thời khi Chủ đầu tư phát hành Phụ lục sửa đổi sát ngày đóng thầu, việc đọc lại toàn bộ 200 trang dễ bỏ sót dòng thay đổi.</li>
-  <li><strong>Rủi ro pháp lý khi dùng AI công cộng thiếu kiểm soát:</strong> Kê khai sai thông số do LLM hallucination có rủi ro bị xử lý gian lận theo Luật Đấu thầu, còn gửi CCCD nhân sự ra server nước ngoài vi phạm trực tiếp <strong>Nghị định 13/2023/NĐ-CP</strong>.</li>
+  <li><strong>Rủi ro pháp lý khi dùng AI công cộng thiếu kiểm soát:</strong> Kê khai sai thông số do LLM hallucination có rủi ro bị xử lý gian lận theo Luật Đấu thầu, còn gửi CCCD nhân sự ra server nước ngoài tạo rủi ro lớn dưới khung <strong>Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15 &amp; Nghị định 356/2025/NĐ-CP</strong> (hiệu lực 01/01/2026, thay thế NĐ 13/2023).</li>
 </ol>
 
 <!-- ==================== SECTION 2: VALUE & MARKET (15 PTS) ==================== -->
@@ -308,7 +308,7 @@ def build_vn_html() -> str:
       <td class="td-right">22% (+4%) / 1.198,1 Tr</td>
     </tr>
     <tr class="ok">
-      <td><strong>Lợi ích Ròng dự phóng / Tỷ lệ Ròng-trên-Phí / Hoàn vốn</strong></td>
+      <td><strong>Lợi ích Ròng dự phóng / Tỷ lệ Ròng-trên-Phí / Hoàn vốn quy đổi*</strong></td>
       <td class="td-right">—</td>
       <td class="td-right"><strong>761,8 Tr · 10,6x · 1,0 tháng</strong></td>
       <td class="td-right"><strong>1.350,7 Tr · 18,8x · 0,6 tháng</strong></td>
@@ -351,7 +351,7 @@ def build_vn_html() -> str:
     <tr><td>7. Deterministic Engine: Webform↔PDF độc lập, mốc 36 tháng, bảo lãnh liên danh</td><td class="td-center ok">1,0</td><td class="td-center no">0,0</td><td class="td-center no">0,0</td><td class="td-center mid">0,5</td><td class="td-center no">0,0</td></tr>
     <tr><td>8. Phát hiện Xung đột Lịch Huy động Nhân sự đa gói ("đeo nhiều tròng")</td><td class="td-center ok">1,0</td><td class="td-center no">0,0</td><td class="td-center no">0,0</td><td class="td-center no">0,0</td><td class="td-center no">0,0</td></tr>
     <tr><td>9. Triển khai Có Chủ quyền tại VN (VNPT Cloud ATTT L3 / AWS VPC)</td><td class="td-center ok">1,0</td><td class="td-center ok">1,0</td><td class="td-center no">0,0</td><td class="td-center no">0,0</td><td class="td-center no">0,0</td></tr>
-    <tr><td>10. [Hệ sinh thái] Xác thực chuyên gia thuê ngoài/liên danh eKYC &amp; NĐ 13</td><td class="td-center ok">1,0</td><td class="td-center no">0,0</td><td class="td-center no">0,0</td><td class="td-center no">0,0</td><td class="td-center no">0,0</td></tr>
+    <tr><td>10. [Hệ sinh thái] Xác thực chuyên gia thuê ngoài/liên danh eKYC &amp; ẩn danh PII (NĐ 356/2025)</td><td class="td-center ok">1,0</td><td class="td-center no">0,0</td><td class="td-center no">0,0</td><td class="td-center no">0,0</td><td class="td-center no">0,0</td></tr>
     <tr><td>11. [Hệ sinh thái] Voice Bid War-Room &amp; Audio Brief 90s (SmartVoice)</td><td class="td-center ok">1,0</td><td class="td-center no">0,0</td><td class="td-center no">0,0</td><td class="td-center no">0,0</td><td class="td-center mid">0,5</td></tr>
     <tr><td>12. [Hệ sinh thái] Giao diện thích ứng 3 vai trò theo hành vi + RBAC (SmartUX)</td><td class="td-center ok">1,0</td><td class="td-center mid">0,5</td><td class="td-center mid">0,5</td><td class="td-center mid">0,5</td><td class="td-center no">0,0</td></tr>
     <tr>
@@ -430,7 +430,7 @@ def build_vn_html() -> str:
       <td><strong>VNPT eKYC</strong><br/><span class="mono">(VNPT AI · P1)</span></td>
       <td>Xác thực CCCD/thật-giả hồ sơ <strong>chuyên gia thuê ngoài, cộng tác viên dự án &amp; nhân sự đối tác liên danh</strong> (nhóm có rủi ro giả chứng chỉ/mượn tên cao).</td>
       <td><em>Ưu:</em> Chuẩn xác thực định danh hàng đầu VN (không dùng gượng ép cho nhân viên nội bộ HR đã nắm).<br/><em>Hạn chế:</em> Chứa dữ liệu PII nhạy cảm.</td>
-      <td>Gọi 1 lần khi onboarding chuyên gia/liên danh; lập tức ẩn danh PII (<span class="mono">001090***825</span>) trước khi lưu trữ theo NĐ 13/2023.</td>
+      <td>Gọi 1 lần khi onboarding chuyên gia/liên danh; ẩn danh PII theo RBAC (<span class="mono">001090***825</span>) &amp; tự che khi đổi vai trò theo khung Luật 91/2025 &amp; NĐ 356/2025.</td>
     </tr>
     <tr>
       <td><strong>VNPT SmartUX</strong><br/><span class="mono">(SDK · P1)</span></td>
@@ -474,7 +474,7 @@ def build_vn_html() -> str:
 <h1 class="sec-title">Phần 5. Thiết kế, Kiến trúc Giải pháp &amp; Phạm vi MVP Vòng 2 <span class="pts-pill">15 / 100 điểm</span></h1>
 
 <h2 class="sub-title">5.1. Thiết kế Chức năng, Luồng Nghiệp vụ 4 Module &amp; Minh họa Prototype Thật (5đ)</h2>
-<p>Đội thi đã xây dựng sẵn <strong>Interactive Clickable Web Prototype</strong> chuẩn WCAG 2.1 AA mô phỏng trọn vẹn 4 bước nghiệp vụ khép kín trên gói thầu CNTT thực tế <em>48,5 tỷ VNĐ (TBMT: IB2500489210-00)</em>: <strong>(1) Batch Triage &amp; Điều phối 2 gói GO + Audio Brief</strong> → <strong>(2) Shredder, Rà soát TT 79/2025 &amp; Phụ lục sửa đổi v1.0→v1.1</strong> → <strong>(3) Citation-Locked Drafting &amp; Voice War-Room</strong> → <strong>(4) Giả lập Tổ Chấm thầu 3 Agent tách Cổng Đủ Điều Kiện Xuất khỏi điểm rà soát (68% → 97%)</strong> &amp; <strong>(5) Sovereign Vault tích hợp VNPT eKYC ẩn danh NĐ 13/2023</strong>.</p>
+<p>Đội thi đã xây dựng sẵn <strong>Interactive Clickable Web Prototype v3.1</strong> chuẩn WCAG 2.1 AA tách dữ liệu độc lập theo từng gói thầu (<em>Đồng Nai 48,5 tỷ &amp; Cần Thơ 22,0 tỷ</em>): <strong>(1) Batch Triage &amp; Điều phối 2 gói GO dùng 2 KTS độc lập</strong> → <strong>(2) Shredder, Rà soát TT 79/2025 &amp; Phụ lục sửa đổi v1.0→v1.1 (chuyển KT-11 sang chờ kiểm lại)</strong> → <strong>(3) Citation-Locked Drafting (tách chọn tệp ngoài khỏi xác minh nguồn) &amp; Voice War-Room</strong> → <strong>(4) Giả lập Tổ Chấm thầu 3 Agent tách Cổng Xuất khỏi điểm rà soát (68% → 97%, kiểm đồng thời ngày 36 tháng &amp; giá trị NL-03)</strong> &amp; <strong>(5) Sovereign Vault eKYC với RBAC ẩn danh PII theo Luật 91/2025 &amp; NĐ 356/2025</strong>.</p>
 
 <div class="figure-grid">
   <div class="figure">
@@ -483,7 +483,7 @@ def build_vn_html() -> str:
   </div>
   <div class="figure">
     <img src="{shot_shredder}" alt="Màn hình Shredder, Trap Radar TT 79/2025 và Theo dõi Phụ lục Sửa đổi" />
-    <div class="figure-cap"><strong>Hình 5.2:</strong> <em>Shredder &amp; Addendum Diff (v1.0 → v1.1)</em> — Khoanh đúng 2/7 dòng thay đổi (SLA 99,98% &amp; mốc 36 tháng NL-03), bảo toàn 5/7 dòng đã duyệt &amp; rà soát theo Luật 22/2023 + <strong>TT 79/2025/TT-BTC</strong>.</div>
+    <div class="figure-cap"><strong>Hình 5.2:</strong> <em>Shredder &amp; Addendum Diff (v1.0 → v1.1)</em> — Khoanh đúng 2/7 dòng thay đổi (KT-11 chờ kiểm lại SLA 99,98% &amp; mốc 36 tháng NL-03), giữ nguyên trạng thái 5/7 dòng không đổi theo Luật 22/2023 + <strong>TT 79/2025/TT-BTC</strong>.</div>
   </div>
   <div class="figure">
     <img src="{shot_audit_before}" alt="Hội đồng Giả lập Tổ Chấm thầu tách độc lập bảo lãnh và Webform PDF" />
@@ -498,7 +498,7 @@ def build_vn_html() -> str:
 <h2 class="sub-title">5.2. Kiến trúc Hệ thống Tổng thể &amp; Luồng Dữ liệu Có Chủ quyền (5đ)</h2>
 <div class="svg-wrap">
   {arch_svg}
-  <div style="font-size:7.8pt; color:#475569; margin-top:4px;"><strong>Hình 5.5:</strong> Kiến trúc 5 tầng của AegisBid OS — Tách biệt lớp cổng bảo mật/ẩn danh PII NĐ 13, lớp điều phối Lai (Deterministic + 3-Agent LLM + Citation Lock), 5 dịch vụ VNPT AI và tùy chọn hạ tầng Dual-Sovereign (VNPT Cloud ATTT Cấp 3 / AWS Private VPC – G-AsiaPacific).</div>
+  <div style="font-size:7.8pt; color:#475569; margin-top:4px;"><strong>Hình 5.5:</strong> Kiến trúc 5 tầng của AegisBid OS — Tách biệt lớp cổng bảo mật/ẩn danh PII (Luật 91/2025 &amp; NĐ 356/2025), lớp điều phối Lai (Deterministic + 3-Agent LLM + Citation Lock), 5 dịch vụ VNPT AI và tùy chọn hạ tầng Dual-Sovereign (VNPT Cloud ATTT Cấp 3 / AWS Private VPC – G-AsiaPacific).</div>
 </div>
 
 <h2 class="sub-title">5.3. Kế hoạch &amp; Phạm vi MVP Vòng 2 (Sprint 4 Ngày: 29/12/2026 – 02/01/2027) (5đ)</h2>
@@ -514,7 +514,7 @@ def build_vn_html() -> str:
   <tbody>
     <tr><td><strong>Ngày 1</strong><br/>(29/12)</td><td>Tích hợp thật <strong>VNPT SmartReader</strong> OCR + Parser bảng + dựng PostgreSQL/pgvector nạp Legal KB (Luật 22/2023, NĐ 214/2025 &amp; TT 79/2025/TT-BTC) và 1 bộ Sovereign Vault mẫu.</td><td>Upload thành công PDF E-HSMT thật từ e-GP, trích xuất JSON Compliance Matrix &lt; 60s.</td></tr>
     <tr><td><strong>Ngày 2</strong><br/>(30/12)</td><td>Tích hợp <strong>VNPT SmartBot nâng cao</strong> (Trap Radar + Citation-Locked Drafting + sinh Công văn <span class="mono">.docx</span>) &amp; <strong>VNPT SmartVoice</strong> (War-Room STT/Summary + Audio Brief).</td><td>Khóa thành công 100% yêu cầu thiếu datasheet; sinh chuẩn Công văn làm rõ &amp; trích Action Items họp.</td></tr>
-    <tr><td><strong>Ngày 3</strong><br/>(31/12)</td><td>Hoàn thiện <strong>Deterministic Rule Engine</strong> + <strong>Adversarial 3-Agent Simulator</strong> + tích hợp <strong>VNPT eKYC</strong> (ẩn danh NĐ 13) + nhúng <strong>VNPT SmartUX SDK</strong> vào Web App.</td><td>Chạy trọn luồng kiểm toán tách Cổng Xuất live; pass 50/50 unit test kiểm tra biên (mốc 36 tháng, bảo lãnh).</td></tr>
+    <tr><td><strong>Ngày 3</strong><br/>(31/12)</td><td>Hoàn thiện <strong>Deterministic Rule Engine</strong> + <strong>Adversarial 3-Agent Simulator</strong> + tích hợp <strong>VNPT eKYC</strong> (ẩn danh PII NĐ 356/2025) + nhúng <strong>VNPT SmartUX SDK</strong> vào Web App.</td><td>Chạy trọn luồng kiểm toán tách Cổng Xuất live; pass 50/50 unit test kiểm tra biên (mốc 36 tháng, bảo lãnh).</td></tr>
     <tr><td><strong>Ngày 4</strong><br/>(01–02/01)</td><td>Triển khai lên Cloud (Docker), chạy bộ benchmark KPI 6 phân hệ, quay Video Demo End-to-End và hoàn thiện Tài liệu thuyết minh MVP song ngữ (VN + EN).</td><td>URL demo công khai ổn định, 0 lỗi console, bộ hồ sơ Vòng 2 đầy đủ trước hạn 02/01/2027.</td></tr>
   </tbody>
 </table>
@@ -550,7 +550,7 @@ def build_vn_html() -> str:
     <tr>
       <td><strong>3. Sovereign Enterprise Vault (Demo)</strong></td>
       <td>Hồ sơ năng lực doanh nghiệp CNTT giả lập theo chuẩn thực tế (HĐ tương tự, BCTC, Datasheet Cloud, Nhân sự).</td>
-      <td><strong>Tuân thủ 100% Nghị định 13/2023/NĐ-CP:</strong> Dữ liệu nhân sự giả lập/ẩn danh hoàn toàn; áp dụng PII Masking và RBAC tự che khi đổi vai trò.</td>
+      <td><strong>Bảo vệ dữ liệu cá nhân (Luật 91/2025 &amp; NĐ 356/2025):</strong> Dữ liệu nhân sự giả lập; hạn chế xem số giấy tờ ở vai trò Pháp chế theo RBAC &amp; tự ẩn lại khi đổi vai trò (đề nghị Pháp chế rà soát trước vận hành thực).</td>
     </tr>
     <tr>
       <td><strong>4. Bộ Benchmark &amp; 10 Hồ sơ Đối chứng</strong></td>
@@ -587,9 +587,9 @@ def build_vn_html() -> str:
       <td>Triển khai 100% nội địa trên <strong>VNPT Cloud (ISO 27001, ATTT Cấp 3)</strong> hoặc <strong>AWS Private VPC</strong>; zero retention bên thứ ba; mã hóa AES-256 &amp; BYOK.</td>
     </tr>
     <tr>
-      <td><strong>R-04. Quyền riêng tư (NĐ 13/2023)</strong></td>
+      <td><strong>R-04. Dữ liệu cá nhân (NĐ 356/2025)</strong></td>
       <td class="td-center"><strong>16 → 2</strong></td>
-      <td>Kiểm tra RBAC chặt trước khi trả PII; mặc định ẩn danh (<span class="mono">001090***825</span>) và <strong>tự che lại khi đổi vai trò</strong>; demo dùng 100% dữ liệu giả lập.</td>
+      <td>Hạn chế xem CCCD ở vai trò Pháp chế theo RBAC, mặc định ẩn (<span class="mono">001090***825</span>) &amp; <strong>tự ẩn khi đổi vai trò</strong>; demo dùng dữ liệu giả lập; Pháp chế rà soát khung <strong>Luật 91/2025 &amp; NĐ 356/2025</strong> (hiệu lực 01/01/2026) trước triển khai.</td>
     </tr>
     <tr>
       <td><strong>R-05. OCR mờ &amp; Phụ lục Sửa đổi</strong></td>
@@ -612,7 +612,7 @@ def build_vn_html() -> str:
 <h2 class="sub-title">Danh mục Nguồn Tài liệu Tham khảo &amp; Trích dẫn Chính thức</h2>
 <ol style="font-size:7.6pt; color:#334155;">
   <li><strong>Quốc hội nước CHXHCN Việt Nam (2023):</strong> <em>Luật Đấu thầu số 22/2023/QH15</em> (Điều 44), <strong>Chính phủ (2025):</strong> <em>Nghị định số 214/2025/NĐ-CP</em> &amp; <strong>Bộ Tài chính (2025):</strong> <em>Thông tư số 79/2025/TT-BTC</em> (hiệu lực từ 04/08/2025, thay thế Thông tư 22/2024/TT-BKHĐT; quy định mẫu E-HSMT và cam kết bảo đảm dự thầu dưới 50 triệu theo điều kiện mẫu).</li>
-  <li><strong>Chính phủ nước CHXHCN Việt Nam (2023):</strong> <em>Nghị định số 13/2023/NĐ-CP</em> về Bảo vệ dữ liệu cá nhân.</li>
+  <li><strong>Quốc hội (2025) &amp; Chính phủ nước CHXHCN Việt Nam (2025):</strong> <em>Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15</em> &amp; <em>Nghị định số 356/2025/NĐ-CP</em> (hiệu lực từ 01/01/2026, thay thế Nghị định 13/2023/NĐ-CP; quy định bảo vệ dữ liệu cá nhân trong AI, Big Data, Cloud).</li>
   <li><strong>Báo Đấu thầu / Dân Trí / Thanh Niên / Công Lý (2025):</strong> Số liệu tổng kết Hệ thống mạng đấu thầu quốc gia e-GP 2024–2025 (99,99% đấu thầu qua mạng, 106.113 gói qua mạng / 124.304 gói đăng tải, 1,2–1,435 triệu tỷ VNĐ, 220.360 nhà thầu, 96.290 chủ đầu tư, 2,78 nhà thầu/gói, tiết kiệm 7,29%).</li>
   <li><strong>Bộ Thông tin và Truyền thông / Báo Đấu thầu / HTV (2024–2025):</strong> Thống kê hệ sinh thái doanh nghiệp công nghệ số Việt Nam (73.788 DN cuối 2024; 75.000–76.000 DN giữa 2025; doanh thu gần 158 tỷ USD).</li>
   <li><strong>Bộ Tài chính &amp; DauThau.asia (2024–2025):</strong> Quy định chi phí nộp E-HSDT, thời hạn làm rõ 3 ngày làm việc, phân tích lỗi loại trực tiếp và bảng giá công khai các gói phần mềm DauThau.info (14–21 triệu VNĐ/gói/năm).</li>

@@ -103,7 +103,7 @@ def build_sheet1_tam(wb):
     ws.views.sheetView[0].showGridLines = True
     style_banner(
         ws, 7,
-        "AEGISBID OS v3.0 — MÔ HÌNH QUY MÔ THỊ TRƯỜNG (TAM – SAM – SOM) & DỰ PHÓNG ARR 3 NĂM",
+        "AEGISBID OS v3.1 — MÔ HÌNH QUY MÔ THỊ TRƯỜNG (TAM – SAM – SOM) & DỰ PHÓNG ARR 3 NĂM",
         "Đội thi Hustler (Thái Trọng Đăng, Vi Tuấn Khoa, Lê Huỳnh Tấn Vũ) | VNPT AI Hackathon 2026 | Chủ đề 06 | Công thức động 100%"
     )
 
@@ -258,11 +258,11 @@ def build_sheet2_roi(wb):
         ("Giá trị trung bình 1 gói CNTT SME (Tr VNĐ)", 8000, 8000, 8000, "#,##0", "8 Tỷ VNĐ/gói (giả định thận trọng cho phân khúc SME/SI)"),
         ("Biên lợi nhuận ròng dự án CNTT (%)", 0.08, 0.08, 0.08, "0.0%", "8% biên ròng sau thuế & chi phí tài chính"),
         ("Lợi nhuận ròng tăng thêm quy công 15% cho phần mềm (Tr VNĐ)", 0, "=(C14-$B$14)*C15*C16*0.15", "=(D14-$B$14)*D15*D16*0.15", "#,##0.0", "Hệ số quy công phần mềm thận trọng: chỉ tính 15% lợi nhuận tăng thêm"),
-        ("Chi phí thuê bao AegisBid OS Pro / năm (Tr VNĐ)", 0, 72.0, 72.0, "#,##0.0", "6 Triệu VNĐ/tháng × 12 tháng"),
+        ("Chi phí thuê bao AegisBid OS Pro / năm (Tr VNĐ)", 0, "='1_TAM_SAM_SOM'!D17", "='1_TAM_SAM_SOM'!D17", "#,##0.0", "Liên kết động tới gói Pro Sheet 1 (6 Tr/tháng × 12 tháng)"),
         ("TỔNG LỢI ÍCH RÒNG DỰ PHÓNG / NĂM (Sau trừ phí, Tr VNĐ)", 0, "=C12+C17-C18", "=D12+D17-D18", "#,##0.0", "Gồm công suất giải phóng thực tế (0% trùng) + lợi nhuận quy công - phí"),
         ("TỶ LỆ LỢI ÍCH RÒNG / PHÍ THUÊ BAO (Net Benefit-to-Fee)", 0, "=C19/C18", "=D19/D18", "0.0\"x\"", "10,6x (Thận trọng) – 18,8x (Mục tiêu) — Công thức Net đúng chuẩn CFO"),
         ("Tỷ lệ Lợi ích Ròng CHỈ TỪ LỢI NHUẬN MỚI (Bỏ hẳn quy đổi giờ)", 0, "=(C17-C18)/C18", "=(D17-D18)/D18", "0.0\"x\"", "6,7x (Thận trọng) – 15,6x (Mục tiêu) ngay cả khi định giá giờ dư = 0đ!"),
-        ("Thời gian hoàn vốn dự phóng theo giả định (Tháng)", 0, "=C18/((C12+C17)/12)", "=D18/((D12+D17)/12)", "0.0\" tháng\"", "Hoàn vốn dự phóng 0,6 – 1,0 tháng (theo giả định mô phỏng)"),
+        ("Thời gian hoàn vốn dự phóng theo lợi ích quy đổi (Tháng)", 0, "=C18/((C12+C17)/12)", "=D18/((D12+D17)/12)", "0.0\" tháng\"", "Dự phóng theo tổng lợi ích quy đổi (0,6 – 1,0 tháng; chưa đo thực tế)"),
     ]
     for i, (label, b, c, d, fmt, note) in enumerate(rows_a, start=6):
         ws.cell(i, 1, label)
@@ -317,10 +317,10 @@ def build_sheet2_roi(wb):
     ws.cell(32, 6, "~189.400 VNĐ/gói thầu ước tính (dựa trên giả định đơn giá API)")
     apply_row_style(ws, 32, 6, fill_hex=SLATE_BG, bold=True)
 
-    ws.cell(33, 1, "Doanh thu thuê bao gói Pro / Khách hàng / Tháng")
-    ws.cell(33, 5, 6000000).number_format = "#,##0"
-    ws.cell(33, 5).font = FONT_INPUT
-    ws.cell(33, 6, "6.000.000 VNĐ/tháng (đồng bộ Sheet 1)")
+    ws.cell(33, 1, "Doanh thu thuê bao gói Pro / Khách hàng / Tháng (Liên kết Sheet 1)")
+    ws.cell(33, 5, "='1_TAM_SAM_SOM'!C17*1000000").number_format = "#,##0"
+    ws.cell(33, 5).font = FONT_BOLD
+    ws.cell(33, 6, "Liên kết động tới ô C17 Sheet 1 (6.000.000 VNĐ/tháng)")
     apply_row_style(ws, 33, 6, fill_hex=WHITE)
 
     ws.cell(34, 1, "BIÊN LỢI NHUẬN GỘP SAAS TẠI MỨC Ô B25 (%)")
@@ -368,7 +368,7 @@ def build_sheet3_competitive(wb):
         (7, "Deterministic Rule Engine: Webform↔PDF độc lập, hạn bảo lãnh, mốc 36 tháng & liên danh", 1.0, 0.0, 0.0, 0.5, 0.0),
         (8, "Phát hiện Xung đột Lịch Huy động Nhân sự đa gói ('đeo nhiều tròng' — Cross-Bid Graph)", 1.0, 0.0, 0.0, 0.0, 0.0),
         (9, "Triển khai AI Có Chủ quyền tại Việt Nam (VNPT Cloud ATTT L3 / AWS Private VPC)", 1.0, 1.0, 0.0, 0.0, 0.0),
-        (10, "[Hệ sinh thái P1] VNPT eKYC xác thực chuyên gia thuê ngoài/liên danh & ẩn danh NĐ 13", 1.0, 0.0, 0.0, 0.0, 0.0),
+        (10, "[Hệ sinh thái P1] VNPT eKYC xác thực chuyên gia thuê ngoài/liên danh & ẩn danh PII (Luật 91/2025 · NĐ 356/2025)", 1.0, 0.0, 0.0, 0.0, 0.0),
         (11, "[Hệ sinh thái P1] Voice Bid War-Room & Audio Brief 90s (VNPT SmartVoice STT/TTS)", 1.0, 0.0, 0.0, 0.0, 0.5),
         (12, "[Hệ sinh thái P1] Giao diện thích ứng 3 vai trò theo hành vi + RBAC (VNPT SmartUX)", 1.0, 0.5, 0.5, 0.5, 0.0),
     ]
@@ -497,7 +497,7 @@ def build_sheet5_risk(wb):
     style_banner(
         ws, 8,
         "MA TRẬN QUẢN TRỊ RỦI RO & TUÂN THỦ PHÁP LÝ (RISK & COMPLIANCE REGISTER)",
-        "Đáp ứng Tiêu chí 6.2 (Vòng 1) & 3.4 (Vòng 2): Luật 22/2023/QH15, NĐ 214/2025/NĐ-CP, Thông tư 79/2025/TT-BTC (04/08/2025) & NĐ 13/2023"
+        "Đáp ứng Tiêu chí 6.2 (Vòng 1) & 3.4 (Vòng 2): Luật 22/2023/QH15, NĐ 214/2025, TT 79/2025/TT-BTC, Luật 91/2025/QH15 & NĐ 356/2025/NĐ-CP (hiệu lực 01/01/2026)"
     )
     style_table_header(ws, 4, ["Mã", "Nhóm Rủi ro", "Mô tả Rủi ro Trọng yếu", "Xác suất (1–5)", "Tác động (1–5)", "Điểm Rủi ro Gốc", "Biện pháp Kiểm soát & Phòng ngừa", "Điểm Rủi ro Còn lại"])
 
@@ -505,7 +505,7 @@ def build_sheet5_risk(wb):
         ("R-01", "AI Hallucination & Pháp lý", "LLM tự bịa thông số kỹ thuật hoặc chấm 'Sẵn sàng nộp' khi còn lỗi chặn bắt buộc", 4, 5, "Cơ chế Citation Lock bắt buộc [Source#Page]; tách cứng Cổng Đủ Điều Kiện Xuất (0 lỗi chặn) khỏi điểm rà soát minh họa; Deterministic Engine kiểm 100% số/ngày", 3),
         ("R-02", "Văn bản Pháp lý Lỗi thời", "Hệ thống trích dẫn thông tư đã hết hiệu lực (VD TT 22/2024 đã bị TT 79/2025/TT-BTC thay từ 04/08/2025)", 4, 5, "Quản trị Legal KB theo phiên bản hiệu lực (Rule Versioning theo ngày phát hành E-HSMT); trích yêu cầu trực tiếp từ chính E-HSMT; bắt buộc Pháp chế rà soát", 3),
         ("R-03", "Bảo mật & Chủ quyền Dữ liệu", "Rò rỉ bí mật đơn giá bỏ thầu, BCTC, hợp đồng khách hàng ra nhà cung cấp AI nước ngoài", 4, 5, "Triển khai 100% trên VNPT Cloud (ISO 27001, ATTT Cấp 3) hoặc AWS Private VPC (G-AsiaPacific); zero data retention bên thứ ba; mã hóa AES-256 & BYOK", 3),
-        ("R-04", "Quyền riêng tư (NĐ 13/2023)", "Lộ lọt CCCD nhân sự qua giao diện hoặc phân quyền sai (vai trò không phải Admin xem được PII)", 4, 4, "Kiểm tra RBAC chặt trước khi trả PII; mặc định ẩn danh (001090***825) và TỰ ĐỘNG che lại mỗi khi đổi vai trò; demo chỉ dùng dữ liệu giả lập 100%", 2),
+        ("R-04", "Dữ liệu cá nhân (Luật 91/2025 · NĐ 356/2025)", "Lộ lọt CCCD nhân sự qua giao diện hoặc trích dẫn sai NĐ 13/2023 (đã hết hiệu lực từ 01/01/2026)", 4, 4, "Kiểm tra RBAC chặt (chặn vai trò Pháp chế xem CCCD) và TỰ ĐỘNG che lại khi đổi vai trò; dữ liệu demo giả lập; đề nghị Pháp chế rà soát đầy đủ NĐ 356/2025 trước vận hành thực", 2),
         ("R-05", "Chất lượng OCR & Phụ lục sửa đổi", "Đọc sai bảng scan mờ hoặc bỏ sót yêu cầu đổi mới khi Chủ đầu tư ra Phụ lục sửa đổi E-HSMT", 4, 4, "Hiển thị ảnh crop trang gốc 1-click verify + phân hệ Theo dõi Tác động Phụ lục Sửa đổi (v1.0→v1.1) chỉ khoanh đúng dòng thay đổi & bảo toàn mục đã duyệt", 4),
         ("R-06", "Ngôn ngữ Công văn Làm rõ", "Dùng từ cáo buộc 'cài cắm' thiếu căn cứ pháp lý đầy đủ làm xấu quan hệ với Bên mời thầu", 3, 4, "Chuẩn hóa ngôn ngữ trung lập ('có dấu hiệu hạn chế cạnh tranh — mời Pháp chế đối chiếu điều khoản & duyệt dự thảo'); Human-in-the-loop bắt buộc", 2),
         ("R-07", "Rủi ro Tiến độ Sprint 4 ngày V2", "Nối đồng thời 5 dịch vụ VNPT AI trong 4 ngày Tết Dương lịch có thể gặp giới hạn quota/sandbox", 4, 4, "Phân tầng P0 (Bắt buộc live 100%: SmartReader, SmartBot+, Rule Engine, 3-Agent, Batch Triage) vs P1 (SmartVoice, eKYC, SmartUX có fallback an toàn); kỷ luật Not Doing", 3),

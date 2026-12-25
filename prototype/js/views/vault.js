@@ -1,9 +1,10 @@
-import { VAULT_PERSONNEL } from '../data.js';
+import { PRIVACY_LEGAL_NOTE, VAULT_PERSONNEL } from '../data.js';
 
 export function renderVault(state) {
   const tender = state.getActiveTender();
   const canUnmask = state.role === 'admin';
   const showFullId = canUnmask && !state.maskPii;
+  const minValLabel = String(tender.nl03MinBillion).replace('.', ',');
 
   const personnelRows = VAULT_PERSONNEL.map(p => `
     <tr>
@@ -41,11 +42,11 @@ export function renderVault(state) {
       <div>
         <h1 style="font-size:1.375rem; font-weight:800;">Sovereign Capability Vault &amp; Xác thực VNPT eKYC</h1>
         <p style="font-size:0.875rem; color:var(--color-text-secondary); margin-top:0.25rem;">
-          Triển khai mục tiêu: ${state.cloud === 'vnpt' ? 'VNPT Cloud ATTT Cấp 3' : 'AWS Private VPC — G-AsiaPacific'} · Dữ liệu nhân sự hoàn toàn giả lập, tự động che CCCD theo Nghị định 13/2023/NĐ-CP và khóa quyền mở theo RBAC.
+          Triển khai mục tiêu: ${state.cloud === 'vnpt' ? 'VNPT Cloud ATTT Cấp 3' : 'AWS Private VPC — G-AsiaPacific'} · Dữ liệu nhân sự giả lập; hạn chế xem CCCD theo vai trò RBAC &amp; tự che lại khi đổi vai trò (bám khung ${PRIVACY_LEGAL_NOTE}).
         </p>
       </div>
       <button class="btn btn-secondary btn-sm" data-action="toggle-pii">
-        🔒 Đang ẩn danh PII (NĐ 13/2023) · Chỉ quyền Admin mới được mở
+        🔒 Đang ẩn danh PII (NĐ 356/2025) · Chỉ quyền Admin mới được mở
       </button>
     </div>
 
@@ -53,7 +54,7 @@ export function renderVault(state) {
       <div class="card-header">
         <div>
           <h2 class="card-title">Nhân sự Chủ chốt &amp; Đồ thị Lịch Huy động (Cross-Bid Conflict Graph)</h2>
-          <div class="card-subtitle">VNPT eKYC xác thực giấy tờ chuyên gia thuê ngoài &amp; đối tác liên danh (chống giả mạo/mượn tên) · Tự che lại khi đổi vai trò</div>
+          <div class="card-subtitle">VNPT eKYC xác thực giấy tờ chuyên gia thuê ngoài &amp; đối tác liên danh (chống giả mạo/mượn tên) · Mỗi gói GO Q1/2027 bố trí KTS trưởng độc lập</div>
         </div>
         <span class="badge badge-teal">VNPT eKYC · Chuyên gia/Liên danh</span>
       </div>
@@ -75,12 +76,12 @@ export function renderVault(state) {
     <article class="card">
       <div class="card-header">
         <div>
-          <h2 class="card-title">Hợp đồng Tương tự Đã Số hóa (Kiểm tra 36 Tháng từ ${tender.cutoff36m} → ${tender.closingDate})</h2>
-          <div class="card-subtitle">Deterministic Date Rule Engine tự kiểm mốc ngày nghiệm thu (Ca sát biên: 07/01/2024 Loại · 08/01/2024 Đạt · 09/01/2024 Đạt) · Hiện đạt <strong>${validCount}/2 hợp đồng</strong></div>
+          <h2 class="card-title">Hợp đồng Tương tự Đã Số hóa — Gói ${tender.id} (36 Tháng: ${tender.cutoff36m} → ${tender.closingDate} · ≥ ${minValLabel} Tỷ)</h2>
+          <div class="card-subtitle">Deterministic Rule Engine kiểm đồng thời mốc 36 tháng và ngưỡng giá trị tối thiểu ≥ ${minValLabel} Tỷ · Hiện đạt <strong>${validCount}/2 hợp đồng</strong></div>
         </div>
         ${validCount < 2
           ? '<button class="btn btn-primary btn-sm" data-action="add-valid-contract">+ Mô phỏng nạp HĐ 09/2024 (15/05/2024)</button>'
-          : '<span class="badge badge-success">✓ Đạt 2/2 hợp đồng trong khung 36 tháng</span>'}
+          : '<span class="badge badge-success">✓ Đạt 2/2 hợp đồng đủ mốc ngày &amp; giá trị</span>'}
       </div>
       <div class="table-wrap">
         <table class="data-table">

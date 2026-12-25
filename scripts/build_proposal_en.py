@@ -121,7 +121,7 @@ def build_en_html() -> str:
     <tr>
       <td><strong>Section 6.</strong> Feasibility &amp; Risk</td>
       <td class="td-center"><strong>10 pts</strong></td>
-      <td>6.1 100% legal public e-GP data sources · 6.2 7-Risk governance matrix, Decree 13/2023/ND-CP compliance &amp; open-source license audit.</td>
+      <td>6.1 100% legal public e-GP data sources · 6.2 7-Risk governance matrix, Law 91/2025/QH15 &amp; Decree 356/2025/ND-CP PII controls &amp; open-source license audit.</td>
       <td>Risk Register (avg risk cut 17.1 → 2.9, -83.3%) in Sheet <span class="mono">5_Risk_Compliance_Register</span>.</td>
     </tr>
   </tbody>
@@ -193,7 +193,7 @@ def build_en_html() -> str:
   <li><strong>Throughput Ceiling &amp; Multi-Bid Expert Contention:</strong> Domestic bids require <strong>3–10 working days (~52 hrs)</strong> per submission. Even when 2 attractive GO tenders arrive simultaneously, both often require the same Chief Architect—forcing teams to abandon one opportunity.</li>
   <li><strong>Preventable Technical Disqualifications (20%–50%+ in complex tenders):</strong> Contractors fail Pass/Fail evaluation due to deterministic errors: <em>Webform vs. PDF price gaps</em>, <em>shortfalls in bid bond validity or non-uniform JV guarantee formats</em>, <em>similar contracts outside the 36-month lookback</em>, and <strong>key staff double-booked across active projects</strong>.</li>
   <li><strong>Restrictive Clauses &amp; Late E-HSMT Addenda:</strong> Scanned appendices frequently embed vendor-biased clauses, and late E-HSMT amendments force teams to re-read entire 200-page packets manually to spot what changed.</li>
-  <li><strong>Legal &amp; Privacy Liability of Public LLMs:</strong> Unverified LLM specs risk procurement fraud sanctions under Law 22/2023, while sending staff National IDs (CCCD) offshore violates <strong>Decree 13/2023/ND-CP</strong>.</li>
+  <li><strong>Legal &amp; Privacy Liability of Public LLMs:</strong> Unverified LLM specs risk procurement fraud sanctions under Law 22/2023, while sending staff National IDs (CCCD) offshore creates serious exposure under Vietnam's <strong>Personal Data Protection Law 91/2025/QH15 &amp; Decree 356/2025/ND-CP</strong> (effective Jan 1, 2026, replacing Decree 13/2023).</li>
 </ol>
 
 <!-- ==================== SECTION 2: VALUE & MARKET (15 PTS) ==================== -->
@@ -307,7 +307,7 @@ def build_en_html() -> str:
       <td class="td-right">22% (+4%) / 1,198.1M</td>
     </tr>
     <tr class="ok">
-      <td><strong>Modeled Net Benefit / Net Benefit-to-Fee / Payback</strong></td>
+      <td><strong>Modeled Net Benefit / Net Benefit-to-Fee / Implied Payback*</strong></td>
       <td class="td-right">—</td>
       <td class="td-right"><strong>761.8M · 10.6x · 1.0 mo</strong></td>
       <td class="td-right"><strong>1,350.7M · 18.8x · 0.6 mo</strong></td>
@@ -350,7 +350,7 @@ def build_en_html() -> str:
     <tr><td>7. Deterministic Engine (independent Webform↔PDF, 36-mo cutoff &amp; JV bonds)</td><td class="td-center ok">1.0</td><td class="td-center no">0.0</td><td class="td-center no">0.0</td><td class="td-center mid">0.5</td><td class="td-center no">0.0</td></tr>
     <tr><td>8. Cross-Bid Key Personnel Conflict Graph (anti-double-booking)</td><td class="td-center ok">1.0</td><td class="td-center no">0.0</td><td class="td-center no">0.0</td><td class="td-center no">0.0</td><td class="td-center no">0.0</td></tr>
     <tr><td>9. Sovereign Vietnam Deployment (VNPT Cloud L3 / AWS Private VPC)</td><td class="td-center ok">1.0</td><td class="td-center ok">1.0</td><td class="td-center no">0.0</td><td class="td-center no">0.0</td><td class="td-center no">0.0</td></tr>
-    <tr><td>10. [Ecosystem] External/JV expert VNPT eKYC verification &amp; Decree 13 PII</td><td class="td-center ok">1.0</td><td class="td-center no">0.0</td><td class="td-center no">0.0</td><td class="td-center no">0.0</td><td class="td-center no">0.0</td></tr>
+    <tr><td>10. [Ecosystem] External/JV expert VNPT eKYC &amp; PII RBAC (Law 91/2025 · Decree 356/2025)</td><td class="td-center ok">1.0</td><td class="td-center no">0.0</td><td class="td-center no">0.0</td><td class="td-center no">0.0</td><td class="td-center no">0.0</td></tr>
     <tr><td>11. [Ecosystem] Voice Bid War-Room &amp; 90s Audio Brief (SmartVoice)</td><td class="td-center ok">1.0</td><td class="td-center no">0.0</td><td class="td-center no">0.0</td><td class="td-center no">0.0</td><td class="td-center mid">0.5</td></tr>
     <tr><td>12. [Ecosystem] Behavior + RBAC Role-Adaptive UI (SmartUX SDK)</td><td class="td-center ok">1.0</td><td class="td-center mid">0.5</td><td class="td-center mid">0.5</td><td class="td-center mid">0.5</td><td class="td-center no">0.0</td></tr>
     <tr>
@@ -429,7 +429,7 @@ def build_en_html() -> str:
       <td><strong>VNPT eKYC</strong><br/><span class="mono">(VNPT AI · P1)</span></td>
       <td>Verifies identity/authenticity of <strong>external specialists, project contractors &amp; consortium partner staff</strong> (where ID/certificate spoofing risk actually occurs).</td>
       <td><em>Strength:</em> Production-grade Vietnamese ID check (avoiding redundant checks on permanent HR staff).<br/><em>Limit:</em> Sensitive personal data (CCCD).</td>
-      <td>Executed once at external/JV onboarding; PII immediately masked (<span class="mono">001090***825</span>) prior to storage per Decree 13/2023.</td>
+      <td>Executed once at external/JV onboarding; RBAC-restricted PII masking (<span class="mono">001090***825</span>) with auto re-mask on role switch aligned with Law 91/2025 &amp; Decree 356/2025.</td>
     </tr>
     <tr>
       <td><strong>VNPT SmartUX</strong><br/><span class="mono">(SDK · P1)</span></td>
@@ -473,7 +473,7 @@ def build_en_html() -> str:
 <h1 class="sec-title">Section 5. Product Design, Architecture &amp; Round 2 MVP Scope <span class="pts-pill">15 / 100 pts</span></h1>
 
 <h2 class="sub-title">5.1. Core Workflow Design (4 Modules) &amp; Live Interactive Prototype Evidence (5 pts)</h2>
-<p>Our team has already built a WCAG 2.1 AA-compliant <strong>Interactive Clickable Web Prototype</strong> modeling a realistic <em>48.5B VND ICT/Hybrid-Cloud tender (ID: IB2500489210-00)</em> end-to-end: <strong>(1) Batch Triage &amp; Multi-GO Shared-Architect + Audio Brief</strong> → <strong>(2) Shredder, Circular 79/2025 Review &amp; Addendum Diff v1.0→v1.1</strong> → <strong>(3) Citation-Locked Drafting &amp; Voice War-Room</strong> → <strong>(4) Adversarial 3-Agent Simulator separating the Hard Export Gate from illustrative review scoring (68% → 97%)</strong> &amp; <strong>(5) Sovereign Vault with VNPT eKYC &amp; Decree 13 PII Masking</strong>.</p>
+<p>Our team has already built a WCAG 2.1 AA-compliant <strong>Interactive Clickable Web Prototype v3.1</strong> with isolated per-tender state (<em>Dong Nai 48.5B &amp; Can Tho 22.0B</em>): <strong>(1) Batch Triage &amp; Multi-GO 2-Architect Allocation</strong> → <strong>(2) Shredder, Circular 79/2025 Review &amp; Addendum Diff v1.0→v1.1 (flagging KT-11 for recheck)</strong> → <strong>(3) Citation-Locked Drafting (separating external file selection from verified citations) &amp; Voice War-Room</strong> → <strong>(4) Adversarial 3-Agent Simulator separating the Hard Export Gate from review scoring (68% → 97%, checking both 36-mo date &amp; value for NL-03)</strong> &amp; <strong>(5) Sovereign Vault eKYC with RBAC PII controls (Law 91/2025 &amp; Decree 356/2025)</strong>.</p>
 
 <div class="figure-grid">
   <div class="figure">
@@ -482,7 +482,7 @@ def build_en_html() -> str:
   </div>
   <div class="figure">
     <img src="{shot_shredder}" alt="Shredder, Circular 79/2025 Review, and Addendum Diff Tracker" />
-    <div class="figure-cap"><strong>Figure 5.2:</strong> <em>Shredder &amp; Addendum Impact Tracker (v1.0 → v1.1)</em> — Isolates only 2/7 modified items (SLA 99.98% &amp; 36-mo NL-03 cutoff), preserves 5/7 approved rows, citing Law 22/2023 &amp; <strong>Circular 79/2025/TT-BTC</strong>.</div>
+    <div class="figure-cap"><strong>Figure 5.2:</strong> <em>Shredder &amp; Addendum Impact Tracker (v1.0 → v1.1)</em> — Isolates 2/7 modified items (flagging KT-11 for 99.98% SLA recheck &amp; 36-mo NL-03), preserving review state on 5/7 unchanged rows under Law 22/2023 &amp; <strong>Circular 79/2025/TT-BTC</strong>.</div>
   </div>
   <div class="figure">
     <img src="{shot_audit_before}" alt="Adversarial 3-Agent Simulator separating bond validity and Webform PDF gap" />
@@ -497,7 +497,7 @@ def build_en_html() -> str:
 <h2 class="sub-title">5.2. System Architecture &amp; Dual-Sovereign Data Flow (5 pts)</h2>
 <div class="svg-wrap">
   {arch_svg}
-  <div style="font-size:7.8pt; color:#475569; margin-top:4px;"><strong>Figure 5.5:</strong> 5-Layer AegisBid OS Architecture — Clean isolation across SmartUX Presentation, Decree 13 Privacy Gateway, Hybrid Neuro-Symbolic Orchestration, 5 VNPT AI Core Services, and Dual-Sovereign Infrastructure (VNPT Cloud Level-3 InfoSec / AWS Private VPC – G-AsiaPacific).</div>
+  <div style="font-size:7.8pt; color:#475569; margin-top:4px;"><strong>Figure 5.5:</strong> 5-Layer AegisBid OS Architecture — Clean isolation across SmartUX Presentation, Privacy Gateway (Law 91/2025 &amp; Decree 356/2025), Hybrid Neuro-Symbolic Orchestration, 5 VNPT AI Core Services, and Dual-Sovereign Infrastructure (VNPT Cloud Level-3 InfoSec / AWS Private VPC – G-AsiaPacific).</div>
 </div>
 
 <h2 class="sub-title">5.3. Round 2 MVP Scope &amp; 4-Day Sprint Plan (Dec 29, 2026 – Jan 2, 2027) (5 pts)</h2>
@@ -513,7 +513,7 @@ def build_en_html() -> str:
   <tbody>
     <tr><td><strong>Day 1</strong><br/>(Dec 29)</td><td>Integrate live <strong>VNPT SmartReader</strong> OCR + Table Parser; stand up PostgreSQL/pgvector indexed with Law 22/2023, Decree 214/2025 &amp; Circular 79/2025/TT-BTC, and a sample Sovereign Vault.</td><td>Upload real public e-GP PDF E-HSMT and output structured Compliance Matrix JSON in &lt;60s.</td></tr>
     <tr><td><strong>Day 2</strong><br/>(Dec 30)</td><td>Wire <strong>VNPT SmartBot+</strong> (Trap Radar + Citation-Locked Drafting + <span class="mono">.docx</span> Clarification Letter) &amp; <strong>VNPT SmartVoice</strong> (War-Room STT/Summary + TTS Brief).</td><td>100% hard-lock on ungrounded technical items; verified legal letter export &amp; voice action sync.</td></tr>
-    <tr><td><strong>Day 3</strong><br/>(Dec 31)</td><td>Complete <strong>Deterministic Rule Engine</strong> + <strong>Adversarial 3-Agent Simulator</strong> + <strong>VNPT eKYC</strong> (Decree 13 masking) + embed <strong>VNPT SmartUX SDK</strong> in Web App.</td><td>Live Hard Export Gate &amp; review score recalculation end-to-end; 50/50 deterministic boundary unit tests passing.</td></tr>
+    <tr><td><strong>Day 3</strong><br/>(Dec 31)</td><td>Complete <strong>Deterministic Rule Engine</strong> + <strong>Adversarial 3-Agent Simulator</strong> + <strong>VNPT eKYC</strong> (Decree 356/2025 PII controls) + embed <strong>VNPT SmartUX SDK</strong> in Web App.</td><td>Live Hard Export Gate &amp; review score recalculation end-to-end; 50/50 deterministic boundary unit tests passing.</td></tr>
     <tr><td><strong>Day 4</strong><br/>(Jan 1–2)</td><td>Docker deployment on Cloud, run 6-subsystem KPI benchmark suite, record live End-to-End Demo Video, and finalize bilingual MVP dossier (VN + EN).</td><td>Live public MVP URL, 0 console errors, complete bilingual Round 2 submission prior to Jan 2 deadline.</td></tr>
   </tbody>
 </table>
@@ -549,7 +549,7 @@ def build_en_html() -> str:
     <tr>
       <td><strong>3. Synthetic Sovereign Vault (Demo)</strong></td>
       <td>Realistic synthetic ICT/SI company archive (similar contracts, financials, Cloud datasheets, key staff).</td>
-      <td><strong>100% Decree 13/2023/ND-CP Compliant:</strong> Strictly synthetic/anonymized personnel data, automated PII masking, and RBAC auto re-masking on role change.</td>
+      <td><strong>Personal Data Protection (Law 91/2025 &amp; Decree 356/2025):</strong> Strictly synthetic demo identities; blocks CCCD viewing for Legal role via RBAC &amp; auto re-masks on role switch (subject to full legal review before production).</td>
     </tr>
     <tr>
       <td><strong>4. Independent AI Eval &amp; 10-Tender Suite</strong></td>
@@ -586,9 +586,9 @@ def build_en_html() -> str:
       <td>100% domestic deployment on <strong>VNPT Cloud (ISO 27001, Level-3 InfoSec)</strong> or <strong>AWS Private VPC</strong>; zero third-party retention; AES-256 &amp; BYOK encryption.</td>
     </tr>
     <tr>
-      <td><strong>R-04. Personal Data Privacy (Decree 13)</strong></td>
+      <td><strong>R-04. Personal Data (Decree 356/2025)</strong></td>
       <td class="td-center"><strong>16 → 2</strong></td>
-      <td>Strict RBAC check prior to returning PII; masked by default (<span class="mono">001090***825</span>) and <strong>auto re-masked on role switch</strong>; 100% synthetic demo identities.</td>
+      <td>Blocks CCCD viewing for Legal role via RBAC; masked by default (<span class="mono">001090***825</span>) &amp; <strong>auto re-masked on role switch</strong>; synthetic demo identities; Legal to review full <strong>Law 91/2025 &amp; Decree 356/2025</strong> (eff. Jan 1, 2026) prior to launch.</td>
     </tr>
     <tr>
       <td><strong>R-05. Blurry Scans &amp; Late Addenda</strong></td>
@@ -611,7 +611,7 @@ def build_en_html() -> str:
 <h2 class="sub-title">Official References &amp; Verified Data Sources</h2>
 <ol style="font-size:7.6pt; color:#334155;">
   <li><strong>National Assembly of Vietnam (2023):</strong> <em>Law on Bidding No. 22/2023/QH15</em> (Art. 44), <strong>Government of Vietnam (2025):</strong> <em>Decree No. 214/2025/ND-CP</em> &amp; <strong>Ministry of Finance (2025):</strong> <em>Circular No. 79/2025/TT-BTC</em> (effective Aug 4, 2025, replacing Circular 22/2024/TT-BKHDT; governing e-GP templates &amp; sub-50M VND Webform bid-security commitment rules).</li>
-  <li><strong>Government of Vietnam (2023):</strong> <em>Decree No. 13/2023/ND-CP</em> on Personal Data Protection.</li>
+  <li><strong>National Assembly (2025) &amp; Government of Vietnam (2025):</strong> <em>Personal Data Protection Law No. 91/2025/QH15</em> &amp; <em>Decree No. 356/2025/ND-CP</em> (effective Jan 1, 2026, replacing Decree 13/2023/ND-CP; governing personal data processing in AI, Big Data, and Cloud).</li>
   <li><strong>Bao Dau Thau / Dan Tri / Thanh Nien / Cong Ly (2025):</strong> Official 2024–2025 Vietnam National E-Procurement (e-GP) statistics (99.99% online tendering, 106,113 e-tenders / 124,304 published tenders, 1,200T–1,435T VND volume, 220,360 contractors, 96,290 procuring entities, 2.78 bidders/tender, 7.29% savings rate).</li>
   <li><strong>Ministry of Information and Communications (MIC) / Bao Dau Thau / HTV (2024–2025):</strong> Vietnam Digital Technology Enterprise statistics (73,788 firms at end-2024; 75,000–76,000 firms by mid-2025; ~$158B revenue).</li>
   <li><strong>Ministry of Finance &amp; DauThau.asia (2024–2025):</strong> E-HSDT submission fee schedule, statutory 3-business-day clarification window, common disqualification causes, and public DauThau.info pricing benchmarks (14–21M VND/module/year).</li>

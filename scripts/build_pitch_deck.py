@@ -212,8 +212,8 @@ def main():
     add_bullets(s2, 0.75, 3.55, 5.6, 3.15, [
         ("Chết từ vòng gửi xe", "Lệch Webform↔PDF, bảo lãnh thiếu ngày, hợp đồng ngoài khung 36 tháng, nhân sự chủ chốt trùng lịch đa gói."),
         ("Dấu hiệu hạn chế & Phụ lục sửa đổi", "Phụ lục scan dễ ẩn điều khoản hạn chế; khi có Phụ lục sửa đổi E-HSMT phải rà lại hàng trăm trang."),
-        ("Tranh chấp chuyên gia giữa 2 gói GO", "75.500+ DN CNTT thiếu SA: thấy 2 cơ hội tốt cùng lúc nhưng trùng lịch KTS trưởng buộc phải bỏ 1 gói."),
-        ("Rủi ro AI công cộng nước ngoài", "Bịa thông số rủi ro xử lý gian lận thầu; lộ CCCD vi phạm NĐ 13/2023; lộ đơn giá bí mật."),
+        ("Tranh chấp chuyên gia giữa 2 gói GO", "Thị trường 75.500+ DN công nghệ số (nhóm SI/Cloud thường khan hiếm SA): gặp 2 cơ hội tốt cùng lúc dễ trùng lịch KTS trưởng."),
+        ("Rủi ro AI công cộng nước ngoài", "Bịa thông số rủi ro xử lý gian lận thầu; gửi CCCD ra nước ngoài tạo rủi ro lớn dưới Luật 91/2025 & NĐ 356/2025 (thay NĐ 13 từ 01/01/2026)."),
     ], size=10.4)
 
     add_rect(s2, 6.78, 2.98, 6.0, 3.85, C_TEAL_BG, border_color=RGBColor(153, 246, 228))
@@ -233,7 +233,7 @@ def main():
         ("MODULE 01", "Sovereign Capability Vault", "VNPT SmartReader + eKYC (Chuyên gia)", C_TEAL,
          ["Số hóa HĐ tương tự, BCTC, Datasheet Cloud & lịch nhân sự.",
           "VNPT eKYC xác thực chuyên gia thuê ngoài & đối tác liên danh.",
-          "Tự ẩn danh PII (001090***825) chuẩn NĐ 13/2023.",
+          "Ẩn danh PII theo RBAC (001090***825) bám Luật 91/2025 & NĐ 356/2025.",
           "100% nội địa trên VNPT Cloud / AWS Private VPC."]),
         ("MODULE 02", "Batch Triage & Addendum Diff", "SmartReader + SmartBot+ TT 79/2025", C_BLUE,
          ["Batch Triage tính động + Điều phối 2 gói GO tranh 1 KTS.",
@@ -263,14 +263,14 @@ def main():
 
     # ==================== SLIDE 4: DEMO 1 (BATCH TRIAGE & ADDENDUM DIFF) ====================
     s4 = prs.slides.add_slide(blank)
-    add_header(s4, 4, "03 · Prototype Walkthrough (1/3) · Dữ liệu mô phỏng", "Batch Triage + Điều phối 2 Gói GO & Theo dõi Phụ lục Sửa đổi (TT 79/2025)", "Ảnh chụp thực tế từ Prototype v3.0 (18/18 ca kiểm thử v2 đạt): tính toán động 100%, không hardcode")
+    add_header(s4, 4, "03 · Prototype Walkthrough (1/3) · Dữ liệu mô phỏng", "Batch Triage + Điều phối 2 Gói GO & Theo dõi Phụ lục Sửa đổi (TT 79/2025)", "Ảnh chụp thực tế Prototype v3.1 (17/17 test v3 · 32/32 cổng xuất): tách dữ liệu theo từng gói & tính theo đầu vào")
 
     s4.shapes.add_picture(str(SHOT_DIR / "00_batch_opportunity_triage.png"), Inches(0.55), Inches(1.38), width=Inches(6.0))
     s4.shapes.add_picture(str(SHOT_DIR / "02_shredder_trap_radar.png"), Inches(6.78), Inches(1.38), width=Inches(6.0))
     add_rect(s4, 0.55, 5.28, 6.0, 1.55, C_BLUE_BG, border_color=RGBColor(147, 197, 253))
-    add_text(s4, 0.72, 5.38, 5.66, 1.35, "1. Batch Triage & Điều phối 2 gói GO tranh 1 chuyên gia:\n• Tự xếp hạng động, cộng tổng GO (70,5 Tỷ), tách rõ 1 RISK vs 1 NO-GO.\n• Phân bổ chuyên gia dự phòng Trần Q. T. (eKYC) mở khóa cả 2/2 gói GO.\n• Đồng bộ Gap gói 74% SOC (cần HĐ/liên danh, không dùng chuyên gia lẻ).", size=10, color=C_NAVY)
+    add_text(s4, 0.72, 5.38, 5.66, 1.35, "1. Batch Triage & Điều phối 2 gói GO dùng 2 KTS tách biệt:\n• Tự xếp hạng, tính tổng GO động (70,5 Tỷ), tách 1 RISK vs 1 NO-GO.\n• Gói Đồng Nai giữ KTS Phạm Q. B.; gói Cần Thơ nhận Trần Q. T. (eKYC).\n• Đồng bộ Gap gói 74% SOC (31,5 Tỷ — thiếu HĐ ≥ 15 Tỷ / liên danh).", size=10, color=C_NAVY)
     add_rect(s4, 6.78, 5.28, 6.0, 1.55, C_RED_BG, border_color=RGBColor(254, 202, 202))
-    add_text(s4, 6.95, 5.38, 5.66, 1.35, "2. Shredder, Rà soát TT 79/2025 & Phụ lục Sửa đổi (v1.0 → v1.1):\n• Khoanh đúng 2/7 dòng đổi (SLA 99,98% & mốc 36 tháng NL-03), bảo toàn 5/7 dòng.\n• Dẫn chuẩn Luật 22/2023 (Đ44) & TT 79/2025/TT-BTC (hiệu lực 04/08/2025).\n• Dự thảo Công văn trung lập mời Pháp chế đối chiếu điều khoản & duyệt.", size=10, color=C_RED)
+    add_text(s4, 6.95, 5.38, 5.66, 1.35, "2. Shredder, Rà soát TT 79/2025 & Phụ lục Sửa đổi (v1.0 → v1.1):\n• Khoanh đúng 2/7 dòng đổi (KT-11 chuyển chờ kiểm lại SLA 99,98% & NL-03).\n• Dẫn chuẩn Luật 22/2023 (Đ44) & TT 79/2025/TT-BTC (hiệu lực 04/08/2025).\n• Dự thảo Công văn trung lập theo đúng mã gói, mời Pháp chế đối chiếu.", size=10, color=C_RED)
 
     # ==================== SLIDE 5: DEMO 2 (ADVERSARIAL SIMULATOR) ====================
     s5 = prs.slides.add_slide(blank)
@@ -279,20 +279,20 @@ def main():
     s5.shapes.add_picture(str(SHOT_DIR / "04_audit_simulator_redflags.png"), Inches(0.55), Inches(1.38), width=Inches(6.0))
     s5.shapes.add_picture(str(SHOT_DIR / "04b_audit_simulator_resolved.png"), Inches(6.78), Inches(1.38), width=Inches(6.0))
     add_rect(s5, 0.55, 5.28, 6.0, 1.55, C_RED_BG, border_color=RGBColor(254, 202, 202))
-    add_text(s5, 0.72, 5.38, 5.66, 1.35, "CÒN LỖI CHẶN — CỔNG XUẤT KHÓA (Điểm rà soát minh họa 68%):\n• Agent 1 tách 2 lỗi độc lập: 1A Bảo lãnh 138<150 ngày · 1B Webform 48,12↔PDF 48,135 Tỷ.\n• Agent 2: KTS trưởng trùng lịch -> đề xuất chuyên gia liên danh Trần Q. T.\n• Agent 3: KT-14 khóa cứng Citation Lock, yêu cầu chọn tệp datasheet.", size=10, color=C_RED)
+    add_text(s5, 0.72, 5.38, 5.66, 1.35, "CÒN LỖI CHẶN — CỔNG XUẤT KHÓA (32/32 trạng thái, điểm rà soát 68%):\n• Tách dữ liệu độc lập Đồng Nai (48,5T) & Cần Thơ (22T); NL-03 kiểm cả ngày & giá trị.\n• Agent 1 tách 2 lỗi độc lập: 1A Bảo lãnh 138<150d · 1B Webform 48,12↔PDF 48,135T.\n• Agent 3: Tệp tải ngoài chờ đối chiếu OCR, không tự bịa trích dẫn datasheet.", size=10, color=C_RED)
     add_rect(s5, 6.78, 5.28, 6.0, 1.55, C_GREEN_BG, border_color=RGBColor(167, 243, 208))
-    add_text(s5, 6.95, 5.38, 5.66, 1.35, "0 LỖI CHẶN — ĐỦ ĐIỀU KIỆN XUẤT BẢN NHÁP (97% rà soát):\n• Đóng đủ 2/2 mục Agent 1, hoán đổi Trần Q. T. & xác minh tệp HSM.\n• Đồng bộ 100% trạng thái sang Ma trận (Shredder) & Tổng quan.\n• Tải xuống tệp Báo cáo Kiểm toán (.json) sẵn sàng chuyển Pháp chế ký số.", size=10, color=C_GREEN)
+    add_text(s5, 6.95, 5.38, 5.66, 1.35, "0 LỖI CHẶN — ĐỦ ĐIỀU KIỆN XUẤT BẢN NHÁP (97% rà soát):\n• Đóng đủ cả 4 mục Pass/Fail (gồm NL-03 2/2 HĐ ≥ 24,25 Tỷ trong 36 tháng).\n• Đồng bộ 100% trạng thái sang Ma trận (Shredder), Tổng quan & Batch.\n• Tải xuống tệp Báo cáo Kiểm toán (.json) tách biệt theo từng mã gói.", size=10, color=C_GREEN)
 
     # ==================== SLIDE 6: DEMO 3 (DRAFTING & VAULT) ====================
     s6 = prs.slides.add_slide(blank)
-    add_header(s6, 6, "05 · Prototype Walkthrough (3/3) · Dữ liệu mô phỏng", "Soạn thảo Citation-Lock, Voice Bid War-Room & Sovereign Vault chuẩn NĐ 13/2023", "Chặn 100% rủi ro LLM tự bịa thông số kỹ thuật và bảo vệ tuyệt đối dữ liệu cá nhân nhân sự")
+    add_header(s6, 6, "05 · Prototype Walkthrough (3/3) · Dữ liệu mô phỏng", "Soạn thảo Citation-Lock, War-Room & Sovereign Vault (NĐ 356/2025)", "Tách bạch chọn tệp ngoài khỏi xác minh nguồn và kiểm soát ẩn danh PII theo RBAC")
 
     s6.shapes.add_picture(str(SHOT_DIR / "03_drafting_warroom.png"), Inches(0.55), Inches(1.38), width=Inches(6.0))
     s6.shapes.add_picture(str(SHOT_DIR / "05_sovereign_vault_ekyc.png"), Inches(6.78), Inches(1.38), width=Inches(6.0))
     add_rect(s6, 0.55, 5.28, 6.0, 1.55, C_SLATE_BG, border_color=C_BORDER)
-    add_text(s6, 0.72, 5.38, 5.66, 1.35, "3. Citation-Locked Drafting & SmartVoice War-Room:\n• Mọi thông số kỹ thuật gắn nút [Vault:File#Page] đối chiếu 1-click.\n• Khóa đỏ [MISSING EVIDENCE] khi thiếu datasheet -> 0% bịa thông số.\n• SmartVoice STT tóm tắt họp Go/No-Go & đẩy 3 Action Items vào Matrix.", size=10, color=C_NAVY)
+    add_text(s6, 0.72, 5.38, 5.66, 1.35, "3. Citation-Locked Drafting & SmartVoice War-Room:\n• Mọi thông số gắn thẻ [Vault:File#Page]; KT-11 báo chờ kiểm lại theo v1.1.\n• Chọn tệp ngoài (VD ảnh PNG) chuyển 'Chờ đối chiếu', không tự bịa nguồn.\n• SmartVoice STT tóm tắt họp & đẩy 3 Action Items vào Matrix.", size=10, color=C_NAVY)
     add_rect(s6, 6.78, 5.28, 6.0, 1.55, C_TEAL_BG, border_color=RGBColor(153, 246, 228))
-    add_text(s6, 6.95, 5.38, 5.66, 1.35, "4. Sovereign Vault: Kiểm toán Mốc 36 Tháng (08/01/2024) & RBAC NĐ 13:\n• Deterministic Date Engine tự loại HĐ 08/2023 (22/09/2023) -> NL-03 1/2 -> nạp HĐ 09/2024 lên 2/2.\n• VNPT eKYC xác thực chuyên gia thuê ngoài/liên danh; RBAC khóa xem CCCD & tự che khi đổi vai trò.", size=10, color=C_TEAL)
+    add_text(s6, 6.95, 5.38, 5.66, 1.35, "4. Sovereign Vault: Kiểm toán Ngày & Giá trị NL-03 + RBAC NĐ 356/2025:\n• Rule Engine kiểm cả mốc 36 tháng (08/01/2024) & ngưỡng ≥ 24,25 Tỷ.\n• VNPT eKYC xác thực chuyên gia liên danh; chặn Pháp chế xem CCCD & tự ẩn khi đổi vai trò.", size=10, color=C_TEAL)
 
     # ==================== SLIDE 7: ARCHITECTURE & VNPT AI ====================
     s7 = prs.slides.add_slide(blank)
@@ -301,7 +301,7 @@ def main():
     layers = [
         (1.38, 0.78, C_BLUE_BG, C_BLUE, "TẦNG 1 · GIAO DIỆN THÍCH ỨNG HÀNH VI + RBAC (VNPT SmartUX SDK · Next.js/React)",
          "Executive (Go/No-Go · Audio Brief 90s)   |   Bid Manager / SA (Batch Triage · Citation Drafting)   |   Pháp chế (Trap Radar · Webform Audit)"),
-        (2.26, 0.56, C_NAVY, C_NAVY, "TẦNG 2 · CỔNG BẢO MẬT & QUYỀN RIÊNG TƯ (RBAC · PII Masking NĐ 13/2023 · SHA-256 Audit Trail)", ""),
+        (2.26, 0.56, C_NAVY, C_NAVY, "TẦNG 2 · CỔNG BẢO MẬT & QUYỀN RIÊNG TƯ (RBAC · PII Masking Luật 91/2025 & NĐ 356/2025 · SHA-256 Audit)", ""),
         (2.94, 1.32, C_SLATE_BG, C_NAVY, "TẦNG 3 · LÕI ĐIỀU PHỐI LAI (HYBRID NEURO-SYMBOLIC ENGINE — FastAPI · P0)",
          "• Deterministic Rule Engine (Python — Kiểm chứng 100%): Webform↔PDF độc lập, mốc 36 tháng sát biên, bảo lãnh (<50Tr mẫu) & liên danh, Phụ lục diff.\n• Adversarial 3-Agent Panel: Tách cứng Cổng Đủ Điều Kiện Xuất (Luật 22/2023 & TT 79/2025/TT-BTC · Năng lực/eKYC Liên danh · Citation Lock).\n• Citation-Lock Guardrail: Bắt buộc chọn tệp/nguồn [Source#Page], khóa cứng [MISSING EVIDENCE] (Mục tiêu Unsupported Claim < 1%)."),
         (4.38, 1.12, C_BLUE_BG, C_BLUE, "TẦNG 4 · 5 DỊCH VỤ CỐT LÕI VNPT AI (P0: SmartReader, SmartBot+ | P1: SmartVoice, eKYC, SmartUX)",
@@ -381,7 +381,7 @@ def main():
     add_bullets(s10, 0.75, 2.02, 5.6, 2.55, [
         ("Nền công suất 2.496h/năm (48 × 52h)", "Thận trọng: 72 gói × 26h = 1.872h (dư thực 624h) · Mục tiêu: 96 gói × 20,8h = 1.996,8h (dư thực 499,2h)."),
         ("0% tính trùng giờ công", "Chỉ định giá phần giờ DƯ THỰC (280,8 / 224,6 Tr) + 15% lợi nhuận gói thắng mới (553 / 1.198 Tr)."),
-        ("Tỷ lệ Lợi ích Ròng / Phí thuê bao", "10,6x (thận trọng) – 18,8x (mục tiêu) · Hoàn vốn dự phóng 0,6 – 1,0 tháng."),
+        ("Tỷ lệ Lợi ích Ròng / Phí thuê bao", "10,6x (thận trọng) – 18,8x (mục tiêu) · Hoàn vốn dự phóng theo lợi ích quy đổi: 0,6 – 1,0 tháng."),
         ("Kiểm tra chặt (định giá giờ dư = 0đ)", "Chỉ riêng lợi nhuận mới vẫn đạt 6,7x – 15,6x phí thuê bao."),
     ], size=10.1)
 
@@ -444,17 +444,17 @@ def main():
 
     # ==================== SLIDE 12: RISK, COMPLIANCE & CLOSING ====================
     s12 = prs.slides.add_slide(blank)
-    add_header(s12, 12, "11 · Data Governance, Risk & Vision (Tiêu chí 6.1 – 6.2)", "Pháp lý Cập nhật 2025 · RBAC NĐ 13/2023 · Sẵn sàng Kiến tạo AI Có Chủ quyền", "Giảm điểm rủi ro hệ thống 83,3% (từ 17,1/25 xuống 2,9/25) — chi tiết tại Sheet 5 Excel")
+    add_header(s12, 12, "11 · Data Governance, Risk & Vision (Tiêu chí 6.1 – 6.2)", "Pháp lý Cập nhật 2026 · RBAC NĐ 356/2025 · Sẵn sàng Kiến tạo AI Có Chủ quyền", "Giảm điểm rủi ro hệ thống 83,3% (từ 17,1/25 xuống 2,9/25) — chi tiết tại Sheet 5 Excel")
 
     pillars = [
-        ("Pháp lý Chuẩn 2025–2027", C_BLUE,
-         ["Quản trị phiên bản Luật 22/2023, NĐ 214/2025 & TT 79/2025/TT-BTC.",
-          "E-HSMT công khai từ muasamcong.mpi.gov.vn.",
+        ("Pháp lý Chuẩn 2025–2026", C_BLUE,
+         ["Đấu thầu: Luật 22/2023, NĐ 214/2025 & TT 79/2025/TT-BTC.",
+          "Dữ liệu cá nhân: Luật 91/2025 & NĐ 356/2025 (từ 01/01/2026).",
           "Dữ liệu Prototype 100% mô phỏng ẩn danh."]),
-        ("Bảo mật & RBAC NĐ 13", C_TEAL,
-         ["Ẩn danh PII (CCCD) mặc định & tự che khi đổi vai trò.",
-          "Chặn quyền không phải Admin xem giấy tờ gốc.",
-          "0 byte ra LLM công cộng nước ngoài · BYOK."]),
+        ("Bảo mật & RBAC PII", C_TEAL,
+         ["Chặn vai trò Pháp chế xem CCCD & tự ẩn khi đổi vai trò.",
+          "0 byte ra LLM công cộng nước ngoài · BYOK.",
+          "Đề nghị Pháp chế rà soát đầy đủ trước vận hành thực."]),
         ("An toàn AI & Bản quyền", C_GREEN,
          ["Citation Lock & Cổng xuất tách rời (0 lỗi chặn).",
           "Human-in-the-loop duyệt công văn & ký số.",

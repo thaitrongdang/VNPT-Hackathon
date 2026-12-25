@@ -3,7 +3,6 @@ import http.server
 import os
 import socketserver
 import threading
-import time
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
@@ -32,13 +31,30 @@ def find_browser():
     return None
 
 
+def load_with_retry(page, url, failed_requests, attempts=2):
+    for attempt in range(1, attempts + 1):
+        try:
+            page.goto(url, wait_until="domcontentloaded", timeout=15000)
+            page.locator("main h1").wait_for(timeout=15000)
+            page.wait_for_timeout(300)
+            return
+        except Exception as exc:
+            print(f"[Attempt {attempt}/{attempts}] Load wait failed: {exc}")
+            if failed_requests:
+                print("  Failed requests:", failed_requests[-5:])
+            if attempt == attempts:
+                page.screenshot(path=str(OUT_DIR / "_debug_load_timeout.png"), full_page=True)
+                raise
+
+
 def main():
-    httpd = socketserver.TCPServer(("127.0.0.1", 0), QuietHandler)
+    httpd = socketserver.ThreadingTCPServer(("127.0.0.1", 0), QuietHandler)
     port = httpd.server_address[1]
     thread = threading.Thread(target=httpd.serve_forever, daemon=True)
     thread.start()
     url = f"http://127.0.0.1:{port}/index.html"
     errors = []
+    failed_requests = []
 
     exe = find_browser()
     print(f"Using browser: {exe} | Serving: {url}")
@@ -49,12 +65,11 @@ def main():
         page = context.new_page()
         page.on("console", lambda msg: errors.append(f"CONSOLE {msg.type}: {msg.text}") if msg.type == "error" else None)
         page.on("pageerror", lambda err: errors.append(f"PAGEERROR: {err}"))
+        page.on("requestfailed", lambda req: failed_requests.append(f"{req.url}: {req.failure}"))
 
-        page.goto(url, wait_until="networkidle")
-        page.locator("main h1").wait_for()
-        page.wait_for_timeout(300)
+        load_with_retry(page, url, failed_requests)
 
-        # 0. Batch Opportunity Triage screen (wait for 5 rows!)
+        # 0. Batch Opportunity Triage screen (wait for 5 rows)
         page.click('button[data-view="triage"]')
         page.locator("main tbody tr").nth(4).wait_for()
         page.wait_for_timeout(200)
@@ -83,14 +98,14 @@ def main():
         page.screenshot(path=str(OUT_DIR / "03_drafting_warroom.png"), full_page=False)
         print("Captured 03_drafting_warroom.png")
 
-        # 4. Adversarial 3-Agent Audit Simulator (Before fix: 68%, 2 independent controls on Agent 1)
+        # 4. Adversarial 3-Agent Audit Simulator (Before fix: 68%, NL-03 blocker + 2 independent controls on Agent 1)
         page.click('button[data-view="audit"]')
         page.locator(".agent-card").nth(2).wait_for()
         page.wait_for_timeout(200)
         page.screenshot(path=str(OUT_DIR / "04_audit_simulator_redflags.png"), full_page=False)
         print("Captured 04_audit_simulator_redflags.png")
 
-        # 4b. Test interactive fix -> Verify Review Score climbs to 97% & Export unlocks!
+        # 4b. Test interactive fix -> Verify Review Score climbs to 97% & Export unlocks
         page.click('button[data-action="fix-all-flags"]')
         page.wait_for_timeout(300)
         score_text = page.locator("main").inner_text()
@@ -100,13 +115,13 @@ def main():
         page.screenshot(path=str(OUT_DIR / "04b_audit_simulator_resolved.png"), full_page=False)
         print("Captured 04b_audit_simulator_resolved.png (Verified 68% -> 97% & Export unlocked)")
 
-        # 5. Sovereign Vault & eKYC screen (toast cleanly hidden!)
+        # 5. Sovereign Vault & eKYC screen (toast cleanly hidden)
         page.click('button[data-view="vault"]')
         page.locator("main table").nth(1).wait_for()
         page.evaluate("document.getElementById('toast').hidden = true")
         page.wait_for_timeout(200)
         page.screenshot(path=str(OUT_DIR / "05_sovereign_vault_ekyc.png"), full_page=False)
-        print("Captured 05_sovereign_vault_ekyc.png (clean, toast hidden, 36m date rule active)")
+        print("Captured 05_sovereign_vault_ekyc.png (clean, toast hidden, 36m date + value rule active)")
 
         # Quick responsive check at 375px mobile width
         page.set_viewport_size({"width": 375, "height": 812})
