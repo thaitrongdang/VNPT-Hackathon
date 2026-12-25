@@ -37,7 +37,7 @@ def build_en_html() -> str:
     <div class="cover-kpis">
       <div class="cover-kpi">
         <div class="cover-kpi-val">1.5x – 2.0x</div>
-        <div class="cover-kpi-lbl">More quality tenders within SME delivery capacity</div>
+        <div class="cover-kpi-lbl">Target 48 → 72–96 bids/yr within existing hours</div>
       </div>
       <div class="cover-kpi">
         <div class="cover-kpi-val">72% – 89%</div>
@@ -45,11 +45,11 @@ def build_en_html() -> str:
       </div>
       <div class="cover-kpi">
         <div class="cover-kpi-val">5 VNPT AI</div>
-        <div class="cover-kpi-lbl">SmartReader · SmartBot+ · SmartVoice · eKYC · SmartUX</div>
+        <div class="cover-kpi-lbl">P0: SmartReader, SmartBot+ · P1: Voice, eKYC, SmartUX</div>
       </div>
       <div class="cover-kpi">
-        <div class="cover-kpi-val">15.5x – 26.0x</div>
-        <div class="cover-kpi-lbl">Realistic first-year ROI (Payback 0.5 – 0.8 mo)</div>
+        <div class="cover-kpi-val">10.6x – 18.8x</div>
+        <div class="cover-kpi-lbl">Modeled Net Benefit/Fee (0% double-count · 0.6–1.0 mo)</div>
       </div>
     </div>
   </div>
@@ -72,7 +72,7 @@ def build_en_html() -> str:
 <h1 class="sec-title">Executive Summary &amp; Scoring Rubric Navigation Map <span class="pts-pill">100 / 100 pts</span></h1>
 
 <div class="callout teal">
-  <strong>Solution Thesis:</strong> <strong>AegisBid OS</strong> is Vietnam's first sovereign bidding operating system combining a <strong>Hybrid Neuro-Symbolic Architecture (Deterministic Rule Engine + Multi-Agent LLM)</strong> with <strong>5 core VNPT AI services</strong>. It automates the complete tendering lifecycle—from <strong>Batch Opportunity Triage</strong> semantic screening and deep E-HSMT shredding with restrictive-clause "Trap Radar" under <em>Bidding Law 22/2023/QH15 (Clauses 3–4 Art. 44) &amp; Appendix 10 of Circular 22/2024/TT-BKHDT</em>, to zero-hallucination <em>Citation-Locked Drafting</em>, culminating in an <strong>Adversarial 3-Agent Simulator</strong> checking Webform↔PDF alignment and consortium guarantee rules before submission.
+  <strong>Solution Thesis:</strong> <strong>AegisBid OS</strong> is a sovereign bidding operating system combining a <strong>Hybrid Neuro-Symbolic Architecture (Deterministic Rule Engine + Multi-Agent LLM)</strong> with <strong>5 VNPT AI services</strong>. It spans the full workflow: <strong>Batch Opportunity Triage &amp; Cross-Tender Shared-Architect Resolution</strong>, E-HSMT shredding, <strong>Addendum Impact Tracking (v1.0 → v1.1)</strong>, restrictive-clause review under <em>Bidding Law 22/2023/QH15 (Art. 44), Decree 214/2025/ND-CP &amp; Circular 79/2025/TT-BTC (effective Aug 4, 2025)</em>, <em>Citation-Locked Drafting</em>, and an <strong>Adversarial 3-Agent Simulator</strong> enforcing a hard Pass/Fail export gate separate from review scoring. <em>(Transparency note: Round 1 Prototype runs simulated data without live API calls yet.)</em>
 </div>
 
 <p>Rather than building another generic PDF-chat wrapper that risks fabricating technical specs or leaking sensitive bid pricing to foreign public AI servers, AegisBid OS launches with the highest-pain beachhead segment—<strong>Vietnamese ICT, System Integration (SI), Cloud, and Digital Transformation enterprises</strong> (facing 100–300 page scanned RFPs and acute Solutions Architect bottlenecks)—before scaling across all <strong>220,360 registered contractors</strong> on Vietnam's National E-Procurement System (<span class="mono">muasamcong.mpi.gov.vn</span>).</p>
@@ -103,7 +103,7 @@ def build_en_html() -> str:
     <tr>
       <td><strong>Section 3.</strong> Innovation &amp; GTM</td>
       <td class="td-center"><strong>15 pts</strong></td>
-      <td>3.1 Competitive benchmark (4 rivals) · 3.2 Proven <strong>75%–87.5% core differentiation</strong> (exceeds ≥30%) · 3.3 SaaS Unit Economics (68.4% GM) &amp; Co-sell GTM.</td>
+      <td>3.1 Competitive benchmark (4 rivals) · 3.2 Proven <strong>72.2%–88.9%</strong> differentiation even on 9 pure core features (exceeds ≥30%) · 3.3 SaaS Unit Economics (68.4%–81.1% GM) &amp; Co-sell GTM.</td>
       <td>12-feature scoring matrix in Sheet <span class="mono">3_Competitive_Matrix_30pct</span>.</td>
     </tr>
     <tr>
@@ -122,7 +122,7 @@ def build_en_html() -> str:
       <td><strong>Section 6.</strong> Feasibility &amp; Risk</td>
       <td class="td-center"><strong>10 pts</strong></td>
       <td>6.1 100% legal public e-GP data sources · 6.2 7-Risk governance matrix, Decree 13/2023/ND-CP compliance &amp; open-source license audit.</td>
-      <td>Risk Register (avg risk cut 15.4 → 3.0) in Sheet <span class="mono">5_Risk_Compliance_Register</span>.</td>
+      <td>Risk Register (avg risk cut 17.1 → 2.9, -83.3%) in Sheet <span class="mono">5_Risk_Compliance_Register</span>.</td>
     </tr>
   </tbody>
 </table>
@@ -152,18 +152,18 @@ def build_en_html() -> str:
   <tbody>
     <tr>
       <td><strong>Sales Director / Bid Sponsor</strong></td>
-      <td>Lacks hours to read 200-page E-HSMTs yet must make fast Go/No-Go calls without walking into rigged/restrictive tenders.</td>
+      <td>Lacks hours to read 200-page E-HSMTs yet must make fast Go/No-Go calls without walking into restrictive tenders.</td>
       <td>Instant <strong>Go/No-Go Fit Score</strong>, red-flag trap summary, and a <strong>90-second SmartVoice TTS Audio Briefing</strong> for mobile executive approval.</td>
     </tr>
     <tr>
       <td><strong>Bid Manager / Solutions Architect (SA)</strong></td>
       <td>Spends 3–10 working days per tender parsing scanned tables, hunting datasheets/past contracts, and writing compliance matrices.</td>
-      <td><strong>SmartReader</strong> shreds scanned E-HSMTs in &lt;60s; <strong>SmartBot+</strong> drafts responses with <strong>Citation Lock</strong>, cutting manual effort by 50–65%.</td>
+      <td><strong>SmartReader</strong> shreds scanned E-HSMTs &amp; tracks <strong>Addendum Diffs (v1.0→v1.1)</strong>; <strong>SmartBot+</strong> drafts with <strong>Citation Lock</strong>, targeting <strong>50–60%</strong> effort reduction per bid.</td>
     </tr>
     <tr>
       <td><strong>Legal Counsel &amp; Bid Auditor</strong></td>
-      <td>High-stakes pressure to catch Pass/Fail errors (bond validity, staff overlap, Webform mismatch) and file clarification letters within 3 business days.</td>
-      <td><strong>Trap Radar</strong> cites Law 22/2023 &amp; Decree 24/2024 + 1-click clarification letter; <strong>Adversarial 3-Agent Audit</strong> clears disqualifiers before e-signing.</td>
+      <td>High-stakes pressure to catch Pass/Fail errors (bond validity, staff overlap, Webform↔PDF mismatch) and review restrictive clauses within 3 business days.</td>
+      <td>Flags potentially restrictive clauses under <strong>Law 22/2023 &amp; Circular 79/2025/TT-BTC</strong> for legal review; <strong>Adversarial 3-Agent</strong> isolates every blocker before export.</td>
     </tr>
   </tbody>
 </table>
@@ -188,12 +188,12 @@ def build_en_html() -> str:
   </div>
 </div>
 
-<p><strong>Four structural bottlenecks constraining Vietnamese contractors under Bidding Law 22/2023/QH15 &amp; Decree 24/2024/ND-CP:</strong></p>
+<p><strong>Four structural bottlenecks constraining Vietnamese contractors under current procurement law (Law 22/2023/QH15, Decree 214/2025/ND-CP &amp; Circular 79/2025/TT-BTC replacing Circular 22/2024 from Aug 4, 2025):</strong></p>
 <ol>
-  <li><strong>Severe Throughput Ceiling:</strong> Domestic bidding allows a minimum 10-day preparation window, yet cross-functional teams spend <strong>3–10 working days (~52 person-hours)</strong> per E-HSDT. A lean 3–4 person team caps out at 3–5 bids/month, forfeiting most matching opportunities among 106,000+ annual e-tenders.</li>
-  <li><strong>Preventable Technical Disqualifications (20%–50%+ in complex tenders):</strong> Per Ministry of Finance and DauThau.asia analyses, contractors frequently fail Pass/Fail evaluation due to preventable errors: <em>Webform vs. attachment discrepancies</em>, <em>shortfall in bid bond validity days/value</em>, <em>expired (out of 3–5 yr window) or unaccepted similar contracts</em>, and <strong>key personnel double-booked across concurrent projects</strong>.</li>
-  <li><strong>Hidden Restrictive Clauses in Scanned Appendices &amp; 3-Day Clarification Windows:</strong> Despite strict legal bans on brand-specific restrictions, scanned technical appendices still embed biased specs. Missing them early forfeits the statutory 3-business-day clarification window.</li>
-  <li><strong>Legal &amp; Privacy Liability of Uncontrolled Public LLMs:</strong> Under Law 22/2023, AI-hallucinated capabilities or fabricated certifications risk <strong>fraud sanctions and 3–5 year debarment</strong>, while sending staff National IDs (CCCD) to offshore LLMs directly violates <strong>Decree 13/2023/ND-CP</strong> on Personal Data Protection.</li>
+  <li><strong>Throughput Ceiling &amp; Multi-Bid Expert Contention:</strong> Domestic bids require <strong>3–10 working days (~52 hrs)</strong> per submission. Even when 2 attractive GO tenders arrive simultaneously, both often require the same Chief Architect—forcing teams to abandon one opportunity.</li>
+  <li><strong>Preventable Technical Disqualifications (20%–50%+ in complex tenders):</strong> Contractors fail Pass/Fail evaluation due to deterministic errors: <em>Webform vs. PDF price gaps</em>, <em>shortfalls in bid bond validity or non-uniform JV guarantee formats</em>, <em>similar contracts outside the 36-month lookback</em>, and <strong>key staff double-booked across active projects</strong>.</li>
+  <li><strong>Restrictive Clauses &amp; Late E-HSMT Addenda:</strong> Scanned appendices frequently embed vendor-biased clauses, and late E-HSMT amendments force teams to re-read entire 200-page packets manually to spot what changed.</li>
+  <li><strong>Legal &amp; Privacy Liability of Public LLMs:</strong> Unverified LLM specs risk procurement fraud sanctions under Law 22/2023, while sending staff National IDs (CCCD) offshore violates <strong>Decree 13/2023/ND-CP</strong>.</li>
 </ol>
 
 <!-- ==================== SECTION 2: VALUE & MARKET (15 PTS) ==================== -->
@@ -210,24 +210,24 @@ def build_en_html() -> str:
   </thead>
   <tbody>
     <tr>
-      <td><strong>1. Batch Triage &amp; Go/No-Go</strong></td>
-      <td>1–2 days manually reading each 150–300 page E-HSMT; strong opportunities missed due to bandwidth.</td>
-      <td><strong>Batch Opportunity Triage</strong> ingests 5–10 E-HSMTs/RFPs simultaneously → ranked <strong>Go/No-Go + Gap Analysis</strong> in 2 mins + <strong>90s Audio Brief (SmartVoice)</strong>.</td>
+      <td><strong>1. Batch Triage &amp; Multi-GO Staffing</strong></td>
+      <td>1–2 days per E-HSMT; 2 simultaneous GO tenders competing for 1 Architect forces dropping one.</td>
+      <td><strong>Batch Opportunity Triage</strong> dynamic ranking + <strong>Cross-Tender Expert Reallocation (eKYC)</strong> + <strong>90s Audio Brief</strong>.</td>
     </tr>
     <tr>
-      <td><strong>2. E-HSMT Trap Detection</strong></td>
-      <td>Biased specs discovered too late—after deadline to submit formal clarification requests.</td>
-      <td><strong>Trap Radar</strong> (Law 22/2023 &amp; <strong>Appendix 10 Circular 22/2024</strong> — statutory void clauses) + <strong>1-click Clarification Letter</strong>.</td>
+      <td><strong>2. Restrictive Check &amp; Addendum Diff</strong></td>
+      <td>Biased specs missed early; E-HSMT amendments force re-reading 200 pages from scratch.</td>
+      <td><strong>Legal Review Radar (Law 22/2023 &amp; Circular 79/2025/TT-BTC)</strong> + <strong>Addendum Diff (v1.0→v1.1)</strong> isolating only 2/7 changed items.</td>
     </tr>
     <tr>
-      <td><strong>3. Alignment &amp; Drafting</strong></td>
-      <td>Verbal meetings lose decisions; SAs copy-paste for 4–7 days; generic LLMs hallucinate specs.</td>
-      <td><strong>Voice War-Room (SmartVoice)</strong> extracts action items; <strong>Citation-Locked Drafting</strong> binds 100% claims to <span class="mono">[Source#Page]</span>.</td>
+      <td><strong>3. Alignment &amp; Citation-Lock Drafting</strong></td>
+      <td>Verbal meetings lose tasks; SAs spend 4–7 days; generic LLMs hallucinate specs.</td>
+      <td><strong>Voice War-Room</strong> syncs tasks into Matrix; <strong>Citation Lock</strong> requires file selection/verification before unlocking missing specs.</td>
     </tr>
     <tr>
-      <td><strong>4. Pre-Submission Audit</strong></td>
-      <td>Manual spot-checks miss Webform↔PDF gaps, JV bond uniformity, expired contracts &amp; staff overlaps.</td>
-      <td><strong>Adversarial 3-Agent + Deterministic Engine + VNPT eKYC (external/JV experts)</strong> checks Webform↔PDF, 20M rule &amp; scores <strong>Bid Survival</strong>.</td>
+      <td><strong>4. Independent Audit &amp; Hard Export Gate</strong></td>
+      <td>Manual checks miss 36-month contract cutoffs, bond gaps, and Webform↔PDF price mismatches.</td>
+      <td><strong>Adversarial 3-Agent + Deterministic Engine</strong> isolates every blocker independently and locks Export whenever ≥1 blocker remains.</td>
     </tr>
   </tbody>
 </table>
@@ -270,57 +270,57 @@ def build_en_html() -> str:
   </tbody>
 </table>
 
-<h2 class="sub-title">2.3. Quantified Expected Impact (Economic · Productivity · Quality · Social) (5 pts)</h2>
-<p>Customer ROI modeled for <strong>1 mid-sized ICT/SI enterprise</strong> (3 bid staff + 1 SA on Pro Plan at <strong>72M VND/year</strong>; auditable in Sheet <span class="mono">2_Customer_ROI_Unit_Econ</span>):</p>
+<h2 class="sub-title">2.3. Capacity Proof &amp; Modeled Impact Without Double-Counting (5 pts)</h2>
+<p>Modeled for <strong>1 mid-sized ICT/SI enterprise</strong> (Pro Plan <strong>72M VND/yr</strong>; auditable in Sheet <span class="mono">2_Customer_ROI_Unit_Econ</span>). To eliminate double-counting, hours reinvested into additional bids are subtracted first—valuing strictly <strong>Net Spare Capacity</strong>:</p>
 <table>
   <thead>
     <tr>
-      <th style="width:36%;">Measurable Impact KPI</th>
-      <th style="width:18%;" class="td-right">Baseline</th>
+      <th style="width:38%;">Capacity &amp; Modeled Financial KPI (Simulated Assumptions)</th>
+      <th style="width:16%;" class="td-right">Baseline</th>
       <th style="width:23%;" class="td-right">Conservative Case</th>
       <th style="width:23%;" class="td-right">Target Case</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>Tenders pursued / year (within SME delivery cap)</td>
+      <td>Bids submitted / year (within SME delivery cap)</td>
       <td class="td-right">48 (4/mo)</td>
       <td class="td-right"><strong>72 (1.5x volume)</strong></td>
       <td class="td-right"><strong>96 (2.0x volume)</strong></td>
     </tr>
     <tr>
-      <td>Effort &amp; internal labor cost per E-HSDT</td>
-      <td class="td-right">52.0 hrs (23.4M)</td>
-      <td class="td-right">26.0 hrs (11.7M · -50%)</td>
-      <td class="td-right">20.8 hrs (9.4M · -60%)</td>
+      <td>Hours/bid · Annual hours · <strong>Net Spare Capacity</strong></td>
+      <td class="td-right">52h · 2,496h · 0h</td>
+      <td class="td-right">26h (-50%) · 1,872h · <strong>+624h</strong></td>
+      <td class="td-right">20.8h (-60%) · 1,996.8h · <strong>+499.2h</strong></td>
     </tr>
     <tr>
-      <td>Technical Pass Rate / Overall Win Rate</td>
-      <td class="td-right">62% / 18%</td>
-      <td class="td-right">78% / 20% (+2% lift)</td>
-      <td class="td-right">86% / 22% (+4% lift)</td>
-    </tr>
-    <tr>
-      <td>Direct annual labor savings (on 48 baseline bids)</td>
+      <td>Implied value of Net Spare Capacity only (0% double-count)*</td>
       <td class="td-right">—</td>
-      <td class="td-right">561.6M VND/yr</td>
-      <td class="td-right">673.9M VND/yr</td>
+      <td class="td-right">280.8M VND/yr</td>
+      <td class="td-right">224.6M VND/yr</td>
     </tr>
     <tr>
-      <td>Incremental net profit (strictly 15% AI attribution)*</td>
-      <td class="td-right">—</td>
-      <td class="td-right">553.0M VND/yr</td>
-      <td class="td-right">1,198.1M VND/yr</td>
+      <td>Assumed Win Rate / Incremental net profit (15% AI credit)*</td>
+      <td class="td-right">18% / —</td>
+      <td class="td-right">20% (+2%) / 553.0M</td>
+      <td class="td-right">22% (+4%) / 1,198.1M</td>
     </tr>
     <tr class="ok">
-      <td><strong>Net Annual Value / Year-1 ROI / Payback Period</strong></td>
+      <td><strong>Modeled Net Benefit / Net Benefit-to-Fee / Payback</strong></td>
       <td class="td-right">—</td>
-      <td class="td-right"><strong>1,042.6M · 15.5x · 0.8 mo</strong></td>
-      <td class="td-right"><strong>1,800.0M · 26.0x · 0.5 mo</strong></td>
+      <td class="td-right"><strong>761.8M · 10.6x · 1.0 mo</strong></td>
+      <td class="td-right"><strong>1,350.7M · 18.8x · 0.6 mo</strong></td>
+    </tr>
+    <tr>
+      <td><em>Strict check: Incremental profit only (valuing spare hours = 0)</em></td>
+      <td class="td-right">—</td>
+      <td class="td-right"><strong>6.7x subscription fee</strong></td>
+      <td class="td-right"><strong>15.6x subscription fee</strong></td>
     </tr>
   </tbody>
 </table>
-<p style="font-size:8pt; color:#475569;"><em>*Conservative CFO-grade assumptions: 8B VND avg ICT SME contract, 8% net margin, capped at 1.5x–2.0x bid volume to respect project delivery &amp; performance-bond capacity, crediting strictly 15% of incremental profit to software. Social impact: levels the playing field for Vietnamese SMEs and enforces transparency via Appendix 10 Circular 22/2024 trap detection.</em></p>
+<p style="font-size:8pt; color:#475569;"><em>*Transparent assumptions: 8B VND avg ICT SME contract, 8% net margin, strictly 15% software attribution; spare hours represent freed capacity (not automatic cash headcount cuts); all figures are modeled projections pending customer validation.</em></p>
 
 <!-- ==================== SECTION 3: INNOVATION & GTM (15 PTS) ==================== -->
 <div class="page-break"></div>
@@ -342,12 +342,12 @@ def build_en_html() -> str:
   </thead>
   <tbody>
     <tr><td>1. Scanned Vietnamese E-HSMT &amp; complex table shredding (SmartReader)</td><td class="td-center ok">1.0</td><td class="td-center no">0.0</td><td class="td-center mid">0.5</td><td class="td-center mid">0.5</td><td class="td-center mid">0.5</td></tr>
-    <tr><td>2. Restrictive-clause Trap Radar (Law 22/2023 Art. 44 &amp; Appendix 10 Cir. 22/2024)</td><td class="td-center ok">1.0</td><td class="td-center mid">0.5</td><td class="td-center no">0.0</td><td class="td-center no">0.0</td><td class="td-center no">0.0</td></tr>
-    <tr><td>3. 1-click Vietnamese E-HSMT Clarification Letter generator</td><td class="td-center ok">1.0</td><td class="td-center no">0.0</td><td class="td-center no">0.0</td><td class="td-center no">0.0</td><td class="td-center mid">0.5</td></tr>
-    <tr><td>4. Batch Opportunity Triage &amp; Go/No-Go semantic scoring vs. Vault</td><td class="td-center ok">1.0</td><td class="td-center mid">0.5</td><td class="td-center mid">0.5</td><td class="td-center ok">1.0</td><td class="td-center no">0.0</td></tr>
+    <tr><td>2. Restrictive-clause review (Law 22/2023 Art. 44 &amp; Circular 79/2025/TT-BTC)</td><td class="td-center ok">1.0</td><td class="td-center mid">0.5</td><td class="td-center no">0.0</td><td class="td-center no">0.0</td><td class="td-center no">0.0</td></tr>
+    <tr><td>3. Clarification Letter draft &amp; Addendum Impact Tracker (v1.0→v1.1)</td><td class="td-center ok">1.0</td><td class="td-center no">0.0</td><td class="td-center no">0.0</td><td class="td-center no">0.0</td><td class="td-center mid">0.5</td></tr>
+    <tr><td>4. Batch Opportunity Triage &amp; Multi-GO Shared-Architect Resolution</td><td class="td-center ok">1.0</td><td class="td-center mid">0.5</td><td class="td-center mid">0.5</td><td class="td-center ok">1.0</td><td class="td-center no">0.0</td></tr>
     <tr><td>5. Citation-Locked E-HSDT &amp; Tech Compliance Drafting (Zero-Hallucination)</td><td class="td-center ok">1.0</td><td class="td-center no">0.0</td><td class="td-center ok">1.0</td><td class="td-center mid">0.5</td><td class="td-center no">0.0</td></tr>
-    <tr><td>6. Adversarial 3-Agent Mock Evaluation Board Simulator</td><td class="td-center ok">1.0</td><td class="td-center no">0.0</td><td class="td-center mid">0.5</td><td class="td-center no">0.0</td><td class="td-center no">0.0</td></tr>
-    <tr><td>7. Deterministic Engine (Webform↔PDF, bond dates, 20M &amp; JV uniformity)</td><td class="td-center ok">1.0</td><td class="td-center no">0.0</td><td class="td-center no">0.0</td><td class="td-center mid">0.5</td><td class="td-center no">0.0</td></tr>
+    <tr><td>6. Adversarial 3-Agent Mock Board + Hard Pass/Fail Export Gate</td><td class="td-center ok">1.0</td><td class="td-center no">0.0</td><td class="td-center mid">0.5</td><td class="td-center no">0.0</td><td class="td-center no">0.0</td></tr>
+    <tr><td>7. Deterministic Engine (independent Webform↔PDF, 36-mo cutoff &amp; JV bonds)</td><td class="td-center ok">1.0</td><td class="td-center no">0.0</td><td class="td-center no">0.0</td><td class="td-center mid">0.5</td><td class="td-center no">0.0</td></tr>
     <tr><td>8. Cross-Bid Key Personnel Conflict Graph (anti-double-booking)</td><td class="td-center ok">1.0</td><td class="td-center no">0.0</td><td class="td-center no">0.0</td><td class="td-center no">0.0</td><td class="td-center no">0.0</td></tr>
     <tr><td>9. Sovereign Vietnam Deployment (VNPT Cloud L3 / AWS Private VPC)</td><td class="td-center ok">1.0</td><td class="td-center ok">1.0</td><td class="td-center no">0.0</td><td class="td-center no">0.0</td><td class="td-center no">0.0</td></tr>
     <tr><td>10. [Ecosystem] External/JV expert VNPT eKYC verification &amp; Decree 13 PII</td><td class="td-center ok">1.0</td><td class="td-center no">0.0</td><td class="td-center no">0.0</td><td class="td-center no">0.0</td><td class="td-center no">0.0</td></tr>
@@ -379,7 +379,7 @@ def build_en_html() -> str:
 <h2 class="sub-title">3.3. Value Capture Model, Unit Economics &amp; Go-to-Market Strategy (5 pts)</h2>
 <ul>
   <li><strong>B2B SaaS + Enterprise Sovereign Pricing:</strong> 3 clear tiers — <strong>Starter Sovereign (3M VND/mo)</strong>, <strong>Pro Bid Team (6M VND/mo)</strong>, and <strong>Enterprise VPC (15M VND/mo)</strong> — yielding a Blended ARPA of <strong>6.3M VND/mo (75.6M VND/yr)</strong>, plus custom Private VPC/ERP integration fees for large conglomerates.</li>
-  <li><strong>Healthy SaaS Unit Economics (Excel Sheet 2):</strong> Estimated variable COGS (VNPT AI APIs + Cloud) is only <strong>189,400 VND per 186-page tender</strong> (~1.894M VND/mo at high usage of 10 tenders/mo) → <strong>68.4% SaaS Gross Margin</strong> (and &gt;78% at average 6 tenders/mo), enhanced by zero-token Python rule auditing.</li>
+  <li><strong>Modeled SaaS Unit Economics &amp; Volume Sensitivity (Excel Sheet 2):</strong> Estimated variable COGS is ~<strong>189,400 VND per 186-page tender</strong> <em>(estimated API unit assumptions, not yet invoice-verified)</em> → against the 6M VND/mo Pro tier, modeled gross margin spans <strong>81.06%</strong> (6 bids/mo), <strong>74.75%</strong> (8 bids/mo), and <strong>68.43%</strong> (10 bids/mo — heavy load).</li>
   <li><strong>3-Phase Go-to-Market Execution:</strong>
     <ul>
       <li><em>Phase 1 (Q1–Q2 2027 — Strategic Co-Sell):</em> Launch internal pilots &amp; B2B co-sell alongside <strong>VNPT AI / VNPT Cloud</strong> and <strong>G-AsiaPacific (AWS Premier Tier)</strong> enterprise channels; convert 20 design partners toward 80 Year-1 paying clients.</li>
@@ -415,7 +415,7 @@ def build_en_html() -> str:
     </tr>
     <tr>
       <td><strong>VNPT SmartBot+</strong><br/><span class="mono">(VNPT AI · P0)</span></td>
-      <td>Powers 2 isolated RAG stores: (1) Legal KB (Law 22/2023, Decree 24/2024, <strong>Circular 22/2024</strong>); (2) Sovereign Vault for spec matching &amp; drafting.</td>
+      <td>Powers 2 isolated RAG stores: (1) Versioned Legal KB (Law 22/2023, <strong>Decree 214/2025 &amp; Circular 79/2025/TT-BTC</strong> effective Aug 4, 2025); (2) Sovereign Vault for spec drafting.</td>
       <td><em>Strength:</em> Deep Vietnamese legal semantics &amp; sovereign deployment.<br/><em>Limit:</em> LLMs may still extrapolate when evidence is absent.</td>
       <td>Structured JSON outputs + <strong>Citation Lock Middleware</strong> verifying chunk IDs; missing evidence triggers hard <span class="mono">[MISSING EVIDENCE]</span> lock.</td>
     </tr>
@@ -447,8 +447,8 @@ def build_en_html() -> str:
 </table>
 <p style="font-size:8.4pt;"><em>Phase 2 Expansion (Post-MVP):</em> Integrate <strong>VNPT vnSocial</strong> (Sentiment Analysis API &amp; Trending) to monitor public reputation and dispute signals of procuring entities and consortium partners.</p>
 
-<h2 class="sub-title">4.3. AI Quality Evaluation &amp; Quantitative Benchmarking Framework (5 pts)</h2>
-<p>Every subsystem is validated against <strong>6 strict quantitative KPIs</strong> (detailed in Sheet <span class="mono">4_AI_Eval_Metrics_KPI</span>):</p>
+<h2 class="sub-title">4.3. AI Evaluation Plan &amp; 10-Tender Blind Cross-Over Protocol (5 pts)</h2>
+<p>In Round 1, all KPIs below are <strong>target empirical benchmarks for Round 2 MVP validation</strong> (not yet measured on live APIs). To ensure unbiased Round 2 validation, we designed a <strong>10-tender anonymized cross-over test</strong> (including complete, missing, and boundary-date cases around <span class="mono">07/08/09-01-2024</span>), pre-labeled by a domain specialist and split 5+5 across manual vs. tool review to measure <em>median time-to-decision, missed mandatory criteria, false-positive rate, and exact source-page citation accuracy</em>—publishing all 10 cases transparently without prematurely extrapolating win rates:</p>
 <table>
   <thead>
     <tr>
@@ -473,24 +473,24 @@ def build_en_html() -> str:
 <h1 class="sec-title">Section 5. Product Design, Architecture &amp; Round 2 MVP Scope <span class="pts-pill">15 / 100 pts</span></h1>
 
 <h2 class="sub-title">5.1. Core Workflow Design (4 Modules) &amp; Live Interactive Prototype Evidence (5 pts)</h2>
-<p>Our team has already built a WCAG 2.1 AA-compliant <strong>Interactive Clickable Web Prototype</strong> modeling a realistic <em>48.5B VND ICT/Hybrid-Cloud tender (ID: IB2500489210-00)</em> end-to-end: <strong>(1) Executive Go/No-Go &amp; Audio Brief</strong> → <strong>(2) Shredder &amp; Trap Radar + 1-Click Clarification Letter</strong> → <strong>(3) Citation-Locked Drafting &amp; Voice War-Room</strong> → <strong>(4) Adversarial 3-Agent Tender Simulator raising Bid Survival Score from 68% to 97%</strong> &amp; <strong>(5) Sovereign Vault with VNPT eKYC &amp; Decree 13 PII Masking</strong>.</p>
+<p>Our team has already built a WCAG 2.1 AA-compliant <strong>Interactive Clickable Web Prototype</strong> modeling a realistic <em>48.5B VND ICT/Hybrid-Cloud tender (ID: IB2500489210-00)</em> end-to-end: <strong>(1) Batch Triage &amp; Multi-GO Shared-Architect + Audio Brief</strong> → <strong>(2) Shredder, Circular 79/2025 Review &amp; Addendum Diff v1.0→v1.1</strong> → <strong>(3) Citation-Locked Drafting &amp; Voice War-Room</strong> → <strong>(4) Adversarial 3-Agent Simulator separating the Hard Export Gate from illustrative review scoring (68% → 97%)</strong> &amp; <strong>(5) Sovereign Vault with VNPT eKYC &amp; Decree 13 PII Masking</strong>.</p>
 
 <div class="figure-grid">
   <div class="figure">
-    <img src="{shot_triage}" alt="Batch Opportunity Triage screening 5 E-HSMTs" />
-    <div class="figure-cap"><strong>Figure 5.1:</strong> <em>Batch Opportunity Triage</em> — Ingests 5 E-HSMTs (842 pages) simultaneously for semantic Vault fit scoring &amp; Gap Analysis in &lt;2 mins, expanding pursued opportunities 1.5x–2.0x.</div>
+    <img src="{shot_triage}" alt="Batch Opportunity Triage and Multi-GO Shared Architect resolution" />
+    <div class="figure-cap"><strong>Figure 5.1:</strong> <em>Batch Opportunity Triage</em> (dynamic simulated fixture) — Ranks 5 E-HSMTs, dynamically sums GO value (70.5B VND), and resolves <strong>2 GO tenders competing for 1 Chief Architect</strong>.</div>
   </div>
   <div class="figure">
-    <img src="{shot_shredder}" alt="E-HSMT Deep Shredder and Appendix 10 Circular 22/2024 Trap Radar UI" />
-    <div class="figure-cap"><strong>Figure 5.2:</strong> <em>Shredder &amp; Trap Radar</em> — SmartReader OCRs scanned specs, cites Clauses 3–4 Art. 44 Law 22/2023 &amp; <strong>Appendix 10 Circular 22/2024/TT-BKHDT</strong>, and drafts Clarification Letters in 1 click.</div>
+    <img src="{shot_shredder}" alt="Shredder, Circular 79/2025 Review, and Addendum Diff Tracker" />
+    <div class="figure-cap"><strong>Figure 5.2:</strong> <em>Shredder &amp; Addendum Impact Tracker (v1.0 → v1.1)</em> — Isolates only 2/7 modified items (SLA 99.98% &amp; 36-mo NL-03 cutoff), preserves 5/7 approved rows, citing Law 22/2023 &amp; <strong>Circular 79/2025/TT-BTC</strong>.</div>
   </div>
   <div class="figure">
-    <img src="{shot_audit_before}" alt="Adversarial 3-Agent Tender Simulator detecting 3 Red Flags" />
-    <div class="figure-cap"><strong>Figure 5.3:</strong> <em>Adversarial 3-Agent Simulator</em> catching 3 Pass/Fail killers (12-day bond gap &amp; 15M Webform↔PDF mismatch, staff overlap, missing HSM datasheet) — Survival Score 68%.</div>
+    <img src="{shot_audit_before}" alt="Adversarial 3-Agent Simulator separating bond validity and Webform PDF gap" />
+    <div class="figure-cap"><strong>Figure 5.3:</strong> <em>Adversarial 3-Agent</em> enforces a hard Export Gate separate from illustrative score (68%); Agent 1 isolates Bond Validity (138 &lt; 150d) and Webform↔PDF Price Gap (48.12B vs 48.135B) with independent controls.</div>
   </div>
   <div class="figure">
-    <img src="{shot_audit_after}" alt="Resolved Bid Survival Score rising to 97%" />
-    <div class="figure-cap"><strong>Figure 5.4:</strong> Applying all remediations (eKYC-verified external/JV engineer swap, bond extension, Webform↔PDF sync, HSM datasheet unlock) — Survival Score reaches 97%.</div>
+    <img src="{shot_audit_after}" alt="Export unlocked only when 0 blockers remain" />
+    <div class="figure-cap"><strong>Figure 5.4:</strong> Only after verifying every mandatory blocker (0 blockers, 97% review score) does real <strong>Audit Package Export (.json)</strong> unlock and synchronize back across all screens.</div>
   </div>
 </div>
 
@@ -511,9 +511,9 @@ def build_en_html() -> str:
     </tr>
   </thead>
   <tbody>
-    <tr><td><strong>Day 1</strong><br/>(Dec 29)</td><td>Integrate live <strong>VNPT SmartReader</strong> OCR + Table Parser; stand up PostgreSQL/pgvector indexed with Law 22/2023, Decree 24/2024, and a sample Sovereign Vault.</td><td>Upload real public e-GP PDF E-HSMT and output structured Compliance Matrix JSON in &lt;60s.</td></tr>
+    <tr><td><strong>Day 1</strong><br/>(Dec 29)</td><td>Integrate live <strong>VNPT SmartReader</strong> OCR + Table Parser; stand up PostgreSQL/pgvector indexed with Law 22/2023, Decree 214/2025 &amp; Circular 79/2025/TT-BTC, and a sample Sovereign Vault.</td><td>Upload real public e-GP PDF E-HSMT and output structured Compliance Matrix JSON in &lt;60s.</td></tr>
     <tr><td><strong>Day 2</strong><br/>(Dec 30)</td><td>Wire <strong>VNPT SmartBot+</strong> (Trap Radar + Citation-Locked Drafting + <span class="mono">.docx</span> Clarification Letter) &amp; <strong>VNPT SmartVoice</strong> (War-Room STT/Summary + TTS Brief).</td><td>100% hard-lock on ungrounded technical items; verified legal letter export &amp; voice action sync.</td></tr>
-    <tr><td><strong>Day 3</strong><br/>(Dec 31)</td><td>Complete <strong>Deterministic Rule Engine</strong> + <strong>Adversarial 3-Agent Simulator</strong> + <strong>VNPT eKYC</strong> (Decree 13 masking) + embed <strong>VNPT SmartUX SDK</strong> in Web App.</td><td>Live Survival Score recalculation end-to-end; 50/50 deterministic boundary unit tests passing.</td></tr>
+    <tr><td><strong>Day 3</strong><br/>(Dec 31)</td><td>Complete <strong>Deterministic Rule Engine</strong> + <strong>Adversarial 3-Agent Simulator</strong> + <strong>VNPT eKYC</strong> (Decree 13 masking) + embed <strong>VNPT SmartUX SDK</strong> in Web App.</td><td>Live Hard Export Gate &amp; review score recalculation end-to-end; 50/50 deterministic boundary unit tests passing.</td></tr>
     <tr><td><strong>Day 4</strong><br/>(Jan 1–2)</td><td>Docker deployment on Cloud, run 6-subsystem KPI benchmark suite, record live End-to-End Demo Video, and finalize bilingual MVP dossier (VN + EN).</td><td>Live public MVP URL, 0 console errors, complete bilingual Round 2 submission prior to Jan 2 deadline.</td></tr>
   </tbody>
 </table>
@@ -522,6 +522,8 @@ def build_en_html() -> str:
 </div>
 
 <!-- ==================== SECTION 6: FEASIBILITY & RISK (10 PTS) ==================== -->
+<div class="page-break"></div>
+<div class="compact-s6">
 <h1 class="sec-title">Section 6. Data Feasibility, Risk Governance &amp; Compliance <span class="pts-pill">10 / 100 pts</span></h1>
 
 <h2 class="sub-title">6.1. Data Requirements, Provenance &amp; Legal Usage Rights (5 pts)</h2>
@@ -541,79 +543,80 @@ def build_en_html() -> str:
     </tr>
     <tr>
       <td><strong>2. Bidding Legal Knowledge Base</strong></td>
-      <td>Official Vietnamese statutes: Law 22/2023/QH15, Decree 24/2024/ND-CP, and standard E-HSMT Circulars.</td>
-      <td>Hierarchical chunking preserving Chapter–Article–Clause integrity; hybrid semantic vector + BM25 lexical indexing in pgvector.</td>
+      <td>Official statutes: Law 22/2023/QH15, Decree 214/2025/ND-CP &amp; Circular 79/2025/TT-BTC (effective Aug 4, 2025).</td>
+      <td>Hierarchical chunking preserving Chapter–Article–Clause with effective-date Rule Versioning; hybrid semantic vector + BM25 indexing in pgvector.</td>
     </tr>
     <tr>
       <td><strong>3. Synthetic Sovereign Vault (Demo)</strong></td>
       <td>Realistic synthetic ICT/SI company archive (similar contracts, financials, Cloud datasheets, key staff).</td>
-      <td><strong>100% Decree 13/2023/ND-CP Compliant:</strong> Uses strictly synthetic/anonymized personnel data, automated PII masking, and strict RBAC.</td>
+      <td><strong>100% Decree 13/2023/ND-CP Compliant:</strong> Strictly synthetic/anonymized personnel data, automated PII masking, and RBAC auto re-masking on role change.</td>
     </tr>
     <tr>
-      <td><strong>4. Independent AI Eval Suite</strong></td>
-      <td>Team-authored golden benchmark (30 trap cases, 100 citation tests, 50 deterministic edge unit tests).</td>
-      <td>Strictly isolated from system prompts to yield unbiased Recall, Precision, and Unsupported Claim metrics before Round 2 submission.</td>
+      <td><strong>4. Independent AI Eval &amp; 10-Tender Suite</strong></td>
+      <td>Team-authored benchmark (10 anonymized E-HSMTs, 30 restrictive-clause cases, 100 citation tests, 50 boundary tests).</td>
+      <td>Strictly isolated from system prompts to yield unbiased median time, miss rate, false-positive rate, and citation accuracy before Round 2 submission.</td>
     </tr>
   </tbody>
 </table>
 
 <h2 class="sub-title">6.2. Risk Governance, Security, Compliance &amp; Licensing (5 pts)</h2>
-<p>Seven material risks are actively managed (Sheet <span class="mono">5_Risk_Compliance_Register</span>), cutting mean risk severity from <strong>15.4/25 down to 3.0/25 (80.5% risk reduction)</strong>:</p>
+<p style="margin:3px 0 5px;">Seven material risks are actively managed (Sheet <span class="mono">5_Risk_Compliance_Register</span>), cutting mean risk severity from <strong>17.1/25 down to 2.9/25 (83.3% risk reduction)</strong>:</p>
 <table>
   <thead>
     <tr>
       <th style="width:22%;">Material Risk</th>
-      <th style="width:11%;" class="td-center">Pre → Post</th>
-      <th style="width:67%;">Technical &amp; Governance Mitigation Controls</th>
+      <th style="width:10%;" class="td-center">Pre → Post</th>
+      <th style="width:68%;">Technical &amp; Governance Mitigation Controls</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><strong>1. AI Hallucination / Law 22/2023 Fraud Risk</strong></td>
-      <td class="td-center"><strong>20 → 4</strong></td>
-      <td>Mandatory <strong>Citation Lock</strong> <span class="mono">[Source#Page]</span>; hard <span class="mono">[MISSING EVIDENCE]</span> block on absent proof; 100% deterministic Python rule engine for dates/math.</td>
-    </tr>
-    <tr>
-      <td><strong>2. Confidential Bid &amp; Pricing Leakage</strong></td>
+      <td><strong>R-01. AI Hallucination &amp; Export Gate</strong></td>
       <td class="td-center"><strong>20 → 3</strong></td>
-      <td>100% domestic sovereign deployment on <strong>VNPT Cloud (ISO 27001, Level-3 InfoSec)</strong> or <strong>AWS Private VPC</strong>; zero offshore LLM calls; AES-256 &amp; BYOK encryption.</td>
+      <td>Mandatory <strong>Citation Lock</strong> <span class="mono">[Source#Page]</span>; Hard Export Gate (0 blockers) separated from review score; 100% deterministic Python rule engine for dates/math.</td>
     </tr>
     <tr>
-      <td><strong>3. Personal Data Privacy (Decree 13/2023)</strong></td>
-      <td class="td-center"><strong>16 → 3</strong></td>
-      <td>Automatic PII masking (<span class="mono">079092***418</span>) prior to LLM processing; RBAC access controls and immutable Audit Logs for any admin unmasking event.</td>
+      <td><strong>R-02. Outdated Statutory Citations</strong></td>
+      <td class="td-center"><strong>20 → 3</strong></td>
+      <td>Effective-date Rule Versioning in Legal KB (<strong>Circular 79/2025/TT-BTC</strong> replacing Circular 22/2024 from Aug 4, 2025); direct E-HSMT clause citation + legal sign-off.</td>
     </tr>
     <tr>
-      <td><strong>4. OCR Degradation on Blurry Scans</strong></td>
+      <td><strong>R-03. Confidential Bid &amp; Pricing Leak</strong></td>
+      <td class="td-center"><strong>20 → 3</strong></td>
+      <td>100% domestic deployment on <strong>VNPT Cloud (ISO 27001, Level-3 InfoSec)</strong> or <strong>AWS Private VPC</strong>; zero third-party retention; AES-256 &amp; BYOK encryption.</td>
+    </tr>
+    <tr>
+      <td><strong>R-04. Personal Data Privacy (Decree 13)</strong></td>
+      <td class="td-center"><strong>16 → 2</strong></td>
+      <td>Strict RBAC check prior to returning PII; masked by default (<span class="mono">001090***825</span>) and <strong>auto re-masked on role switch</strong>; 100% synthetic demo identities.</td>
+    </tr>
+    <tr>
+      <td><strong>R-05. Blurry Scans &amp; Late Addenda</strong></td>
       <td class="td-center"><strong>16 → 4</strong></td>
-      <td>Image enhancement + table-layout parsing + side-by-side PDF crop overlay enabling 1-click engineer verification on all Pass/Fail criteria.</td>
+      <td>Side-by-side PDF crop overlay for 1-click verification + <strong>Addendum Impact Tracker (v1.0→v1.1)</strong> isolating only modified clauses while preserving prior approvals.</td>
     </tr>
     <tr>
-      <td><strong>5. Clarification Letter Liability</strong></td>
+      <td><strong>R-06. Clarification Letter Liability</strong></td>
       <td class="td-center"><strong>12 → 2</strong></td>
-      <td>Neutral statutory phrasing ("requesting clarification on equivalent technical standards") plus mandatory Legal Counsel Human-in-the-loop sign-off.</td>
+      <td>Neutral statutory phrasing (<em>"potentially restrictive indicator — Legal Counsel to verify &amp; approve draft"</em>) with mandatory Human-in-the-loop sign-off.</td>
     </tr>
     <tr>
-      <td><strong>6. Open-Source License Compliance</strong></td>
-      <td class="td-center"><strong>8 → 2</strong></td>
-      <td>Permissive commercial-safe licenses only (MIT, Apache 2.0, BSD-3); automated <span class="mono">pip-licenses</span> checks published in <span class="mono">LICENSE-THIRD-PARTY.md</span>.</td>
-    </tr>
-    <tr>
-      <td><strong>7. 4-Day Round 2 Delivery Risk</strong></td>
+      <td><strong>R-07. 4-Day Round 2 Scope &amp; OSS</strong></td>
       <td class="td-center"><strong>16 → 3</strong></td>
-      <td>Strict Not Doing list, pre-built Round 1 UI shell reused directly for MVP, and graceful fallback caching protecting live demo stability.</td>
+      <td>P0/P1 stratification with safe fallbacks, strict Not Doing list, and permissive OSS licenses (MIT/Apache 2.0/BSD-3) verified via <span class="mono">pip-licenses</span>.</td>
     </tr>
   </tbody>
 </table>
 
 <h2 class="sub-title">Official References &amp; Verified Data Sources</h2>
-<ol style="font-size:8pt; color:#334155;">
-  <li><strong>National Assembly of Vietnam (2023):</strong> <em>Law on Bidding No. 22/2023/QH15</em> (Clauses 3–4 Art. 44), <strong>Government of Vietnam (2024):</strong> <em>Decree No. 24/2024/ND-CP</em> &amp; <strong>MPI (2024):</strong> <em>Circular No. 22/2024/TT-BKHDT (Appendix 10 on restrictive E-HSMT criteria)</em>.</li>
+<ol style="font-size:7.6pt; color:#334155;">
+  <li><strong>National Assembly of Vietnam (2023):</strong> <em>Law on Bidding No. 22/2023/QH15</em> (Art. 44), <strong>Government of Vietnam (2025):</strong> <em>Decree No. 214/2025/ND-CP</em> &amp; <strong>Ministry of Finance (2025):</strong> <em>Circular No. 79/2025/TT-BTC</em> (effective Aug 4, 2025, replacing Circular 22/2024/TT-BKHDT; governing e-GP templates &amp; sub-50M VND Webform bid-security commitment rules).</li>
   <li><strong>Government of Vietnam (2023):</strong> <em>Decree No. 13/2023/ND-CP</em> on Personal Data Protection.</li>
   <li><strong>Bao Dau Thau / Dan Tri / Thanh Nien / Cong Ly (2025):</strong> Official 2024–2025 Vietnam National E-Procurement (e-GP) statistics (99.99% online tendering, 106,113 e-tenders / 124,304 published tenders, 1,200T–1,435T VND volume, 220,360 contractors, 96,290 procuring entities, 2.78 bidders/tender, 7.29% savings rate).</li>
   <li><strong>Ministry of Information and Communications (MIC) / Bao Dau Thau / HTV (2024–2025):</strong> Vietnam Digital Technology Enterprise statistics (73,788 firms at end-2024; 75,000–76,000 firms by mid-2025; ~$158B revenue).</li>
   <li><strong>Ministry of Finance &amp; DauThau.asia (2024–2025):</strong> E-HSDT submission fee schedule, statutory 3-business-day clarification window, common disqualification causes, and public DauThau.info pricing benchmarks (14–21M VND/module/year).</li>
 </ol>
+</div>
 
 </body>
 </html>

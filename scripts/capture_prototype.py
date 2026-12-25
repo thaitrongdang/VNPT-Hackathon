@@ -51,54 +51,62 @@ def main():
         page.on("pageerror", lambda err: errors.append(f"PAGEERROR: {err}"))
 
         page.goto(url, wait_until="networkidle")
-        page.wait_for_timeout(600)
-
-        # 0. Batch Opportunity Triage screen
-        page.click('button[data-view="triage"]')
+        page.locator("main h1").wait_for()
         page.wait_for_timeout(300)
+
+        # 0. Batch Opportunity Triage screen (wait for 5 rows!)
+        page.click('button[data-view="triage"]')
+        page.locator("main tbody tr").nth(4).wait_for()
+        page.wait_for_timeout(200)
         page.screenshot(path=str(OUT_DIR / "00_batch_opportunity_triage.png"), full_page=False)
         print("Captured 00_batch_opportunity_triage.png")
 
         # 1. Overview screen
         page.click('button[data-view="overview"]')
-        page.wait_for_timeout(300)
+        page.locator(".kpi-card").nth(3).wait_for()
+        page.wait_for_timeout(200)
         page.screenshot(path=str(OUT_DIR / "01_overview_gonogo.png"), full_page=False)
         print("Captured 01_overview_gonogo.png")
 
-        # 2. Shredder & Trap Radar screen
+        # 2. Shredder & Trap Radar + Addendum Diff panel visible
         page.click('button[data-view="shredder"]')
-        page.wait_for_timeout(300)
+        page.locator("main tbody tr").first.wait_for()
+        page.click('button[data-action="toggle-addendum"]')
+        page.wait_for_timeout(250)
         page.screenshot(path=str(OUT_DIR / "02_shredder_trap_radar.png"), full_page=False)
-        print("Captured 02_shredder_trap_radar.png")
+        print("Captured 02_shredder_trap_radar.png (with Addendum Diff v1.0 -> v1.1)")
 
         # 3. Drafting & Voice War-Room screen
         page.click('button[data-view="drafting"]')
-        page.wait_for_timeout(300)
+        page.locator("main h1").wait_for()
+        page.wait_for_timeout(200)
         page.screenshot(path=str(OUT_DIR / "03_drafting_warroom.png"), full_page=False)
         print("Captured 03_drafting_warroom.png")
 
-        # 4. Adversarial 3-Agent Audit Simulator (Before fix: 68%)
+        # 4. Adversarial 3-Agent Audit Simulator (Before fix: 68%, 2 independent controls on Agent 1)
         page.click('button[data-view="audit"]')
-        page.wait_for_timeout(300)
+        page.locator(".agent-card").nth(2).wait_for()
+        page.wait_for_timeout(200)
         page.screenshot(path=str(OUT_DIR / "04_audit_simulator_redflags.png"), full_page=False)
         print("Captured 04_audit_simulator_redflags.png")
 
-        # 4b. Test interactive fix -> Verify Survival Score climbs to 97%!
+        # 4b. Test interactive fix -> Verify Review Score climbs to 97% & Export unlocks!
         page.click('button[data-action="fix-all-flags"]')
-        page.wait_for_timeout(350)
+        page.wait_for_timeout(300)
         score_text = page.locator("main").inner_text()
-        assert "97%" in score_text, "Expected Survival Score to update to 97% after fixing all red flags"
+        assert "97%" in score_text, "Expected Review Score to update to 97% after fixing all red flags"
         page.evaluate("document.getElementById('toast').hidden = true")
         page.wait_for_timeout(100)
         page.screenshot(path=str(OUT_DIR / "04b_audit_simulator_resolved.png"), full_page=False)
-        print("Captured 04b_audit_simulator_resolved.png (Verified 68% -> 97% transition)")
+        print("Captured 04b_audit_simulator_resolved.png (Verified 68% -> 97% & Export unlocked)")
 
         # 5. Sovereign Vault & eKYC screen (toast cleanly hidden!)
         page.click('button[data-view="vault"]')
+        page.locator("main table").nth(1).wait_for()
         page.evaluate("document.getElementById('toast').hidden = true")
-        page.wait_for_timeout(300)
+        page.wait_for_timeout(200)
         page.screenshot(path=str(OUT_DIR / "05_sovereign_vault_ekyc.png"), full_page=False)
-        print("Captured 05_sovereign_vault_ekyc.png (clean, toast hidden)")
+        print("Captured 05_sovereign_vault_ekyc.png (clean, toast hidden, 36m date rule active)")
 
         # Quick responsive check at 375px mobile width
         page.set_viewport_size({"width": 375, "height": 812})

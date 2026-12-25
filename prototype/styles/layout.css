@@ -248,6 +248,13 @@
   gap: var(--space-4);
 }
 
+.grid-kpi > *,
+.grid-2 > *,
+.grid-split > *,
+.grid-3 > * {
+  min-width: 0;
+}
+
 /* Responsive Breakpoints */
 @media (max-width: 1180px) {
   .grid-kpi {

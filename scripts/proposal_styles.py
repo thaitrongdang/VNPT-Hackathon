@@ -293,6 +293,13 @@ tbody tr:nth-child(even) { background: #f8fafc; }
   page-break-inside: avoid;
 }
 .mono { font-family: "JetBrains Mono", Consolas, monospace; font-size: 8.2pt; }
+.compact-s6 h1.sec-title { margin-top: 0; margin-bottom: 6px; padding-bottom: 4px; }
+.compact-s6 h2.sub-title { margin: 7px 0 4px 0; font-size: 9.8pt; }
+.compact-s6 table { margin: 4px 0 7px 0; font-size: 7.55pt; line-height: 1.32; }
+.compact-s6 th { padding: 4px 6px; }
+.compact-s6 td { padding: 3.5px 6px; }
+.compact-s6 ol { margin: 3px 0 0 16px; }
+.compact-s6 li { margin: 1.5px 0; line-height: 1.32; }
 """
 
 
@@ -302,8 +309,8 @@ def architecture_svg(lang: str = "vi") -> str:
         l1_boxes = ["Giám đốc Kinh doanh\n(Go/No-Go · Audio Brief)", "Bid Manager / SA\n(Matrix · Citation Drafting)", "Pháp chế & Kiểm toán\n(Trap Radar · Audit Log)"]
         l2 = "LỚP CỔNG BẢO MẬT & CHỦ QUYỀN DỮ LIỆU (RBAC · PII Masking NĐ 13/2023 · SHA-256 Audit)"
         l3 = "LỚP ĐIỀU PHỐI LAI (HYBRID NEURO-SYMBOLIC ORCHESTRATION ENGINE)"
-        l3_a = "Deterministic Rule Engine\n(Python — Chính xác 100%)\n• Webform↔PDF · Ngưỡng 20Tr\n• Bảo lãnh & đồng nhất liên danh\n• Khung 3–5 năm & trùng nhân sự"
-        l3_b = "Adversarial 3-Agent Panel\n(Giả lập Tổ Chấm thầu)\n• Agent 1: Luật 22/2023 & TT 22/2024\n• Agent 2: Năng lực & eKYC Liên danh\n• Agent 3: Kỹ thuật & Citation Lock"
+        l3_a = "Deterministic Rule Engine\n(Python — Kiểm chứng 100%)\n• Webform↔PDF · Mốc 36 tháng\n• Bảo lãnh (<50Tr mẫu) & liên danh\n• Trùng nhân sự đa gói & Phụ lục diff"
+        l3_b = "Adversarial 3-Agent Panel\n(Tách Cổng Đủ Điều Kiện Xuất)\n• Agent 1: Luật 22/2023 & TT 79/2025\n• Agent 2: Năng lực & eKYC Liên danh\n• Agent 3: Kỹ thuật & Citation Lock"
         l3_c = "Citation-Lock Guardrail\n(Chống bịa thông số <1%)\n• Bắt buộc [Source#Page]\n• Khóa [MISSING EVIDENCE]\n• Human-in-the-loop duyệt"
         l4 = "HỆ SINH THÁI 5 API/SDK CỐT LÕI VNPT AI (+ vnSocial Phase 2)"
         l5 = "HẠ TẦNG CÓ CHỦ QUYỀN KÉP (DUAL-SOVEREIGN DEPLOYMENT)"
@@ -314,8 +321,8 @@ def architecture_svg(lang: str = "vi") -> str:
         l1_boxes = ["Executive / Bid Sponsor\n(Go/No-Go · Audio Brief)", "Bid Manager / Solutions Architect\n(Matrix · Citation Drafting)", "Legal & Bid Auditor\n(Trap Radar · Audit Log)"]
         l2 = "SOVEREIGN SECURITY & PRIVACY GATEWAY (RBAC · Decree 13/2023 PII Masking · SHA-256 Audit)"
         l3 = "HYBRID NEURO-SYMBOLIC ORCHESTRATION ENGINE (FastAPI)"
-        l3_a = "Deterministic Rule Engine\n(Python — 100% Exact)\n• Webform↔PDF · 20M threshold\n• Bond dates & JV uniformity\n• 3–5 yr recency & staff conflict"
-        l3_b = "Adversarial 3-Agent Panel\n(Mock Evaluation Board)\n• Agent 1: Law 22/2023 & Cir. 22/2024\n• Agent 2: Capacity & Partner eKYC\n• Agent 3: Tech & Citation Lock"
+        l3_a = "Deterministic Rule Engine\n(Python — 100% Verifiable)\n• Webform↔PDF · 36-mo cutoff\n• Bid bond (<50M rule) & JV format\n• Cross-bid staff & Addendum Diff"
+        l3_b = "Adversarial 3-Agent Panel\n(Hard Pass/Fail Export Gate)\n• Agent 1: Law 22/2023 & Cir. 79/2025\n• Agent 2: Capacity & Partner eKYC\n• Agent 3: Tech & Citation Lock"
         l3_c = "Citation-Lock Guardrail\n(Zero-Hallucination <1%)\n• Mandatory [Source#Page]\n• Lock [MISSING EVIDENCE]\n• Human-in-the-loop Gate"
         l4 = "5 CORE VNPT AI PLATFORM SERVICES (+ vnSocial in Phase 2)"
         l5 = "DUAL-SOVEREIGN DATA & INFRASTRUCTURE LAYER (PostgreSQL + pgvector + Encrypted Object Store)"

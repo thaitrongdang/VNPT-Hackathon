@@ -1,50 +1,99 @@
-import { REQUIREMENTS } from '../data.js';
+import { ADDENDUM_DIFF, LEGAL_VERSION_NOTE, WAR_ROOM_TRANSCRIPT } from '../data.js';
 
 function statusBadge(req) {
-  if (req.isTrap) return '<span class="badge badge-danger">⚠ BẪY HẠN CHẾ CẠNH TRANH</span>';
-  if (req.status === 'matched') return '<span class="badge badge-success">✓ ĐÁP ỨNG (CÓ NGUỒN)</span>';
-  if (req.status === 'conflict') return '<span class="badge badge-warning">! XUNG ĐỘT NHÂN SỰ</span>';
-  return '<span class="badge badge-danger">✕ THIẾU / LỖI TIÊN QUYẾT</span>';
+  if (req.isTrap) return '<span class="badge badge-warning">⚠ DẤU HIỆU HẠN CHẾ (CHỜ PHÁP CHẾ)</span>';
+  if (req.resolved) return '<span class="badge badge-success">✓ ĐÃ XÁC MINH (CÓ NGUỒN)</span>';
+  if (req.id === 'NS-02') return '<span class="badge badge-warning">! XUNG ĐỘT NHÂN SỰ</span>';
+  return '<span class="badge badge-danger">✕ THIẾU / CHƯA XÁC MINH</span>';
 }
 
 export function renderShredder(state) {
+  const reqs = state.getRequirements();
+
   const filters = [
-    { id: 'all', label: `Tất cả (${REQUIREMENTS.length})` },
-    { id: 'trap', label: `Bẫy E-HSMT (${REQUIREMENTS.filter(r => r.isTrap).length})` },
-    { id: 'pass_fail', label: `Tiên quyết Pass/Fail (${REQUIREMENTS.filter(r => r.tier === 'pass_fail').length})` },
-    { id: 'missing', label: `Cần bổ sung / Xử lý (${REQUIREMENTS.filter(r => r.status !== 'matched').length})` }
+    { id: 'all', label: `Tất cả (${reqs.length})` },
+    { id: 'trap', label: `Cần Pháp chế rà soát (${reqs.filter(r => r.isTrap).length})` },
+    { id: 'pass_fail', label: `Tiên quyết Pass/Fail (${reqs.filter(r => r.tier === 'pass_fail').length})` },
+    { id: 'missing', label: `Cần bổ sung / Xử lý (${reqs.filter(r => !r.resolved).length})` }
   ];
 
-  const filtered = REQUIREMENTS.filter(r => {
+  const filtered = reqs.filter(r => {
     if (state.shredderFilter === 'trap') return r.isTrap;
     if (state.shredderFilter === 'pass_fail') return r.tier === 'pass_fail';
-    if (state.shredderFilter === 'missing') return r.status !== 'matched';
+    if (state.shredderFilter === 'missing') return !r.resolved;
     return true;
   });
 
-  const selected = filtered.find(r => r.id === state.selectedReqId) || filtered[0];
+  const selected = filtered.find(r => r.id === state.selectedReqId) || filtered[0] || reqs[0];
 
-  const rows = filtered.map(r => `
-    <tr class="is-selectable ${selected && selected.id === r.id ? 'is-selected' : ''}" data-select-req="${r.id}" tabindex="0">
-      <td class="mono" style="font-weight:700; white-space:nowrap;">${r.id}</td>
-      <td>
-        <div style="font-weight:600; color:var(--color-text-primary); margin-bottom:0.2rem;">${r.title}</div>
-        <div style="font-size:0.75rem; color:var(--color-text-muted);">${r.sourceLoc} · OCR ${r.ocrConfidence}</div>
-      </td>
-      <td>${statusBadge(r)}</td>
-    </tr>
-  `).join('');
+  const rows = filtered.map(r => {
+    const syncedTask = state.warRoomSynced
+      ? WAR_ROOM_TRANSCRIPT.actionItems.find(a => a.reqId === r.id)
+      : null;
+    return `
+      <tr class="is-selectable ${selected && selected.id === r.id ? 'is-selected' : ''}" data-select-req="${r.id}" tabindex="0" role="button" aria-label="Xem chi tiết yêu cầu ${r.id}">
+        <td class="mono" style="font-weight:700; white-space:nowrap;">${r.id}</td>
+        <td>
+          <div style="font-weight:600; color:var(--color-text-primary); margin-bottom:0.2rem;">${r.title}</div>
+          <div style="font-size:0.75rem; color:var(--color-text-muted);">${r.sourceLoc} · OCR ${r.ocrConfidence}</div>
+          ${syncedTask ? `<div style="margin-top:0.25rem;"><span class="badge badge-teal">✓ War-Room (${syncedTask.owner} · ${syncedTask.due}): ${syncedTask.text}</span></div>` : ''}
+        </td>
+        <td>${statusBadge(r)}</td>
+      </tr>
+    `;
+  }).join('');
+
+  const addendumPanel = state.showAddendumDiff ? `
+    <article class="card" style="border-left:4px solid var(--color-brand-primary);">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Theo dõi Tác động Phụ lục Sửa đổi E-HSMT (${ADDENDUM_DIFF.versionFrom} → ${ADDENDUM_DIFF.versionTo})</h2>
+          <div class="card-subtitle">Chỉ <strong>${ADDENDUM_DIFF.affectedCount}/${ADDENDUM_DIFF.totalReqs} dòng bị ảnh hưởng</strong> cần kiểm tra lại · Bảo toàn kết quả đã duyệt cho <strong>${ADDENDUM_DIFF.preservedCount}/${ADDENDUM_DIFF.totalReqs} dòng không đổi</strong></div>
+        </div>
+        <button class="btn btn-secondary btn-sm" data-action="toggle-addendum">Ẩn bảng so sánh ✕</button>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Mã</th>
+              <th>Nội dung Thay đổi</th>
+              <th>Bản cũ (v1.0) → Bản mới (v1.1)</th>
+              <th>Minh chứng cần kiểm tra lại</th>
+              <th>Phụ trách &amp; Hạn</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${ADDENDUM_DIFF.changes.map(ch => `
+              <tr>
+                <td class="mono" style="font-weight:700;">${ch.reqId}</td>
+                <td><span class="badge badge-warning">${ch.changeType}</span></td>
+                <td style="font-size:0.8125rem;"><span style="text-decoration:line-through; color:var(--color-text-muted);">${ch.before}</span><br/><strong>→ ${ch.after}</strong></td>
+                <td class="mono" style="font-size:0.75rem;">${ch.evidenceToRecheck}</td>
+                <td style="font-size:0.8125rem; white-space:nowrap;"><strong>${ch.owner}</strong><br/><span class="mono">${ch.due}</span></td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </article>
+  ` : '';
 
   return `
     <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:1rem; flex-wrap:wrap;">
       <div>
-        <h1 style="font-size:1.375rem; font-weight:800;">E-HSMT Deep Shredder &amp; Trap Radar</h1>
+        <h1 style="font-size:1.375rem; font-weight:800;">E-HSMT Deep Shredder, Trap Radar &amp; Theo dõi Phụ lục Sửa đổi</h1>
         <p style="font-size:0.875rem; color:var(--color-text-secondary); margin-top:0.25rem;">
-          VNPT SmartReader OCR tự động xé 186 trang PDF/scan thành Ma trận Tuân thủ và đối chiếu điều khoản hạn chế cạnh tranh theo Luật Đấu thầu 22/2023/QH15.
+          Đồng bộ trực tiếp với trạng thái Kiểm toán &amp; Kho năng lực (${LEGAL_VERSION_NOTE}). Nhấn Click hoặc phím Enter trên từng dòng để soi chi tiết.
         </p>
       </div>
-      <button class="btn btn-primary" data-action="open-letter">⚡ Sinh Công văn Làm rõ E-HSMT (2 Bẫy)</button>
+      <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+        <button class="btn btn-secondary" data-action="toggle-addendum">⇄ ${state.showAddendumDiff ? 'Ẩn' : 'Xem'} Tác động Phụ lục Sửa đổi (v1.0 → v1.1)</button>
+        <button class="btn btn-primary" data-action="open-letter">⚡ Mở Dự thảo Công văn Làm rõ (2 mục)</button>
+      </div>
     </div>
+
+    ${addendumPanel}
 
     <div class="tab-bar" role="tablist" aria-label="Bộ lọc yêu cầu E-HSMT">
       ${filters.map(f => `
@@ -58,7 +107,7 @@ export function renderShredder(state) {
       <article class="card">
         <div class="card-header">
           <h2 class="card-title">Ma trận Yêu cầu Trích xuất (Compliance Matrix)</h2>
-          <span class="badge badge-primary">SmartReader OCR + Legal RAG</span>
+          <span class="badge badge-primary">Single Source of Truth</span>
         </div>
         <div class="table-wrap">
           <table class="data-table">
@@ -69,7 +118,9 @@ export function renderShredder(state) {
                 <th>Trạng thái</th>
               </tr>
             </thead>
-            <tbody>${rows}</tbody>
+            <tbody>
+              ${rows || '<tr><td colspan="3" style="text-align:center; padding:1.5rem; color:var(--color-success); font-weight:600;">✓ Không còn yêu cầu nào chưa xử lý trong bộ lọc này!</td></tr>'}
+            </tbody>
           </table>
         </div>
       </article>
@@ -78,9 +129,9 @@ export function renderShredder(state) {
         <div class="card-header">
           <div>
             <h2 class="card-title">Soi Chi tiết &amp; Căn cứ Pháp lý (${selected.id})</h2>
-            <div class="card-subtitle">${selected.category} · Độ tin cậy OCR ${selected.ocrConfidence}</div>
+            <div class="card-subtitle">${selected.category} · OCR ${selected.ocrConfidence}</div>
           </div>
-          ${selected.isTrap ? '<span class="badge badge-danger">ĐIỀU KHOẢN BẪY</span>' : '<span class="badge badge-neutral">ĐỐI CHIẾU VAULT</span>'}
+          ${selected.isTrap ? '<span class="badge badge-warning">MỜI PHÁP CHẾ ĐỐI CHIẾU</span>' : (selected.resolved ? '<span class="badge badge-success">ĐÃ XÁC MINH</span>' : '<span class="badge badge-danger">CẦN XÁC MINH</span>')}
         </div>
         <div class="card-body" style="display:flex; flex-direction:column; gap:1rem;">
           <div class="evidence-box ${selected.isTrap ? 'trap' : ''}">
@@ -92,25 +143,27 @@ export function renderShredder(state) {
 
           <div class="evidence-box">
             <div style="font-size:0.75rem; font-weight:700; text-transform:uppercase; color:var(--color-text-muted); margin-bottom:0.3rem;">
-              Kết quả Đối chiếu Sovereign Capability Vault
+              Trạng thái Đối chiếu Sovereign Capability Vault
             </div>
-            <div style="margin-bottom:0.5rem;">${selected.vaultMatch}</div>
-            ${selected.citation
-              ? `<span class="citation-tag">Nguồn: ${selected.citation}</span>`
-              : `<span class="missing-lock">🔒 MISSING EVIDENCE — KHÓA BỊA THÔNG SỐ</span>`}
+            <div style="margin-bottom:0.5rem;">${selected.resolved ? selected.vaultMatchResolved : selected.vaultMatchUnresolved}</div>
+            ${selected.id === 'KT-14' && !selected.resolved
+              ? `<span class="missing-lock">🔒 MISSING EVIDENCE — KHÓA BỊA THÔNG SỐ</span>`
+              : `<button class="citation-tag" data-action="inspect-citation" data-citation="${selected.citation}">Nguồn: ${selected.citation}</button>`}
           </div>
 
           <div class="evidence-box" style="border-left-color:var(--color-brand-teal);">
             <div style="font-size:0.75rem; font-weight:700; text-transform:uppercase; color:var(--color-brand-teal); margin-bottom:0.3rem;">
-              Tham chiếu Luật 22/2023 · NĐ 24/2024 · Phụ lục 10 TT 22/2024/TT-BKHĐT
+              Tham chiếu Khung Pháp lý Hiện hành (Luật 22/2023 · NĐ 214/2025 · TT 79/2025/TT-BTC)
             </div>
             <div>${selected.legalRef}</div>
           </div>
 
           <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
             ${selected.isTrap
-              ? `<button class="btn btn-danger-outline btn-sm" data-action="open-letter">Đưa vào Công văn Làm rõ E-HSMT →</button>`
-              : `<button class="btn btn-secondary btn-sm" data-action="go-drafting">Mở bản nháp Citation-Lock →</button>`}
+              ? `<button class="btn btn-danger-outline btn-sm" data-action="open-letter">Mở Dự thảo Công văn Làm rõ →</button>`
+              : (selected.id === 'NL-03' && !selected.resolved
+                ? `<button class="btn btn-primary btn-sm" data-action="add-valid-contract">+ Mô phỏng nạp HĐ 09/2024 (15/05/2024)</button>`
+                : `<button class="btn btn-secondary btn-sm" data-action="go-drafting">Mở bản nháp Citation-Lock →</button>`)}
           </div>
         </div>
       </article>
