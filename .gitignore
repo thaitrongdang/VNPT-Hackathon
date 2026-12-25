@@ -1,0 +1,18 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+
+# OS & Office temporary lock files
+.DS_Store
+Thumbs.db
+~$*.pptx
+~$*.xlsx
+~$*.docx
+
+# Secrets & local environment
+.env
+.env.local
+*.pem
+*.key

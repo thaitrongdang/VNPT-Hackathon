@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AegisBid OS — Hệ điều hành Đấu thầu Có Chủ quyền & Kiểm toán Phản biện AI</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230052cc'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='800' font-size='15'%3EAB%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles/tokens.css" />
+  <link rel="stylesheet" href="./styles/layout.css" />
+  <link rel="stylesheet" href="./styles/components.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar" aria-label="Điều hướng chính">
+      <div class="sidebar-brand">
+        <div class="brand-mark" aria-hidden="true">AB</div>
+        <div>
+          <div class="brand-title">AegisBid OS</div>
+          <div class="brand-sub">Sovereign Bidding AI</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" role="navigation" aria-label="Phân hệ nghiệp vụ">
+        <div class="nav-section-label">Quy trình Đấu thầu</div>
+        <button class="nav-item" data-view="overview" aria-current="page">
+          <span class="nav-item-left"><span>◈</span><span>Tổng quan & Go/No-Go</span></span>
+          <span class="nav-count">86đ</span>
+        </button>
+        <button class="nav-item" data-view="shredder">
+          <span class="nav-item-left"><span>▤</span><span>Shredder & Trap Radar</span></span>
+          <span class="nav-count danger" id="nav-trap-count">2 Bẫy</span>
+        </button>
+        <button class="nav-item" data-view="drafting">
+          <span class="nav-item-left"><span>✎</span><span>Drafting & Voice War-Room</span></span>
+          <span class="nav-count" id="nav-draft-count">1 Khóa</span>
+        </button>
+        <button class="nav-item" data-view="audit">
+          <span class="nav-item-left"><span>⛨</span><span>Giả lập Tổ Chấm thầu</span></span>
+          <span class="nav-count danger" id="nav-audit-count">3 Lỗi</span>
+        </button>
+
+        <div class="nav-section-label">Nền tảng & Chủ quyền</div>
+        <button class="nav-item" data-view="vault">
+          <span class="nav-item-left"><span>◫</span><span>Sovereign Vault & eKYC</span></span>
+          <span class="nav-count">NĐ 13</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sovereign-pill" id="sovereign-indicator">
+          <span aria-hidden="true">●</span>
+          <span>VNPT Cloud · ATTT Cấp 3</span>
+        </div>
+        <div>0 byte gửi tới LLM công cộng nước ngoài. Mã hóa khóa BYOK · Tuân thủ NĐ 13/2023.</div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Mở menu điều hướng">☰</button>
+          <div class="tender-context">
+            <div class="tender-code-row">
+              <span class="badge badge-primary mono">TBMT: IB2500489210-00</span>
+              <span class="badge badge-teal">Giá gói: 48,5 Tỷ VNĐ</span>
+              <span class="badge badge-warning">Đóng thầu: 08/01/2027</span>
+            </div>
+            <div class="tender-name" title="Cung cấp, triển khai Nền tảng Dữ liệu Tập trung & Hạ tầng Đám mây Lai phục vụ Chuyển đổi số Sở KH&CN Tỉnh Đồng Nai">
+              Nền tảng Dữ liệu Tập trung & Hạ tầng Đám mây Lai — Sở KH&amp;CN Tỉnh Đồng Nai
+            </div>
+          </div>
+        </div>
+
+        <div class="topbar-controls">
+          <label class="control-group">
+            <span>Vai trò (SmartUX):</span>
+            <select id="roleSelect" class="select-control" aria-label="Chọn vai trò người dùng SmartUX">
+              <option value="bid_manager">Bid Manager / Solutions Architect</option>
+              <option value="executive">Giám đốc Kinh doanh (Executive)</option>
+              <option value="legal">Pháp chế &amp; Kiểm toán Thầu</option>
+            </select>
+          </label>
+          <label class="control-group">
+            <span>Hạ tầng:</span>
+            <select id="cloudSelect" class="select-control" aria-label="Chọn hạ tầng triển khai có chủ quyền">
+              <option value="vnpt">VNPT Cloud (ATTT Cấp 3)</option>
+              <option value="aws">AWS Private VPC (G-AsiaPacific)</option>
+            </select>
+          </label>
+        </div>
+      </header>
+
+      <main class="content-body" id="appContent" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <!-- Reusable Accessible Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title" id="modalTitle">Tiêu đề</h2>
+          <div class="card-subtitle" id="modalSubtitle"></div>
+        </div>
+        <button class="btn btn-secondary btn-sm" id="modalCloseBtn" aria-label="Đóng hộp thoại">Đóng ✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
