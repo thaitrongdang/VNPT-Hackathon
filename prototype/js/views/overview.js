@@ -1,9 +1,14 @@
 import { LEGAL_VERSION_NOTE, PRIVACY_LEGAL_NOTE, ROLES } from '../data.js';
+import { ICON_PAUSE, ICON_PLAY } from '../icons.js?v=7.0';
 
 function fmtTime(sec) {
   const m = String(Math.floor(sec / 60)).padStart(2, '0');
   const s = String(sec % 60).padStart(2, '0');
   return `${m}:${s}`;
+}
+
+function cleanStatusTitle(str) {
+  return String(str || '').replace(/^\[ĐÃ ĐÓNG\]\s*/i, '');
 }
 
 export function renderOverview(state) {
@@ -13,170 +18,255 @@ export function renderOverview(state) {
   const openBlockers = state.getOpenBlockerCount();
   const reviewScore = state.getReviewScore();
   const isReadyToExport = openBlockers === 0;
-  const gateClass = isReadyToExport ? 'success' : openBlockers <= 2 ? 'warning' : 'danger';
-  const gateLabel = isReadyToExport ? 'ĐỦ ĐIỀU KIỆN XUẤT HỒ SƠ' : `CHƯA THỂ NỘP · CÒN ${openBlockers} LỖI CHẶN`;
 
   const validContractCount = state.getValidContractsForTender().length;
   const minValLabel = String(tender.nl03MinBillion).replace('.', ',');
   const techDoneCount = tState.flags['RED-03'].resolved ? tender.totalTechItems : tender.totalTechItems - 1;
 
   const fitBreakdown = [
-    { label: 'Tư cách hợp lệ & Pháp lý', score: 100, note: 'Đạt theo Điều 5 Luật Đấu thầu 22/2023/QH15' },
-    { label: 'Năng lực Tài chính (3 năm)', score: 95, note: 'Doanh thu TB 142 tỷ đáp ứng yêu cầu E-HSMT (BCTC kiểm toán)' },
     {
-      label: `Hợp đồng tương tự ≥ ${minValLabel} Tỷ (36 tháng từ ${tender.cutoff36m})`,
+      label: 'Tư cách hợp lệ & Pháp lý nhà thầu',
+      score: 100,
+      ok: true,
+      note: 'Đáp ứng Điều 5 Luật Đấu thầu 22/2023/QH15, không nợ thuế, hạch toán độc lập.',
+      actionHtml: '<span class="status-inline"><span class="status-dot dot-ok"></span><span>Đạt</span></span>'
+    },
+    {
+      label: 'Năng lực tài chính (3 năm gần nhất)',
+      score: 95,
+      ok: true,
+      note: 'Doanh thu bình quân 142 tỷ VNĐ/năm (Báo cáo tài chính kiểm toán đã đối chiếu).',
+      actionHtml: '<span class="status-inline"><span class="status-dot dot-ok"></span><span>Đạt</span></span>'
+    },
+    {
+      label: `Hợp đồng tương tự ≥ ${minValLabel} tỷ (36 tháng từ ${tender.cutoff36m})`,
       score: validContractCount >= 2 ? 95 : 55,
+      ok: validContractCount >= 2,
       note: validContractCount >= 2
-        ? `Đạt ${validContractCount}/2 hợp đồng trong khung 36 tháng (≥ ${tender.cutoff36m}) & đạt ngưỡng ≥ ${minValLabel} tỷ`
-        : `${validContractCount}/2 hợp đồng phù hợp · HĐ 08/2023 (22/09/2023) NGOÀI KHUNG 36 tháng — cần bổ sung!`
+        ? `Đạt ${validContractCount}/2 hợp đồng hợp lệ trong khung ${tender.cutoff36m} – ${tender.closingDate}.`
+        : `Mới đạt ${validContractCount}/2 hợp đồng (HĐ 08/2023 nghiệm thu 22/09/2023 bị loại do ngoài mốc 36 tháng).`,
+      actionHtml: validContractCount >= 2
+        ? '<button class="btn btn-ghost btn-sm" type="button" data-action="go-vault">Xem hợp đồng</button>'
+        : '<button class="btn btn-secondary btn-sm" type="button" data-action="add-valid-contract">Chọn HĐ 09/2024</button>'
     },
     {
-      label: 'Nhân sự chủ chốt & Chuyên gia',
+      label: 'Nhân sự chủ chốt (Kiến trúc sư trưởng)',
       score: tState.flags['RED-02'].resolved ? 96 : 78,
+      ok: tState.flags['RED-02'].resolved,
       note: tState.flags['RED-02'].resolved
-        ? tender.auditSpec.staffResolvedTitle
-        : tender.auditSpec.staffConflictTitle
+        ? cleanStatusTitle(tender.auditSpec.staffResolvedTitle)
+        : tender.auditSpec.staffConflictTitle,
+      actionHtml: tState.flags['RED-02'].resolved
+        ? '<span class="status-inline"><span class="status-dot dot-ok"></span><span>Đã bố trí</span></span>'
+        : '<button class="btn btn-secondary btn-sm" type="button" data-action="go-audit">Đổi nhân sự</button>'
     },
     {
-      label: 'Yêu cầu Kỹ thuật & Khóa Nguồn Citation',
+      label: 'Tài liệu chứng minh kỹ thuật (Citation Lock)',
       score: tState.flags['RED-03'].resolved ? 96 : 82,
+      ok: tState.flags['RED-03'].resolved,
       note: tState.flags['RED-03'].resolved
-        ? `${tender.totalTechItems}/${tender.totalTechItems} hạng mục kỹ thuật đã gắn thẻ nguồn Citation Lock`
-        : `${techDoneCount}/${tender.totalTechItems} hạng mục đạt; còn 1 hạng mục bị Citation Lock chờ đối chiếu tài liệu gốc`
+        ? `Đủ ${tender.totalTechItems}/${tender.totalTechItems} hạng mục kỹ thuật có trích dẫn trang nguồn.`
+        : `Đã đối chiếu ${techDoneCount}/${tender.totalTechItems} mục; còn 1 mục đang khóa chờ đính kèm datasheet gốc.`,
+      actionHtml: tState.flags['RED-03'].resolved
+        ? '<button class="btn btn-ghost btn-sm" type="button" data-action="go-drafting">Xem bản thảo</button>'
+        : '<button class="btn btn-secondary btn-sm" type="button" data-action="go-drafting">Đính kèm tài liệu</button>'
     }
   ];
 
-  const fitRows = fitBreakdown.map(item => {
-    const tone = item.score >= 90 ? 'success' : item.score >= 75 ? '' : 'danger';
-    return `
-      <div style="display:flex; flex-direction:column; gap:0.35rem;">
-        <div style="display:flex; justify-content:space-between; font-size:0.875rem; font-weight:600;">
-          <span>${item.label}</span>
-          <span class="mono">${item.score}/100</span>
+  const fitRows = fitBreakdown.map(item => `
+    <tr>
+      <td>
+        <div class="row-title">${item.label}</div>
+        <div class="row-sub">${item.note}</div>
+      </td>
+      <td style="width:108px;">
+        <div style="display:flex; flex-direction:column; gap:5px;">
+          <span class="num" style="font-size:var(--fs-xs); font-weight:600; color:${item.ok ? 'var(--text-primary)' : 'var(--status-err)'};">${item.score}<span style="font-weight:400; color:var(--text-muted);">/100</span></span>
+          <div class="progress-track">
+            <div class="progress-fill ${item.ok ? 'success' : 'danger'}" style="width:${item.score}%"></div>
+          </div>
         </div>
-        <div class="progress-track"><div class="progress-fill ${tone}" style="width:${item.score}%"></div></div>
-        <div style="font-size:0.75rem; color:var(--color-text-muted);">${item.note}</div>
-      </div>
-    `;
-  }).join('');
+      </td>
+      <td class="num-col" style="white-space:nowrap;">${item.actionHtml}</td>
+    </tr>
+  `).join('');
 
-  const waveHeights = [35, 60, 85, 50, 95, 70, 40, 80, 100, 65, 55, 90, 45, 75, 60, 85, 50, 40, 70, 55];
+  const waveHeights = [35, 60, 85, 50, 95, 70, 40, 80, 100, 65, 55, 90, 45, 75, 60, 85, 50, 40];
   const activeBars = Math.min(waveHeights.length, Math.floor((state.voiceElapsedSec / 90) * waveHeights.length) + (state.voiceBriefPlaying ? 1 : 0));
   const waveBars = waveHeights.map((h, i) => `
     <div class="wave-bar ${state.voiceBriefPlaying && i < activeBars ? 'active' : ''}" style="height:${h}%"></div>
   `).join('');
 
-  // For Legal role on a tender without traps (Can Tho), route primary CTA to Audit instead of hidden letter
   const smartUxTarget = (role.primaryTarget === 'open-letter' && !tender.hasClarificationLetter) ? 'go-audit' : role.primaryTarget;
-  const smartUxAction = (role.primaryTarget === 'open-letter' && !tender.hasClarificationLetter) ? 'Mở Giả lập Tổ Chấm thầu' : role.primaryAction;
+  const smartUxAction = (role.primaryTarget === 'open-letter' && !tender.hasClarificationLetter) ? 'Mở Kiểm tra trước nộp' : role.primaryAction;
 
   return `
-    <section class="smartux-banner" aria-label="Thích ứng giao diện SmartUX">
+    <div class="page-bar">
       <div>
-        <div class="badge badge-teal" style="margin-bottom:0.35rem;">SmartUX · ${role.label}</div>
-        <p>${role.smartUxNote}</p>
+        <h1 class="page-title">${tender.shortName}</h1>
+        <div class="page-meta">
+          <span class="meta-item">Mã TBMT <span class="code-id" style="color:var(--text-primary);">${tender.id}</span></span>
+          <span class="meta-item">${tender.investor}</span>
+          <span class="meta-item num">${tender.sourcePages} trang E-HSMT (${tender.scannedAppendices} trang scan)</span>
+        </div>
       </div>
-      <button class="btn btn-primary btn-sm" data-action="${smartUxTarget}">${smartUxAction} →</button>
-    </section>
+      <div class="page-actions">
+        <button class="btn btn-secondary" type="button" data-action="go-shredder">Rà soát E-HSMT</button>
+        <button class="btn btn-primary" type="button" data-action="go-audit">
+          ${isReadyToExport ? 'Kiểm tra & Xuất hồ sơ' : `Xử lý ${openBlockers} lỗi chặn`}
+        </button>
+      </div>
+    </div>
 
-    <section class="grid-kpi" aria-label="Chỉ số cốt lõi gói thầu">
+    <section class="summary-strip" aria-label="Chỉ số tổng quan hồ sơ">
       <article class="kpi-card">
-        <div class="kpi-label"><span>Điểm Phù Hợp Cơ Hội</span><span class="badge badge-primary">XEM XÉT: GO</span></div>
-        <div class="kpi-value mono">${tender.goNoGoScore}<span style="font-size:1rem;color:var(--color-text-muted)">/100</span></div>
-        <div class="kpi-meta">${tender.sourcePages} trang E-HSMT (${tender.scannedAppendices} trang scan · dữ liệu minh họa)</div>
+        <div class="kpi-label">
+          <span>Điểm phù hợp</span>
+          <span class="status-inline"><span class="status-dot dot-ok"></span><span class="text-ok">Đề xuất dự thầu</span></span>
+        </div>
+        <div class="kpi-value">${tender.goNoGoScore}<span class="kpi-unit">/100</span></div>
+        <div class="kpi-meta">Giá gói ${tender.budgetShort}</div>
       </article>
 
       <article class="kpi-card">
-        <div class="kpi-label"><span>Điểm Rà Soát Minh Họa</span><span class="badge badge-${gateClass}">${gateLabel}</span></div>
-        <div class="kpi-value mono">${reviewScore}%</div>
-        <div class="kpi-meta">${isReadyToExport ? 'Đã xác minh toàn bộ điều kiện bắt buộc (sẵn sàng xuất bản nháp)' : `Còn ${openBlockers} mục bắt buộc chưa xác minh — tách riêng khỏi điểm phù hợp`}</div>
+        <div class="kpi-label">
+          <span>Độ sẵn sàng nộp thầu</span>
+          <span class="status-inline">
+            <span class="status-dot ${isReadyToExport ? 'dot-ok' : 'dot-err'}"></span>
+            <span class="${isReadyToExport ? 'text-ok' : 'text-err'}">${isReadyToExport ? 'Đạt' : `Còn ${openBlockers} chặn`}</span>
+          </span>
+        </div>
+        <div class="kpi-value">${reviewScore}<span class="kpi-unit">%</span></div>
+        <div class="kpi-meta">Đóng thầu ${tender.deadline}</div>
       </article>
 
       <article class="kpi-card">
-        <div class="kpi-label"><span>Rà Soát Hạn Chế Cạnh Tranh</span><span class="badge ${tender.trapCount > 0 ? 'badge-warning' : 'badge-success'}">${tender.trapCount > 0 ? `${tender.trapCount} TIÊU CHÍ CẦN DUYỆT` : 'KHÔNG GHI NHẬN'}</span></div>
-        <div class="kpi-value mono">${String(tender.trapCount).padStart(2, '0')}</div>
-        <div class="kpi-meta">Hạn làm rõ: ${tender.clarificationDeadline}</div>
+        <div class="kpi-label">
+          <span>Điều khoản cần làm rõ</span>
+          <span class="status-inline">
+            <span class="status-dot ${tender.trapCount > 0 ? 'dot-warn' : 'dot-ok'}"></span>
+            <span>${tender.trapCount > 0 ? 'Chờ Pháp chế' : 'Không có'}</span>
+          </span>
+        </div>
+        <div class="kpi-value">${tender.trapCount}</div>
+        <div class="kpi-meta">Hạn làm rõ ${tender.clarificationDeadline.split(' (')[0]}</div>
       </article>
 
       <article class="kpi-card">
-        <div class="kpi-label"><span>Độ Phủ Minh Chứng Citation</span><span class="badge badge-primary">ZERO-HALLUCINATION</span></div>
-        <div class="kpi-value mono">${techDoneCount}/${tender.totalTechItems}</div>
-        <div class="kpi-meta">${tState.flags['RED-03'].resolved ? `${tender.totalTechItems}/${tender.totalTechItems} cam kết kỹ thuật đã gắn thẻ nguồn Vault` : 'Còn 1 minh chứng bị Citation Lock chờ đối chiếu tài liệu gốc'}</div>
+        <div class="kpi-label">
+          <span>Tài liệu chứng minh</span>
+          <span class="status-inline"><span class="status-dot ${tState.flags['RED-03'].resolved ? 'dot-ok' : 'dot-warn'}"></span><span>Citation Lock</span></span>
+        </div>
+        <div class="kpi-value">${techDoneCount}<span class="kpi-unit">/${tender.totalTechItems}</span></div>
+        <div class="kpi-meta">${tState.flags['RED-03'].resolved ? 'Đã đính kèm đủ nguồn' : 'Thiếu 1 tài liệu gốc'}</div>
       </article>
     </section>
 
     <section class="alert ${isReadyToExport ? 'alert-success' : 'alert-warning'}" role="alert">
-      <div>
-        <div style="font-weight:700; margin-bottom:0.25rem;">
+      <div class="prose-measure" style="flex:1; min-width:240px; max-width:78ch;">
+        <strong>${isReadyToExport
+          ? `Hồ sơ ${tender.id} đã vượt qua toàn bộ kiểm tra bắt buộc:`
+          : `Hồ sơ ${tender.id} đang khóa xuất (${openBlockers} điều kiện tiên quyết chưa đạt):`}</strong>
+        <span style="color:var(--text-secondary);">
           ${isReadyToExport
-            ? `Cổng Xuất Hồ Sơ Đã Mở (${tender.id}): Toàn bộ điều kiện bắt buộc đã được xác minh!`
-            : `Chưa thể nộp hồ sơ (${tender.id}): Còn ${openBlockers} điều kiện bắt buộc chưa xác minh${tender.trapCount > 0 ? ` & ${tender.trapCount} tiêu chí chờ Pháp chế làm rõ` : ''}`}
-        </div>
-        <div style="font-size:0.875rem;">
-          ${isReadyToExport
-            ? 'Tất cả điều kiện chặn (bảo lãnh, Webform↔PDF, hợp đồng NL-03, nhân sự, tài liệu kỹ thuật) đã hoàn tất cho gói này.'
-            : `Hệ thống phát hiện ${validContractCount < 2 ? `NL-03 mới đạt ${validContractCount}/2 hợp đồng trong khung 36 tháng, ` : ''}còn ${openBlockers} mục bắt buộc chưa đóng trong Giả lập Tổ Chấm thầu (${LEGAL_VERSION_NOTE}).`}
-        </div>
+            ? ' Bảo lãnh dự thầu, giá dự thầu Webform và PDF, hợp đồng NL-03, nhân sự chủ chốt và tài liệu kỹ thuật đã hợp lệ.'
+            : ` Cần rà soát lại thời hạn bảo lãnh, chênh lệch giá giữa Webform và PDF${validContractCount < 2 ? `, bổ sung hợp đồng NL-03 (${validContractCount}/2)` : ''} cùng tài liệu kỹ thuật trước giờ đóng thầu.`}
+        </span>
       </div>
-      <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-        ${tender.hasClarificationLetter ? '<button class="btn btn-secondary btn-sm" data-action="open-letter">Mở Dự thảo Công văn Làm rõ</button>' : ''}
-        <button class="btn btn-primary btn-sm" data-action="go-audit">Mở Giả lập Tổ Chấm thầu →</button>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        ${tender.hasClarificationLetter ? '<button class="btn btn-secondary btn-sm" type="button" data-action="open-letter">Xem công văn làm rõ</button>' : ''}
+        <button class="btn btn-secondary btn-sm" type="button" data-action="go-audit">Mở bảng kiểm tra</button>
       </div>
     </section>
 
-    <section class="grid-2">
-      <article class="card">
-        <div class="card-header">
+    <div class="overview-grid">
+      <!-- Left Main Table: 5 Eligibility Conditions -->
+      <section class="panel">
+        <div class="panel-header">
           <div>
-            <h1 class="card-title">Đánh giá Năng lực Đáp ứng (Go/No-Go Matrix)</h1>
-            <div class="card-subtitle">Gói ${tender.id} · Mốc 36 tháng: ${tender.cutoff36m} – ${tender.closingDate} · Ngưỡng NL-03 ≥ ${minValLabel} Tỷ</div>
+            <h2 class="panel-title">Đối chiếu 5 nhóm điều kiện năng lực &amp; kỹ thuật</h2>
+            <div class="panel-sub num">Khung tính hợp đồng tương tự 36 tháng: ${tender.cutoff36m} – ${tender.closingDate}</div>
           </div>
-          ${validContractCount < 2
-            ? '<button class="btn btn-primary btn-sm" data-action="add-valid-contract">+ Nạp HĐ 09/2024 (15/05/2024)</button>'
-            : `<span class="badge badge-success">NL-03: ${validContractCount}/2 Hợp đồng Đạt</span>`}
+          <button class="btn btn-secondary btn-sm" type="button" data-action="go-shredder">Chi tiết điều khoản</button>
         </div>
-        <div class="card-body" style="display:flex; flex-direction:column; gap:1rem;">
-          ${fitRows}
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Nhóm điều kiện &amp; Kết quả đối chiếu</th>
+                <th>Mức đáp ứng</th>
+                <th class="num-col">Thao tác</th>
+              </tr>
+            </thead>
+            <tbody>${fitRows}</tbody>
+          </table>
         </div>
-      </article>
+      </section>
 
-      <div style="display:flex; flex-direction:column; gap:1.25rem;">
-        <article class="card">
-          <div class="card-header">
+      <!-- Right Sidebar Stack: Audio Briefing + Properties -->
+      <div style="display:flex; flex-direction:column; gap:var(--s-4);">
+        <section class="panel-dark" aria-label="Bản tin tóm tắt bằng giọng nói">
+          <div class="panel-header">
             <div>
-              <h2 class="card-title">Tóm tắt Điều hành bằng Giọng nói (Audio Brief)</h2>
-              <div class="card-subtitle">Mô phỏng VNPT SmartVoice TTS · Trình phát đếm giây trực tiếp</div>
+              <h2 class="panel-title">Tóm tắt điều hành (SmartVoice)</h2>
+              <div class="panel-sub">Bản đọc 90 giây tổng hợp rủi ro và điểm nghẽn</div>
             </div>
-            <span class="badge badge-teal">SmartVoice TTS (Mô phỏng)</span>
+            <span class="num" id="voiceTimer" style="font-size:var(--fs-xs); color:var(--ld-lime); font-weight:600;">${fmtTime(state.voiceElapsedSec)} / 01:30</span>
           </div>
-          <div class="card-body" style="display:flex; flex-direction:column; gap:0.85rem;">
+          <div class="panel-body" style="display:flex; flex-direction:column; gap:var(--s-3);">
             <div class="voice-player">
-              <button class="btn btn-primary btn-sm" data-action="toggle-voice">
-                ${state.voiceBriefPlaying ? '⏸ Tạm dừng' : '▶ Nghe tóm tắt 90s'}
+              <button class="btn btn-primary btn-sm" type="button" data-action="toggle-voice">
+                ${state.voiceBriefPlaying ? `${ICON_PAUSE}<span>Tạm dừng</span>` : `${ICON_PLAY}<span>Nghe 90s</span>`}
               </button>
               <div class="waveform" aria-hidden="true">${waveBars}</div>
-              <span class="mono" id="voiceTimer" style="font-size:0.75rem; color:var(--color-text-secondary);">${fmtTime(state.voiceElapsedSec)} / 01:30</span>
             </div>
-            <div class="evidence-box">
-              <strong>Nội dung tóm lược (minh họa):</strong> "${tender.audioSummary}"
-            </div>
+            <p class="prose-measure" style="font-size:var(--fs-sm); color:#d1d5db;">
+              ${tender.audioSummary}
+            </p>
           </div>
-        </article>
+        </section>
 
-        <article class="card">
-          <div class="card-header">
+        <section class="panel" aria-label="Thông tin hồ sơ và cấu hình tuân thủ">
+          <div class="panel-header">
             <div>
-              <h2 class="card-title">Chủ quyền Dữ liệu &amp; Phiên bản Quy tắc Pháp lý</h2>
-              <div class="card-subtitle">Thiết kế triển khai nội địa · Chưa kết nối API thực ở bản mẫu Vòng 1</div>
+              <h2 class="panel-title">Thông tin hồ sơ &amp; Tuân thủ</h2>
             </div>
-            <span class="badge badge-teal">PROTOTYPE · MÔ PHỎNG</span>
+            <button class="btn btn-ghost btn-sm" type="button" data-action="${smartUxTarget}">${smartUxAction}</button>
           </div>
-          <div class="card-body" style="display:grid; grid-template-columns:1fr 1fr; gap:0.75rem; font-size:0.8125rem;">
-            <div class="evidence-box"><strong>Hạ tầng &amp; Dữ liệu cá nhân:</strong><br/>${state.cloud === 'vnpt' ? 'VNPT Cloud Private Region (ISO 27001 · ATTT Cấp 3)' : 'AWS Private VPC — G-AsiaPacific'}<br/><span style="font-size:0.75rem; color:var(--color-text-muted);">${PRIVACY_LEGAL_NOTE}</span></div>
-            <div class="evidence-box"><strong>Quy tắc Đấu thầu:</strong><br/>${LEGAL_VERSION_NOTE}</div>
+          <div class="panel-body" style="padding-top:6px; padding-bottom:6px;">
+            <div class="prop-list">
+              <div class="prop-row">
+                <span class="prop-key">Hình thức lựa chọn</span>
+                <span class="prop-val">${tender.method}</span>
+              </div>
+              <div class="prop-row">
+                <span class="prop-key">Giá gói thầu</span>
+                <span class="prop-val num">${tender.budgetVnd}</span>
+              </div>
+              <div class="prop-row">
+                <span class="prop-key">Ngưỡng HĐ tương tự (NL-03)</span>
+                <span class="prop-val num">≥ ${minValLabel} tỷ (${validContractCount}/2 HĐ)</span>
+              </div>
+              <div class="prop-row">
+                <span class="prop-key">Vai trò đang xem</span>
+                <span class="prop-val">${role.label}</span>
+              </div>
+              <div class="prop-row">
+                <span class="prop-key">Hạ tầng dữ liệu</span>
+                <span class="prop-val">${state.cloud === 'vnpt' ? 'VNPT Cloud (ATTT Cấp 3)' : 'AWS Private VPC (GAPV)'}</span>
+              </div>
+              <div class="prop-row">
+                <span class="prop-key">Khung pháp lý</span>
+                <span class="prop-val" style="font-weight:400; color:var(--text-secondary); max-width:235px;">${LEGAL_VERSION_NOTE}</span>
+              </div>
+              <div class="prop-row">
+                <span class="prop-key">Dữ liệu cá nhân</span>
+                <span class="prop-val" style="font-weight:400; color:var(--text-secondary); max-width:235px;">${PRIVACY_LEGAL_NOTE}</span>
+              </div>
+            </div>
           </div>
-        </article>
+        </section>
       </div>
-    </section>
+    </div>
   `;
 }

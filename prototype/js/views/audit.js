@@ -1,3 +1,9 @@
+import { ICON_DOWNLOAD, ICON_FILE } from '../icons.js?v=7.0';
+
+function cleanStatusTitle(str) {
+  return String(str || '').replace(/^\[ĐÃ ĐÓNG\]\s*/i, '');
+}
+
 export function renderAudit(state) {
   const tender = state.getActiveTender();
   const tState = state.getTenderState();
@@ -5,7 +11,6 @@ export function renderAudit(state) {
   const reviewScore = state.getReviewScore();
   const openBlockers = state.getOpenBlockerCount();
   const canExport = openBlockers === 0;
-  const tone = canExport ? 'success' : openBlockers <= 2 ? 'warning' : 'danger';
 
   const f1a = tState.flags['RED-01'];
   const f1b = tState.flags['RED-01B'];
@@ -18,156 +23,191 @@ export function renderAudit(state) {
   const validContractCount = state.getValidContractsForTender().length;
   const minValLabel = String(tender.nl03MinBillion).replace('.', ',');
 
+  const totalGates = 5;
+  const passedGates = [f1a.resolved, f1b.resolved, nl03Pass, f2.resolved, f3.resolved].filter(Boolean).length;
+  const barTone = canExport ? 'success' : passedGates >= 3 ? 'warning' : 'danger';
+
   return `
-    <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:1rem; flex-wrap:wrap;">
+    <div class="page-bar">
       <div>
-        <h1 style="font-size:1.375rem; font-weight:800;">Hội đồng Giả lập Tổ Chuyên gia Chấm thầu (3 Adversarial Agents)</h1>
-        <p style="font-size:0.875rem; color:var(--color-text-secondary); margin-top:0.25rem;">
-          Gói ${tender.id} (${tender.budgetShort}) · Mỗi điều kiện bắt buộc phải được xác minh độc lập (gồm cả hợp đồng tương tự NL-03). Cổng xuất hồ sơ chỉ mở khi 0 điều kiện chặn còn mở.
-        </p>
+        <h1 class="page-title">Kiểm tra điều kiện trước khi nộp</h1>
+        <div class="page-meta">
+          <span class="meta-item">Hồ sơ <span class="code-id" style="color:var(--text-primary);">${tender.id}</span> (${tender.budgetShort})</span>
+          <span class="meta-item">Khóa xuất tự động nếu còn bất kỳ điều kiện loại trực tiếp nào</span>
+        </div>
       </div>
-      <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-        <button class="btn btn-secondary" data-action="reset-audit">↺ Khôi phục trạng thái đầu</button>
+      <div class="page-actions">
+        <button class="btn btn-secondary" type="button" data-action="reset-audit">Đặt lại mặc định</button>
         ${!canExport
-          ? `<button class="btn btn-primary" data-action="fix-all-flags">⚡ Mô phỏng khắc phục toàn bộ (${openBlockers} mục)</button>`
-          : `<button class="btn btn-success" data-action="export-ready">⬇ Xuất Báo cáo Kiểm toán (.json)</button>`}
+          ? `<button class="btn btn-primary" type="button" data-action="fix-all-flags">Khắc phục nhanh tất cả (${openBlockers} mục)</button>`
+          : `<button class="btn btn-primary" type="button" data-action="export-ready">${ICON_DOWNLOAD}<span>Xuất báo cáo kiểm toán (.json)</span></button>`}
       </div>
     </div>
 
-    <section class="card">
-      <div class="card-body" style="display:flex; align-items:center; justify-content:space-between; gap:1.5rem; flex-wrap:wrap;">
-        <div style="min-width:260px;">
-          <div style="font-size:0.75rem; font-weight:700; text-transform:uppercase; color:var(--color-text-muted);">
-            Điểm Rà Soát Minh Họa (Tách rời Cổng Đủ Điều Kiện Xuất)
-          </div>
-          <div style="display:flex; align-items:baseline; gap:0.75rem; margin-top:0.25rem; flex-wrap:wrap;">
-            <span class="mono" style="font-size:2.25rem; font-weight:800; color:var(--color-${tone});">${reviewScore}%</span>
-            <span class="badge badge-${tone}">
-              ${canExport ? 'ĐỦ ĐIỀU KIỆN XUẤT BẢN NHÁP (0 LỖI CHẶN)' : `CHƯA THỂ NỘP · CÒN ${openBlockers} ĐIỀU KIỆN CHẶN`}
+    <section class="panel-dark" aria-label="Tiến độ kiểm tra điều kiện nộp thầu">
+      <div class="panel-body" style="display:flex; flex-direction:column; gap:12px;">
+        <div style="display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap;">
+          <div style="display:flex; align-items:baseline; gap:14px; flex-wrap:wrap;">
+            <span class="kpi-value" style="color:${canExport ? 'var(--ld-lime)' : '#ffffff'};">${reviewScore}%</span>
+            <span class="status-inline">
+              <span class="status-dot ${canExport ? 'dot-ok' : 'dot-err'}"></span>
+              <span class="${canExport ? 'text-ok' : 'text-err'}">
+                ${canExport
+                  ? `Đạt toàn bộ ${totalGates}/${totalGates} kiểm tra bắt buộc — Cổng xuất hồ sơ đã mở`
+                  : `Đạt ${passedGates}/${totalGates} kiểm tra bắt buộc — Còn ${totalGates - passedGates} hạng mục cần xử lý (${openBlockers} điều khoản chặn)`}
+              </span>
             </span>
           </div>
+          <span class="num" style="font-size:var(--fs-xs); color:#9ca3af;">Hạn đóng thầu ${tender.deadline}</span>
         </div>
-        <div style="flex:1; min-width:240px;">
-          <div class="progress-track" style="height:12px;">
-            <div class="progress-fill ${tone}" style="width:${reviewScore}%"></div>
-          </div>
-          <div style="display:flex; justify-content:space-between; font-size:0.75rem; color:var(--color-text-muted); margin-top:0.4rem;">
-            <span>Còn bất kỳ mục Pass/Fail nào chưa đạt = Khóa xuất</span>
-            <span>Yêu cầu bắt buộc: 0 lỗi chặn</span>
-            <span>100%</span>
-          </div>
+        <div class="progress-track" style="height:6px;">
+          <div class="progress-fill ${barTone}" style="width:${reviewScore}%"></div>
         </div>
       </div>
     </section>
 
     ${!nl03Pass ? `
-      <section class="alert alert-warning" role="region" aria-label="Điều kiện chặn NL-03">
-        <div>
-          <strong>✕ Điều kiện chặn NL-03 (Chưa đủ hợp đồng tương tự):</strong> Cần 2 hợp đồng ≥ ${minValLabel} Tỷ nghiệm thu trong khung 36 tháng (${tender.cutoff36m} – ${tender.closingDate}). Hiện mới đạt <strong>${validContractCount}/2</strong> nên Cổng Xuất vẫn khóa cứng.
+      <section class="alert alert-warning" role="region" aria-label="Thiếu hợp đồng tương tự NL-03">
+        <div class="prose-measure" style="flex:1; min-width:240px; max-width:78ch;">
+          <strong>Chưa đủ hợp đồng tương tự (NL-03):</strong>
+          <span style="color:var(--text-secondary);"> Yêu cầu tối thiểu 2 hợp đồng ≥ ${minValLabel} tỷ VNĐ nghiệm thu từ ${tender.cutoff36m} đến ${tender.closingDate}. Hiện mới có <strong class="num">${validContractCount}/2</strong> hợp đồng hợp lệ.</span>
         </div>
-        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-          <button class="btn btn-primary btn-sm" data-action="add-valid-contract">+ Nạp HĐ 09/2024 (15/05/2024)</button>
-          <button class="btn btn-secondary btn-sm" data-action="go-shredder">Rà soát ma trận →</button>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-secondary btn-sm" type="button" data-action="add-valid-contract">Đính kèm HĐ 09/2024 (15/05/2024)</button>
+          <button class="btn btn-ghost btn-sm" type="button" data-action="go-vault">Mở Kho năng lực</button>
         </div>
       </section>
     ` : ''}
 
-    <section class="grid-3" aria-label="Kết quả kiểm toán của 3 tác nhân phản biện">
-      <!-- Agent 1: TWO independent checks (RED-01 Bond Date + RED-01B Webform/PDF Price) -->
-      <article class="agent-card ${agent1Pass ? 'status-pass' : 'status-fail'}">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap;">
-          <span style="font-weight:700; font-size:0.875rem;">Agent 1 · Pháp lý, Bảo lãnh &amp; Webform↔PDF</span>
-          <span class="badge ${agent1Pass ? 'badge-success' : 'badge-danger'}">
-            ${agent1Pass ? '✓ ĐẠT KIỂM TOÁN' : `✕ CÒN ${(f1a.resolved ? 0 : 1) + (f1b.resolved ? 0 : 1)} LỖI`}
+    <div style="display:flex; flex-direction:column; gap:var(--s-4);">
+      <!-- Suite 1 -->
+      <article class="agent-card">
+        <div class="check-group-header">
+          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <span class="ld-index-chip ld-chip-lime">01</span>
+            <span>Pháp lý, Bảo lãnh dự thầu &amp; Khớp giá Webform</span>
+            <span style="font-family:var(--font-sans); font-weight:400; color:var(--text-muted); font-size:var(--fs-xs);">Luật 22/2023 &amp; TT 79/2025/TT-BTC</span>
+          </div>
+          <span class="status-inline">
+            <span class="status-dot ${agent1Pass ? 'dot-ok' : 'dot-err'}"></span>
+            <span class="${agent1Pass ? 'text-ok' : 'text-err'}">${agent1Pass ? 'Đạt 2/2 kiểm tra' : `Còn ${(f1a.resolved ? 0 : 1) + (f1b.resolved ? 0 : 1)} lỗi`}</span>
           </span>
         </div>
-        <div style="font-size:0.75rem; color:var(--color-text-muted);" class="mono">Deterministic Date/Value Cross-Check · Luật 22/2023 &amp; TT 79/2025</div>
 
-        <!-- Check 1A -->
-        <div class="evidence-box" style="padding:0.65rem; border-left-color:${f1a.resolved ? 'var(--color-success)' : 'var(--color-danger)'};">
-          <div style="font-weight:700; font-size:0.8125rem; color:${f1a.resolved ? 'var(--color-success)' : 'var(--color-danger)'};">
+        <div class="check-row">
+          <div style="flex:1; min-width:240px;">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span class="status-dot ${f1a.resolved ? 'dot-ok' : 'dot-err'}"></span>
+              <span class="check-title num">
+                ${f1a.resolved
+                  ? `1A. Thời hạn bảo lãnh dự thầu hợp lệ: ${spec.bondFixedDays} ngày (yêu cầu ≥ ${spec.bondReqDays} ngày)`
+                  : `1A. Bảo lãnh dự thầu thiếu ${spec.bondReqDays - spec.bondReadDays} ngày hiệu lực (${spec.bondReadDays} ngày so với yêu cầu ≥ ${spec.bondReqDays} ngày)`}
+              </span>
+            </div>
+            <div class="check-detail num" style="padding-left:14px;">
+              Giá trị bảo lãnh ${spec.bondAmount} · Yêu cầu hiệu lực đến ${spec.bondReqUntil} · Bản đọc OCR hiện tại ${spec.bondReadDays} ngày (${spec.bondReadUntil}) · Nguồn <span class="code-id">${spec.bondSource}</span>
+            </div>
+          </div>
+          <div>
             ${f1a.resolved
-              ? `✓ [ĐÃ ĐÓNG] 1A. Hạn bảo lãnh dự thầu: ${spec.bondFixedDays} ngày (≥ ${spec.bondReqDays})`
-              : `✕ 1A. Bảo lãnh thiếu ${spec.bondReqDays - spec.bondReadDays} ngày hiệu lực (${spec.bondReadDays} < ${spec.bondReqDays})`}
+              ? '<span class="status-inline"><span class="status-dot dot-ok"></span><span class="text-ok">Đã khắc phục</span></span>'
+              : `<button class="btn btn-secondary btn-sm" type="button" data-action="fix-flag" data-flag-id="RED-01">Cập nhật bảo lãnh ${spec.bondFixedDays} ngày</button>`}
           </div>
-          <div style="font-size:0.75rem; color:var(--color-text-secondary); margin:0.25rem 0;">
-            Giá trị bảo lãnh: ${spec.bondAmount} · Yêu cầu: ≥ ${spec.bondReqDays} ngày (đến ${spec.bondReqUntil}) · Đọc được: ${spec.bondReadDays} ngày (${spec.bondReadUntil}) · Nguồn: <span class="mono">${spec.bondSource}</span>.
-          </div>
-          ${f1a.resolved
-            ? '<span class="badge badge-success">Đạt mốc ngày</span>'
-            : `<button class="btn btn-primary btn-sm" data-action="fix-flag" data-flag-id="RED-01">Mô phỏng nạp bảo lãnh ${spec.bondFixedDays} ngày</button>`}
         </div>
 
-        <!-- Check 1B -->
-        <div class="evidence-box" style="padding:0.65rem; border-left-color:${f1b.resolved ? 'var(--color-success)' : 'var(--color-danger)'};">
-          <div style="font-weight:700; font-size:0.8125rem; color:${f1b.resolved ? 'var(--color-success)' : 'var(--color-danger)'};">
+        <div class="check-row">
+          <div style="flex:1; min-width:240px;">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span class="status-dot ${f1b.resolved ? 'dot-ok' : 'dot-err'}"></span>
+              <span class="check-title num">
+                ${f1b.resolved
+                  ? `1B. Giá dự thầu trên Webform khớp 100% biểu giá PDF (${spec.webformPrice})`
+                  : `1B. Lệch giá dự thầu giữa Webform và biểu giá PDF (${spec.priceGap})`}
+              </span>
+            </div>
+            <div class="check-detail num" style="padding-left:14px;">
+              Webform e-GP: ${spec.webformPrice} · Biểu giá PDF đính kèm: ${spec.pdfPrice} · Nguồn <span class="code-id">${spec.priceSource}</span>
+            </div>
+          </div>
+          <div>
             ${f1b.resolved
-              ? `✓ [ĐÃ ĐÓNG] 1B. Webform khớp 100% PDF (${spec.webformPrice})`
-              : `✕ 1B. Chênh Webform ↔ PDF ${spec.priceGap}`}
+              ? '<span class="status-inline"><span class="status-dot dot-ok"></span><span class="text-ok">Đã đồng bộ giá</span></span>'
+              : '<button class="btn btn-secondary btn-sm" type="button" data-action="fix-flag" data-flag-id="RED-01B">Đồng bộ giá theo Webform</button>'}
           </div>
-          <div style="font-size:0.75rem; color:var(--color-text-secondary); margin:0.25rem 0;">
-            Webform e-GP: <strong class="mono">${spec.webformPrice}</strong> · Biểu giá PDF: <strong class="mono">${spec.pdfPrice}</strong> (cùng VAT) · Nguồn: <span class="mono">${spec.priceSource}</span>.
-          </div>
-          ${f1b.resolved
-            ? '<span class="badge badge-success">Đã khớp giá</span>'
-            : '<button class="btn btn-primary btn-sm" data-action="fix-flag" data-flag-id="RED-01B">Mô phỏng đồng bộ giá Webform↔PDF</button>'}
-        </div>
-
-        <div style="display:flex; justify-content:space-between; align-items:center; padding-top:0.4rem; border-top:1px solid var(--color-border-default); font-size:0.75rem;">
-          <span class="mono" style="color:var(--color-text-muted);">Kiểm tra độc lập 2/2</span>
-          ${agent1Pass ? '<span class="badge badge-success">Đã xác minh</span>' : '<span class="badge badge-danger">Chờ đóng đủ 2 lỗi</span>'}
         </div>
       </article>
 
-      <!-- Agent 2 -->
-      <article class="agent-card ${f2.resolved ? 'status-pass' : 'status-fail'}">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap;">
-          <span style="font-weight:700; font-size:0.875rem;">Agent 2 · Năng lực &amp; Xung đột Nhân sự</span>
-          <span class="badge ${f2.resolved ? 'badge-success' : 'badge-danger'}">
-            ${f2.resolved ? '✓ ĐẠT KIỂM TOÁN' : '✕ LỖI TRÙNG LỊCH'}
+      <!-- Suite 2 -->
+      <article class="agent-card">
+        <div class="check-group-header">
+          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <span class="ld-index-chip ld-chip-violet">02</span>
+            <span>Nhân sự chủ chốt &amp; Lịch huy động đa gói thầu</span>
+            <span style="font-family:var(--font-sans); font-weight:400; color:var(--text-muted); font-size:var(--fs-xs);">Cross-Bid Graph &amp; VNPT eKYC</span>
+          </div>
+          <span class="status-inline">
+            <span class="status-dot ${f2.resolved ? 'dot-ok' : 'dot-err'}"></span>
+            <span class="${f2.resolved ? 'text-ok' : 'text-err'}">${f2.resolved ? 'Đạt kiểm tra' : 'LỖI TRÙNG LỊCH'}</span>
           </span>
         </div>
-        <div style="font-size:0.75rem; color:var(--color-text-muted);" class="mono">Cross-Bid Graph + VNPT eKYC (Chuyên gia / Liên danh)</div>
-        <div style="font-weight:700; font-size:0.9375rem; color:${f2.resolved ? 'var(--color-success)' : 'var(--color-danger)'};">
-          ${f2.resolved ? spec.staffResolvedTitle : spec.staffConflictTitle}
-        </div>
-        <p style="font-size:0.8125rem; color:var(--color-text-secondary); flex:1;">
-          ${spec.staffConflictDetail}
-        </p>
-        <div style="display:flex; justify-content:space-between; align-items:center; padding-top:0.5rem; border-top:1px solid var(--color-border-default);">
-          <span class="mono" style="font-size:0.75rem; font-weight:700; color:var(--color-brand-primary);">Phụ trách: HR / Bid Mgr</span>
-          ${f2.resolved
-            ? '<span class="badge badge-success">Đã xác minh</span>'
-            : `<button class="btn btn-primary btn-sm" data-action="fix-flag" data-flag-id="RED-02">${spec.staffFixBtn}</button>`}
+
+        <div class="check-row">
+          <div style="flex:1; min-width:240px;">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span class="status-dot ${f2.resolved ? 'dot-ok' : 'dot-err'}"></span>
+              <span class="check-title">${f2.resolved ? cleanStatusTitle(spec.staffResolvedTitle) : spec.staffConflictTitle}</span>
+            </div>
+            <div class="check-detail" style="padding-left:14px;">
+              ${spec.staffConflictDetail}
+            </div>
+          </div>
+          <div>
+            ${f2.resolved
+              ? '<span class="status-inline"><span class="status-dot dot-ok"></span><span class="text-ok">Đã xác nhận nhân sự</span></span>'
+              : `<button class="btn btn-secondary btn-sm" type="button" data-action="fix-flag" data-flag-id="RED-02">${spec.staffFixBtn}</button>`}
+          </div>
         </div>
       </article>
 
-      <!-- Agent 3 -->
-      <article class="agent-card ${f3.resolved ? 'status-pass' : 'status-fail'}">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap;">
-          <span style="font-weight:700; font-size:0.875rem;">Agent 3 · Kỹ thuật &amp; Citation Lock</span>
-          <span class="badge ${f3.resolved ? 'badge-success' : 'badge-danger'}">
-            ${f3.resolved ? '✓ ĐẠT KIỂM TOÁN' : (tState.kt14Status === 'pending_review' ? '⏳ CHỜ ĐỐI CHIẾU' : '✕ CHẶN XUẤT HỒ SƠ')}
+      <!-- Suite 3 -->
+      <article class="agent-card">
+        <div class="check-group-header">
+          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <span class="ld-index-chip ld-chip-coral">03</span>
+            <span>Tài liệu chứng minh kỹ thuật (Citation Lock)</span>
+            <span style="font-family:var(--font-sans); font-weight:400; color:var(--text-muted); font-size:var(--fs-xs);">Đối chiếu trích dẫn trang nguồn</span>
+          </div>
+          <span class="status-inline">
+            <span class="status-dot ${f3.resolved ? 'dot-ok' : (tState.kt14Status === 'pending_review' ? 'dot-warn' : 'dot-err')}"></span>
+            <span class="${f3.resolved ? 'text-ok' : (tState.kt14Status === 'pending_review' ? 'text-warn' : 'text-err')}">
+              ${f3.resolved ? 'Đạt kiểm tra' : (tState.kt14Status === 'pending_review' ? 'Chờ đối chiếu OCR' : 'Thiếu minh chứng')}
+            </span>
           </span>
         </div>
-        <div style="font-size:0.75rem; color:var(--color-text-muted);" class="mono">SmartBot RAG + Citation Lock Guardrail</div>
-        <div style="font-weight:700; font-size:0.9375rem; color:${f3.resolved ? 'var(--color-success)' : 'var(--color-danger)'};">
-          ${f3.resolved
-            ? `[ĐÃ ĐÓNG] Đã mô phỏng đối chiếu ${tState.kt14FileName || spec.techSampleFile}`
-            : (tState.kt14Status === 'pending_review'
-              ? `Đã nhận tệp ngoài "${tState.kt14FileName}" — Chờ OCR & kỹ sư đối chiếu`
-              : spec.techMissingTitle)}
-        </div>
-        <p style="font-size:0.8125rem; color:var(--color-text-secondary); flex:1;">
-          ${spec.techMissingDetail}
-        </p>
-        <div style="display:flex; justify-content:space-between; align-items:center; padding-top:0.5rem; border-top:1px solid var(--color-border-default);">
-          <span class="mono" style="font-size:0.75rem; font-weight:700; color:var(--color-brand-primary);">Phụ trách: SA</span>
-          ${f3.resolved
-            ? '<span class="badge badge-success">Đã xác minh</span>'
-            : `<button class="btn btn-primary btn-sm" data-action="fix-flag" data-flag-id="RED-03">${spec.techFixBtn}</button>`}
+
+        <div class="check-row">
+          <div style="flex:1; min-width:240px;">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span class="status-dot ${f3.resolved ? 'dot-ok' : 'dot-err'}"></span>
+              <span class="check-title">
+                ${f3.resolved
+                  ? `Đã đính kèm và xác minh tài liệu gốc: ${tState.kt14FileName || spec.techSampleFile}`
+                  : (tState.kt14Status === 'pending_review'
+                    ? `Tệp tải ngoài "${tState.kt14FileName}" đang chờ kỹ sư đối chiếu OCR`
+                    : spec.techMissingTitle)}
+              </span>
+            </div>
+            <div class="check-detail" style="padding-left:14px;">
+              ${spec.techMissingDetail}
+            </div>
+          </div>
+          <div>
+            ${f3.resolved
+              ? `<button class="citation-tag" type="button" data-action="inspect-citation" data-citation="${spec.techSampleCitation}">${ICON_FILE}<span>${spec.techSampleCitation}</span></button>`
+              : `<button class="btn btn-secondary btn-sm" type="button" data-action="fix-flag" data-flag-id="RED-03">${spec.techFixBtn}</button>`}
+          </div>
         </div>
       </article>
-    </section>
+    </div>
   `;
 }
