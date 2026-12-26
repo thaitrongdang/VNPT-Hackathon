@@ -1021,7 +1021,7 @@ def main():
     add_rect(s14, 0.55, 5.02, 0.14, 1.88, C_SKY, shape=MSO_SHAPE.RECTANGLE)
     add_text(s14, 0.90, 5.18, 11.6, 0.44, "AegisBid OS — Sovereign Intelligence, NOW!", size=23, bold=True, color=C_SKY)
     add_text(s14, 0.90, 5.66, 11.6, 0.62, "Biến quy trình đấu thầu thủ công đầy rủi ro thành lợi thế cạnh tranh có chủ quyền cho 220.360 doanh nghiệp Việt Nam — sẵn sàng đồng hành cùng VNPT AI, VNPT Cloud và G-AsiaPacific từ Vòng 2 MVP.", size=11.8, color=C_WHITE)
-    add_text(s14, 0.90, 6.38, 11.6, 0.34, "Đội thi Hustler: Thái Trọng Đăng (Leader) · Vi Tuấn Khoa · Lê Huỳnh Tấn Vũ   |   Proposal VN & EN (14 trang) · Excel Model (5 sheet) · Focus UX Prototype", size=9.6, bold=True, color=RGBColor(153, 246, 228))
+    add_text(s14, 0.90, 6.38, 11.6, 0.34, "Đội thi Hustler: Thái Trọng Đăng (Leader) · Vi Tuấn Khoa · Lê Huỳnh Tấn Vũ   |   Proposal VN & EN (14 trang) · Excel Model (6 sheet) · Focus UX Prototype", size=9.6, bold=True, color=RGBColor(153, 246, 228))
 
     prs.save(OUT_PPTX)
     print(f"Successfully generated v4.0 Deck: {OUT_PPTX} ({OUT_PPTX.stat().st_size:,} bytes, {len(prs.slides)} slides)")
