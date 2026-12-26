@@ -192,7 +192,7 @@ def main():
 
     # ==================== SLIDE 2: PROBLEM ====================
     s2 = prs.slides.add_slide(blank)
-    add_header(s2, 2, "01 · Problem & Urgency (Tiêu chí 1.1 – 1.3)", "Thị trường 1,435 triệu tỷ VNĐ đang nghẽn vì quy trình thủ công & lỗi loại trực tiếp", "Số liệu chính thức Hệ thống mạng đấu thầu quốc gia (e-GP 2025) & Bộ TT&TT")
+    add_header(s2, 2, "01 · Problem & Market Urgency", "Thị trường 1,435 triệu tỷ VNĐ đang nghẽn vì quy trình thủ công & lỗi loại trực tiếp", "Số liệu chính thức Hệ thống mạng đấu thầu quốc gia (e-GP 2025) & Bộ TT&TT")
 
     stats = [
         ("99,99%", "Đấu thầu qua mạng (2025)\n106.113 gói e-GP (~1,2 triệu tỷ)"),
@@ -227,7 +227,7 @@ def main():
 
     # ==================== SLIDE 3: SOLUTION 4 MODULES ====================
     s3 = prs.slides.add_slide(blank)
-    add_header(s3, 3, "02 · Solution Overview (Tiêu chí 2.1 & 5.1)", "AegisBid OS: 4 Module Có Chủ quyền Khép kín Toàn bộ Quy trình Đấu thầu", "Chuyển hóa từ quy trình rời rạc 5–7 ngày sang Hệ điều hành Kiểm toán & Soạn thảo Phản biện")
+    add_header(s3, 3, "02 · Solution Overview", "AegisBid OS: 4 Module Có Chủ quyền Khép kín Toàn bộ Quy trình Đấu thầu", "Chuyển hóa từ quy trình rời rạc 5–7 ngày sang Hệ điều hành Kiểm toán & Soạn thảo Phản biện")
 
     mods = [
         ("MODULE 01", "Sovereign Capability Vault", "VNPT SmartReader + eKYC (Chuyên gia)", C_TEAL,
@@ -263,7 +263,7 @@ def main():
 
     # ==================== SLIDE 4: DEMO 1 (BATCH TRIAGE & ADDENDUM DIFF) ====================
     s4 = prs.slides.add_slide(blank)
-    add_header(s4, 4, "03 · Prototype Walkthrough (1/3) · Dữ liệu mô phỏng", "Batch Triage + Điều phối 2 Gói GO & Theo dõi Phụ lục Sửa đổi (TT 79/2025)", "Ảnh chụp thực tế Prototype v3.1 (17/17 test v3 · 32/32 cổng xuất): tách dữ liệu theo từng gói & tính theo đầu vào")
+    add_header(s4, 4, "03 · Prototype Walkthrough (1/3) · Dữ liệu mô phỏng", "Batch Triage + Điều phối 2 Gói GO & Theo dõi Phụ lục Sửa đổi (TT 79/2025)", "Ảnh chụp thực tế Prototype Focus UX (19/19 E2E · 32/32 cổng xuất): tách dữ liệu theo từng gói & tính theo đầu vào")
 
     s4.shapes.add_picture(str(SHOT_DIR / "00_batch_opportunity_triage.png"), Inches(0.55), Inches(1.38), width=Inches(6.0))
     s4.shapes.add_picture(str(SHOT_DIR / "02_shredder_trap_radar.png"), Inches(6.78), Inches(1.38), width=Inches(6.0))
@@ -296,7 +296,7 @@ def main():
 
     # ==================== SLIDE 7: ARCHITECTURE & VNPT AI ====================
     s7 = prs.slides.add_slide(blank)
-    add_header(s7, 7, "06 · AI Methodology & Architecture (Tiêu chí 4.1 – 4.3 & 5.2)", "Kiến trúc Hybrid Neuro-Symbolic trên 5 dịch vụ VNPT AI & Hạ tầng Chủ quyền Kép", "Không lạm dụng LLM cho toán/ngày tháng — tách riêng Deterministic Rule Engine đạt 100% chính xác")
+    add_header(s7, 7, "06 · AI Methodology & Dual-Sovereign Architecture", "Kiến trúc Hybrid Neuro-Symbolic trên 5 dịch vụ VNPT AI & Hạ tầng Chủ quyền Kép", "Không lạm dụng LLM cho toán/ngày tháng — tách riêng Deterministic Rule Engine đạt 100% chính xác")
 
     layers = [
         (1.38, 0.78, C_BLUE_BG, C_BLUE, "TẦNG 1 · GIAO DIỆN THÍCH ỨNG HÀNH VI + RBAC (VNPT SmartUX SDK · Next.js/React)",
@@ -318,7 +318,7 @@ def main():
 
     # ==================== SLIDE 8: COMPETITIVE MATRIX ≥ 30% ====================
     s8 = prs.slides.add_slide(blank)
-    add_header(s8, 8, "07 · Innovation & Differentiation (Tiêu chí 3.1 – 3.2)", "Khác biệt 72,2% – 88,9% Ngay Trên 9 Tính Năng Lõi Thuần Đấu Thầu (>30%)", "Kiểm chứng độ nhạy chống cherry-picking (loại trừ eKYC, SmartVoice, SmartUX) tại Sheet 3 Excel")
+    add_header(s8, 8, "07 · Competitive Differentiation", "Khác biệt 72,2% – 88,9% Ngay Trên 9 Năng Lực Lõi Thuần Đấu Thầu", "Kiểm chứng độ nhạy khi loại trừ các tiện ích bổ trợ (eKYC, SmartVoice, SmartUX) tại Sheet 3 Excel")
 
     tbl_shape = s8.shapes.add_table(9, 6, Inches(0.55), Inches(1.38), Inches(12.23), Inches(4.55))
     tbl = tbl_shape.table
@@ -338,7 +338,7 @@ def main():
         ("5. Xung đột Lịch Nhân sự đa gói ('đeo nhiều tròng') + VN Cloud", "Đầy đủ (1.0)", "VN Cloud (0.5)", "Không (0.0)", "Không (0.0)", "Không (0.0)"),
         ("6. [Hệ sinh thái P1] eKYC Chuyên gia + SmartVoice + SmartUX", "Đầy đủ (1.0)", "Sơ bộ (0.17)", "Sơ bộ (0.17)", "Sơ bộ (0.17)", "Sơ bộ (0.17)"),
         ("TỔNG 12 TÍNH NĂNG (ĐẦY ĐỦ) — KHÁC BIỆT AEGISBID OS", "12,0 (100%)", "2,5 (+79,2%)", "3,0 (+75,0%)", "3,0 (+75,0%)", "1,5 (+87,5%)"),
-        ("CHỈ XÉT 9 TÍNH NĂNG LÕI THUẦN ĐẤU THẦU (CHỐNG CHERRY-PICK)", "9,0 (CHUẨN)", "2,0 (+77,8%)", "2,5 (+72,2%)", "2,5 (+72,2%)", "1,0 (+88,9%)"),
+        ("TỔNG RIÊNG 9 NĂNG LỰC LÕI THUẦN ĐẤU THẦU (DÒNG 1–9)", "9,0 (CHUẨN)", "2,0 (+77,8%)", "2,5 (+72,2%)", "2,5 (+72,2%)", "1,0 (+88,9%)"),
     ]
     for r_i, rdata in enumerate(comp_rows, start=1):
         is_sum = r_i >= 7
@@ -352,7 +352,7 @@ def main():
 
     # ==================== SLIDE 9: TAM SAM SOM ====================
     s9 = prs.slides.add_slide(blank)
-    add_header(s9, 9, "08 · Market Potential (Tiêu chí 2.2)", "Quy mô Thị trường TAM – SAM – SOM & Lộ trình Tăng trưởng ARR 3 Năm", "Tính toán Bottom-up bằng công thức động từ số liệu e-GP 2025 & Bộ TT&TT (Sheet 1 Excel)")
+    add_header(s9, 9, "08 · Market Potential (TAM · SAM · SOM)", "Quy mô Thị trường TAM – SAM – SOM & Lộ trình Tăng trưởng ARR 3 Năm", "Tính toán Bottom-up bằng công thức động từ số liệu e-GP 2025 & Bộ TT&TT (Sheet 1 Excel)")
 
     tiers = [
         ("TAM · Toàn bộ Nhà thầu e-GP Việt Nam", "5.288,6 Tỷ VNĐ / năm (~$208,2M)", "220.360 nhà thầu đăng ký e-GP (2025) × 24 Tr VNĐ/năm (giá bảo thủ đại trà SME)", C_NAVY),
@@ -374,7 +374,7 @@ def main():
 
     # ==================== SLIDE 10: CAPACITY, IMPACT (0% DOUBLE-COUNT) & GTM ====================
     s10 = prs.slides.add_slide(blank)
-    add_header(s10, 10, "09 · Capacity, Modeled Impact & GTM (Tiêu chí 2.3 & 3.3)", "Công suất 48 → 72–96 hồ sơ/năm (0% Tính trùng) · Lợi ích ròng/phí 10,6x–18,8x", "Dự phóng theo giả định mô phỏng (Sheet 2 Excel) — chưa xác nhận bằng thử nghiệm khách hàng hay hóa đơn thực")
+    add_header(s10, 10, "09 · Capacity, Unit Economics & GTM", "Công suất 48 → 72–96 hồ sơ/năm (0% Tính trùng) · Lợi ích ròng/phí 10,6x–18,8x", "Dự phóng theo giả định mô phỏng (Sheet 2 Excel) — chưa xác nhận bằng thử nghiệm khách hàng hay hóa đơn thực")
 
     add_rect(s10, 0.55, 1.45, 6.0, 3.25, C_GREEN_BG, border_color=RGBColor(167, 243, 208))
     add_text(s10, 0.75, 1.58, 5.6, 0.34, "Công suất Giờ công & Lợi ích Dự phóng (Pro: 72 Tr/năm)", size=13, bold=True, color=C_GREEN)
@@ -409,7 +409,7 @@ def main():
 
     # ==================== SLIDE 11: MVP 4-DAY PLAN & EVAL ====================
     s11 = prs.slides.add_slide(blank)
-    add_header(s11, 11, "10 · Round 2 MVP Execution & AI KPIs (Tiêu chí 4.3 & 5.3)", "Kế hoạch MVP 4 Ngày Phân tầng P0 / P1 (29/12 – 02/01) & Kỷ luật 'Not Doing'", "P0 bắt buộc live 100% (SmartReader + SmartBot+ + Rule Engine + 3-Agent + Batch Triage) · P1 tăng cường có fallback (Voice, eKYC, SmartUX)")
+    add_header(s11, 11, "10 · Round 2 MVP Execution & AI Benchmarks", "Kế hoạch MVP 4 Ngày Phân tầng P0 / P1 (29/12 – 02/01) & Phạm vi 'Not Doing'", "P0 bắt buộc live 100% (SmartReader + SmartBot+ + Rule Engine + 3-Agent + Batch Triage) · P1 tăng cường có fallback (Voice, eKYC, SmartUX)")
 
     days = [
         ("Ngày 1 (29/12) · P0", "SmartReader OCR + Batch Triage + Versioned Legal KB (Luật 22/2023 & TT 79/2025) trên pgvector."),
@@ -444,7 +444,7 @@ def main():
 
     # ==================== SLIDE 12: RISK, COMPLIANCE & CLOSING ====================
     s12 = prs.slides.add_slide(blank)
-    add_header(s12, 12, "11 · Data Governance, Risk & Vision (Tiêu chí 6.1 – 6.2)", "Pháp lý Cập nhật 2026 · RBAC NĐ 356/2025 · Sẵn sàng Kiến tạo AI Có Chủ quyền", "Giảm điểm rủi ro hệ thống 83,3% (từ 17,1/25 xuống 2,9/25) — chi tiết tại Sheet 5 Excel")
+    add_header(s12, 12, "11 · Data Governance, Risk & Compliance", "Pháp lý Cập nhật 2026 · RBAC NĐ 356/2025 · Sẵn sàng Kiến tạo AI Có Chủ quyền", "Giảm điểm rủi ro hệ thống 83,3% (từ 17,1/25 xuống 2,9/25) — chi tiết tại Sheet 5 Excel")
 
     pillars = [
         ("Pháp lý Chuẩn 2025–2026", C_BLUE,

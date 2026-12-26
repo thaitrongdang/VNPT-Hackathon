@@ -1,4 +1,4 @@
-"""Builds the complete v4.0 Vietnamese Round 1 Proposal HTML for AegisBid OS (14 balanced A4 pages, mapped 1-1 to all 6 categories / 17 sub-criteria)."""
+"""Builds the v4.0 Vietnamese Round 1 Proposal HTML for AegisBid OS (14 balanced A4 pages)."""
 from proposal_styles import (
     PROPOSAL_CSS,
     ai_pipeline_svg,
@@ -55,7 +55,7 @@ def build_vn_html() -> str:
       </div>
       <div class="cover-kpi">
         <div class="cover-kpi-val">72% – 89%</div>
-        <div class="cover-kpi-lbl">Khác biệt ngay trên 9 tính năng lõi thuần đấu thầu (&gt;30%)</div>
+        <div class="cover-kpi-lbl">Khác biệt trên riêng 9 năng lực lõi thuần đấu thầu</div>
       </div>
       <div class="cover-kpi">
         <div class="cover-kpi-val">5 VNPT AI</div>
@@ -68,9 +68,9 @@ def build_vn_html() -> str:
     </div>
 
     <div class="cover-badges">
-      <span class="cover-badge">✓ Prototype Focus UX: 19/19 E2E · 32/32 Cổng Xuất · 9 Độ rộng (320–1440px)</span>
-      <span class="cover-badge">✓ Pháp lý 2026: Luật 22/2023 · NĐ 214/2025 · TT 79/2025/TT-BTC</span>
-      <span class="cover-badge">✓ Dữ liệu cá nhân: Luật 91/2025/QH15 &amp; NĐ 356/2025/NĐ-CP</span>
+      <span class="cover-badge">Prototype Focus UX: 19/19 E2E · 32/32 Cổng Xuất · 9 Độ rộng (320–1440px)</span>
+      <span class="cover-badge">Khung Đấu thầu: Luật 22/2023 · NĐ 214/2025 · TT 79/2025/TT-BTC</span>
+      <span class="cover-badge">Bảo vệ Dữ liệu cá nhân: Luật 91/2025/QH15 &amp; NĐ 356/2025/NĐ-CP</span>
     </div>
   </div>
 
@@ -88,16 +88,16 @@ def build_vn_html() -> str:
   </div>
 </section>
 
-<!-- ==================== PAGE 2: EXECUTIVE SUMMARY & RUBRIC MAP ==================== -->
-<h1 class="sec-title">Tóm tắt Điều hành &amp; Bản đồ Ánh xạ 17 Tiêu chí Chấm điểm <span class="pts-pill">100 / 100 điểm</span></h1>
+<!-- ==================== PAGE 2: EXECUTIVE SUMMARY & STRUCTURE ==================== -->
+<h1 class="sec-title">Tóm tắt Điều hành &amp; Cấu trúc Hồ sơ Giải pháp</h1>
 
 <div class="callout teal">
-  <strong>Tuyên ngôn giải pháp:</strong> <strong>AegisBid OS</strong> là Hệ điều hành Đấu thầu Có Chủ quyền kết hợp <strong>Kiến trúc Lai Hybrid Neuro-Symbolic (Python Deterministic Rule Engine + Multi-Agent LLM)</strong> và <strong>5 tài nguyên VNPT AI</strong> để tự động hóa toàn trình: từ <strong>Sàng lọc Hàng loạt (Batch Triage) &amp; Điều phối 2 gói GO dùng 2 KTS độc lập</strong>, bóc tách E-HSMT, <strong>Theo dõi tác động Phụ lục sửa đổi (v1.0 → v1.1)</strong>, rà soát dấu hiệu hạn chế cạnh tranh theo <em>Luật Đấu thầu 22/2023/QH15 (Điều 44), NĐ 214/2025/NĐ-CP &amp; Thông tư 79/2025/TT-BTC (hiệu lực 04/08/2025)</em>, soạn thảo khóa nguồn (<em>Citation Lock</em>), đến <strong>Giả lập Tổ Chấm thầu 3 Agent</strong> tách cứng Cổng Đủ Điều Kiện Xuất với điểm rà soát. <em>(Minh bạch khoa học: Prototype Vòng 1 chạy dữ liệu mô phỏng đã kiểm định tự động, chưa gọi API AI thực tế; mọi KPI AI là mục tiêu đo kiểm thực nghiệm ở Vòng 2).</em>
+  <strong>Tổng quan giải pháp:</strong> <strong>AegisBid OS</strong> là Hệ điều hành Đấu thầu Có Chủ quyền kết hợp <strong>Kiến trúc Lai Hybrid Neuro-Symbolic (Python Deterministic Rule Engine + Multi-Agent LLM)</strong> trên <strong>5 dịch vụ VNPT AI</strong> để hỗ trợ khép kín quy trình lập E-HSDT: từ <strong>Sàng lọc Lô (Batch Triage) &amp; Điều phối 2 gói GO dùng 2 KTS độc lập</strong>, bóc tách E-HSMT, <strong>Theo dõi tác động Phụ lục sửa đổi (v1.0 → v1.1)</strong>, rà soát dấu hiệu hạn chế cạnh tranh theo <em>Luật Đấu thầu 22/2023/QH15 (Điều 44), NĐ 214/2025/NĐ-CP &amp; Thông tư 79/2025/TT-BTC (hiệu lực 04/08/2025)</em>, soạn thảo khóa nguồn (<em>Citation Lock</em>), đến <strong>Giả lập Tổ Chấm thầu 3 Agent</strong> tách cứng Cổng Đủ Điều Kiện Xuất với điểm rà soát. <em>(Phạm vi Vòng 1: Prototype chạy trên dữ liệu mô phỏng đã kiểm thử tự động, chưa nối API thực; các chỉ số AI là mục tiêu đo kiểm ở Vòng 2).</em>
 </div>
 
-<p>Thay vì xây một chatbot tóm tắt PDF rời rạc dễ gây ảo giác thông số kỹ thuật và rò rỉ bí mật đơn giá bỏ thầu ra máy chủ nước ngoài, AegisBid OS khởi đầu từ phân khúc đau nhất — <strong>các doanh nghiệp CNTT, Tích hợp hệ thống (SI), Cloud và Chuyển đổi số tại Việt Nam</strong> (nhóm thường xuyên đối mặt với hồ sơ RFP/E-HSMT 100–300 trang trộn scan và thiếu hụt kỹ sư Solutions Architect) — trước khi mở rộng ra toàn bộ <strong>220.360 nhà thầu</strong> trên Hệ thống mạng đấu thầu quốc gia (<span class="mono">muasamcong.mpi.gov.vn</span>).</p>
+<p>Thay vì làm một công cụ hỏi đáp PDF rời rạc dễ suy diễn sai thông số kỹ thuật và đẩy dữ liệu giá thầu ra hạ tầng công cộng ở nước ngoài, AegisBid OS tập trung trước vào phân khúc gặp nhiều nút thắt nhất — <strong>các doanh nghiệp CNTT, Tích hợp hệ thống (SI), Cloud và Chuyển đổi số tại Việt Nam</strong> (thường xuyên xử lý hồ sơ RFP/E-HSMT 100–300 trang trộn scan trong điều kiện thiếu kỹ sư Solutions Architect) — trước khi mở rộng sang toàn bộ <strong>220.360 nhà thầu</strong> trên Hệ thống mạng đấu thầu quốc gia (<span class="mono">muasamcong.mpi.gov.vn</span>).</p>
 
-<h2 class="sub-title">Chứng thực Kỹ thuật Prototype Vòng 1 (Đã kiểm thử tự động trong kho mã nguồn)</h2>
+<h2 class="sub-title">Kết quả Kiểm thử Tự động trên Prototype Vòng 1 (Lưu trong kho mã nguồn)</h2>
 <div class="stat-grid">
   <div class="stat-card teal">
     <div class="stat-val">19 / 19 PASS</div>
@@ -117,65 +117,58 @@ def build_vn_html() -> str:
   </div>
 </div>
 
-<h2 class="sub-title">Bản đồ Ánh xạ 1–1 với 6 Nhóm / 17 Tiêu chí Chấm điểm Vòng 1 (Track 1)</h2>
+<h2 class="sub-title">Cấu trúc Nội dung Hồ sơ &amp; Tài liệu Đối chiếu Đi kèm</h2>
 <table>
   <thead>
     <tr>
-      <th style="width:17%;">Nhóm Tiêu chí</th>
-      <th style="width:7%;" class="td-center">Điểm</th>
-      <th style="width:46%;">Nội dung Chiều sâu đã Giải trình trong Proposal v4.0</th>
-      <th style="width:30%;">Trang &amp; Phụ lục Đối chiếu</th>
+      <th style="width:22%;">Chương / Nội dung</th>
+      <th style="width:50%;">Trọng tâm Phân tích &amp; Bằng chứng Chính</th>
+      <th style="width:28%;">Trang &amp; Phụ lục Liên kết</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><strong>Phần 1.</strong> Tính phù hợp</td>
-      <td class="td-center"><strong>20đ</strong></td>
-      <td>1.1 Bám sát Đề 06 &amp; Sovereign AI · 1.2 Beachhead ICP &amp; 3 Personas · 1.3 Xác thực bằng số liệu e-GP 2025 + <strong>Bảng Phân rã Time-Motion 52h → 20,8h</strong>.</td>
+      <td><strong>Phần 1.</strong> Bối cảnh &amp; Bài toán Thực tế</td>
+      <td>Nhu cầu AI có chủ quyền trong đấu thầu · Phân khúc khởi đầu CNTT/SI &amp; 3 nhóm người dùng · Số liệu e-GP 2025 &amp; <strong>Bảng phân rã giờ công 52,0h → 20,8h</strong>.</td>
       <td>Trang 3–4 · Sheet <span class="mono">1_TAM_SAM_SOM</span>.</td>
     </tr>
     <tr>
-      <td><strong>Phần 2.</strong> Giá trị &amp; Tiềm năng</td>
-      <td class="td-center"><strong>15đ</strong></td>
-      <td>2.1 Before/After · 2.2 TAM (5.288,6T) – SAM (1.027,4T, giải trình phễu 18%) – SOM Y3 (56,51T) · 2.3 Công suất <strong>0% tính trùng</strong> + Biểu đồ SVG 2.496h.</td>
+      <td><strong>Phần 2.</strong> Giá trị &amp; Quy mô Thị trường</td>
+      <td>So sánh Before/After · Quy mô TAM (5.288,6T) – SAM (1.027,4T, phễu 18%) – SOM Y3 (56,51T) · Bài toán công suất <strong>0% tính trùng</strong> &amp; Biểu đồ 2.496h.</td>
       <td>Trang 5 · Sheet <span class="mono">1</span> &amp; <span class="mono">2_Customer_ROI</span>.</td>
     </tr>
     <tr>
-      <td><strong>Phần 3.</strong> Đổi mới sáng tạo</td>
-      <td class="td-center"><strong>15đ</strong></td>
-      <td>3.1 4 đối thủ (kèm thang chấm 0/0,5/1) · 3.2 Khác biệt <strong>72,2%–88,9%</strong> ngay trên 9 lõi thuần · 3.3 Biên gộp 68,4%–81,1%, LTV:CAC &amp; Co-sell VNPT/G-AsiaPacific.</td>
+      <td><strong>Phần 3.</strong> Cạnh tranh &amp; Mô hình GTM</td>
+      <td>Đối chiếu 4 nhóm công cụ hiện tại · Lợi thế <strong>72,2%–88,9%</strong> trên 9 năng lực cốt lõi · Biên gộp 68,4%–81,1%, LTV:CAC &amp; kênh Co-sell VNPT / G-AsiaPacific.</td>
       <td>Trang 6–7 · Sheet <span class="mono">3_Competitive_Matrix</span>.</td>
     </tr>
     <tr>
-      <td><strong>Phần 4.</strong> Phương pháp AI</td>
-      <td class="td-center"><strong>25đ</strong></td>
-      <td>4.1 Hybrid Neuro-Symbolic · 4.2 <strong>Pipeline AI SVG + Đặc tả 3-Agent + Citation Lock 3 bước + 4 Quy tắc Deterministic + Addendum Diff + 5 VNPT AI + 6 Failure Modes</strong> · 4.3 Thử nghiệm đổi chéo 10 hồ sơ ẩn danh.</td>
+      <td><strong>Phần 4.</strong> Thiết kế Kỹ thuật AI</td>
+      <td>Kiến trúc lai Neuro-Symbolic · <strong>Pipeline 5 chặng, Đặc tả 3-Agent, Citation Lock 3 bước, 4 Quy tắc tất định, Phụ lục Diff, 5 VNPT AI &amp; 6 Failure Modes</strong> · Thử nghiệm 10 hồ sơ.</td>
       <td>Trang 7–10 · Sheet <span class="mono">4_AI_Eval_Metrics_KPI</span>.</td>
     </tr>
     <tr>
-      <td><strong>Phần 5.</strong> Thiết kế &amp; Kiến trúc</td>
-      <td class="td-center"><strong>15đ</strong></td>
-      <td>5.1 <strong>User Flow SVG + Đủ 7 ảnh Focus UX mới</strong> · 5.2 <strong>Kiến trúc 5 tầng (Async Queue) + Bảng ánh xạ VNPT Cloud ↔ AWS Private VPC</strong> · 5.3 Sprint 4 ngày P0/P1 (Đăng–Khoa–Vũ) &amp; Not Doing.</td>
+      <td><strong>Phần 5.</strong> Sản phẩm, Kiến trúc &amp; MVP</td>
+      <td><strong>Luồng Focus UX 6 màn hình + 7 ảnh Prototype thực tế</strong> · <strong>Kiến trúc 5 tầng (Async Queue) &amp; Hạ tầng Chủ quyền Kép VNPT Cloud ↔ AWS VPC</strong> · Kế hoạch 4 ngày &amp; Not Doing.</td>
       <td>Trang 11–13 · Web Prototype &amp; Deck 12 slide.</td>
     </tr>
     <tr>
-      <td><strong>Phần 6.</strong> Khả thi &amp; Rủi ro</td>
-      <td class="td-center"><strong>10đ</strong></td>
-      <td>6.1 Dữ liệu e-GP hợp pháp + <strong>Vòng đời NĐ 356/2025</strong> · 6.2 <strong>Danh mục OSS 0-AGPL</strong> + Ma trận 7 rủi ro (giảm <strong>17,1 → 2,9 / -83,3%</strong>).</td>
+      <td><strong>Phần 6.</strong> Dữ liệu, Pháp lý &amp; Rủi ro</td>
+      <td>Nguồn dữ liệu e-GP công khai · <strong>Vòng đời bảo vệ NĐ 356/2025</strong> · <strong>Danh mục OSS 0-AGPL</strong> · Quản trị 7 rủi ro trọng yếu (giảm <strong>17,1 → 2,9 / -83,3%</strong>).</td>
       <td>Trang 14 · Sheet <span class="mono">5_Risk_Compliance</span>.</td>
     </tr>
   </tbody>
 </table>
 
-<!-- ==================== PAGE 3: SECTION 1 (1.1, 1.2, 1.3 START) ==================== -->
+<!-- ==================== PAGE 3: SECTION 1 ==================== -->
 <div class="page-break"></div>
-<h1 class="sec-title">Phần 1. Tính phù hợp &amp; Xác thực Vấn đề Thực tiễn <span class="pts-pill">20 / 100 điểm</span></h1>
+<h1 class="sec-title">1. Bối cảnh Thị trường &amp; Bài toán Đấu thầu Thực tế</h1>
 
-<h2 class="sub-title">1.1. Mức độ phù hợp với Đề bài 06 &amp; Tinh thần "Sovereign Intelligence, NOW!" (5đ)</h2>
-<p>Đề bài 06 đặt ra bài toán kép rất thực tế: <em>(i) giúp doanh nghiệp tiếp cận nhiều cơ hội đấu thầu hơn</em> và <em>(ii) nâng cao khả năng thắng thầu mà không cần gia tăng tương ứng nguồn lực</em>, kèm câu hỏi chiến lược: <strong>"AI có thể tạo ra những đột phá nào trong toàn bộ quy trình đấu thầu?"</strong></p>
-<p>AegisBid OS giải quyết trọn vẹn cả hai vế đồng thời chạm đúng cốt lõi của chủ đề <strong>AI có chủ quyền (Sovereign Intelligence)</strong>: bảng đơn giá chào thầu, báo cáo tài chính, hợp đồng khách hàng và hồ sơ nhân sự là tài sản bí mật kinh doanh sống còn. Doanh nghiệp Việt Nam (đặc biệt khối công nghệ, hạ tầng, viễn thông và BFSI) không thể gửi hồ sơ thầu lên các công cụ AI công cộng ở nước ngoài. Triển khai bản địa trên <strong>VNPT AI + VNPT Cloud (ATTT Cấp 3)</strong> hoặc <strong>AWS Private VPC (G-AsiaPacific Well-Architected)</strong> không chỉ là yêu cầu bảo mật mà là điều kiện tiên quyết để doanh nghiệp dám đưa AI vào thực chiến.</p>
+<h2 class="sub-title">1.1. Vì sao Quy trình Đấu thầu Doanh nghiệp Cần AI Có Chủ quyền?</h2>
+<p>Các doanh nghiệp dự thầu tại Việt Nam hiện cùng lúc chịu hai áp lực trái chiều: cần tiếp cận và tham dự nhiều gói thầu hơn để giữ tăng trưởng, đồng thời phải nâng chất lượng hồ sơ để giảm tỷ lệ bị loại — nhưng lại không thể phình to chi phí đội ngũ Bid Manager và Solutions Architect tương ứng.</p>
+<p>Tuy nhiên, bảng đơn giá chào thầu, báo cáo tài chính, hợp đồng khách hàng và hồ sơ nhân sự đều là tài sản mật của doanh nghiệp. Các đơn vị công nghệ, hạ tầng, viễn thông hay BFSI không thể tải hồ sơ thầu lên các công cụ AI công cộng đặt máy chủ ngoài lãnh thổ. Vì vậy, việc triển khai bản địa trên <strong>VNPT AI + VNPT Cloud (ATTT Cấp 3)</strong> hoặc <strong>AWS Private VPC (G-AsiaPacific Well-Architected)</strong> không chỉ là tiêu chuẩn bảo mật bổ sung mà là điều kiện tiên quyết để doanh nghiệp sẵn sàng đưa AI vào vận hành thực tế.</p>
 
-<h2 class="sub-title">1.2. Xác định Đối tượng Mục tiêu (Beachhead ICP &amp; 3 Personas Trọng tâm) (5đ)</h2>
+<h2 class="sub-title">1.2. Phân khúc Khởi đầu (Beachhead ICP) &amp; Ba Nhóm Người dùng Trọng tâm</h2>
 <ul>
   <li><strong>Phân khúc khởi đầu (Beachhead ICP — Giai đoạn 1):</strong> Các <strong>doanh nghiệp CNTT, Tích hợp hệ thống (SI), Cloud và Chuyển đổi số tại Việt Nam</strong> (quy mô vừa đến tập đoàn) thường xuyên tham dự gói thầu B2G/B2B giá trị 2–100+ tỷ VNĐ. Đây là phân khúc có độ phức tạp kỹ thuật cao nhất (RFP/E-HSMT 100–300 trang, nhiều tiêu chuẩn ISO 27001, ATTT Cấp 3, SLA, bảng thông số phần cứng/cloud), khan hiếm kỹ sư Solutions Architect (SA) và có mức sẵn sàng chi trả cao nhất.</li>
   <li><strong>Lộ trình mở rộng (Giai đoạn 2–3):</strong> Mở rộng sang các SME &amp; Mid-market ngành Thiết bị y tế, Xây lắp, Tư vấn kỹ thuật và Cung cấp hàng hóa trên toàn hệ sinh thái <strong>220.360 nhà thầu</strong> đăng ký trên Hệ thống mạng đấu thầu quốc gia e-GP.</li>
@@ -208,7 +201,7 @@ def build_vn_html() -> str:
   </tbody>
 </table>
 
-<h2 class="sub-title">1.3. Phân tích &amp; Xác thực Vấn đề bằng Dữ liệu Thực chứng 2024–2025 (10đ)</h2>
+<h2 class="sub-title">1.3. Thực trạng Thị trường Đấu thầu e-GP 2024–2025</h2>
 <div class="stat-grid">
   <div class="stat-card">
     <div class="stat-val">99,99%</div>
@@ -301,9 +294,9 @@ def build_vn_html() -> str:
 <!-- ==================== PAGE 5: SECTION 2 (VALUE, TAM-SAM-SOM, CAPACITY 0% DOUBLE-COUNT) ==================== -->
 <div class="page-break"></div>
 <div class="compact compact-p5">
-<h1 class="sec-title">Phần 2. Giá trị Đề xuất &amp; Tiềm năng Ứng dụng Thực tiễn <span class="pts-pill">15 / 100 điểm</span></h1>
+<h1 class="sec-title">2. Đề xuất Giá trị, Quy mô Thị trường &amp; Tác động Kinh tế</h1>
 
-<h2 class="sub-title">2.1. Giá trị Cốt lõi: Chuyển hóa Quy trình Đấu thầu (Before vs. After) (5đ)</h2>
+<h2 class="sub-title">2.1. Chuyển hóa Quy trình Đấu thầu (Trước vs. Sau khi dùng AegisBid OS)</h2>
 <table>
   <thead>
     <tr>
@@ -336,7 +329,7 @@ def build_vn_html() -> str:
   </tbody>
 </table>
 
-<h2 class="sub-title">2.2. Tiềm năng Ứng dụng Thực tiễn — Mô hình TAM · SAM · SOM (5đ)</h2>
+<h2 class="sub-title">2.2. Quy mô Thị trường Mục tiêu — Mô hình TAM · SAM · SOM</h2>
 <p>Mô hình <em>Bottom-up</em> tính động tại Sheet <span class="mono">1_TAM_SAM_SOM</span> (<span class="mono">04_AegisBid_OS_Market_ROI_Eval_Model.xlsx</span>, tỷ giá 25.400 VNĐ/USD). <strong>Giải trình phễu lọc SAM 18%:</strong> Từ <strong>75.500 DN công nghệ số</strong> (Bộ TT&amp;TT 2025), loại ~60% nhóm siêu nhỏ/gia công thuần xuất khẩu/ứng dụng B2C còn <strong>~30.200 DN CNTT/SI/phần cứng</strong> phục vụ thị trường B2B/B2G nội địa; tiếp tục lọc 45% nhóm có hoạt động dự thầu e-GP thường xuyên (≥ 2 gói/tháng) ra đúng <strong>13.590 DN (18,0%)</strong>:</p>
 <table>
   <thead>
@@ -373,7 +366,7 @@ def build_vn_html() -> str:
   </tbody>
 </table>
 
-<h2 class="sub-title">2.3. Tác động Công suất Giờ công &amp; Dự phóng Lợi ích (0% Tính trùng) (5đ)</h2>
+<h2 class="sub-title">2.3. Bài toán Công suất Giờ công &amp; Hiệu quả Kinh tế Dự phóng (0% Tính trùng)</h2>
 <p>Mô hình cho <strong>01 DN CNTT/SI điển hình</strong> dùng gói Pro <strong>72 Tr VNĐ/năm</strong> (liên kết công thức động Sheet 1 → Sheet 2). Mọi giờ tái đầu tư để làm thêm 24–48 gói mới đều bị <strong>trừ ra trước</strong>; chỉ phần <strong>Quỹ giờ công suất thực sự còn dư</strong> mới được định giá (0% double-counting):</p>
 
 <div class="svg-wrap">
@@ -433,11 +426,11 @@ def build_vn_html() -> str:
 
 <!-- ==================== PAGE 6: SECTION 3.1 & 3.2 (COMPETITIVE >= 30%) ==================== -->
 <div class="page-break"></div>
-<h1 class="sec-title">Phần 3. Tính Đổi mới Sáng tạo &amp; Mô hình Tiếp cận Thị trường <span class="pts-pill">15 / 100 điểm</span></h1>
+<h1 class="sec-title">3. Lợi thế Khác biệt, Cạnh tranh &amp; Chiến lược Go-to-Market</h1>
 
-<h2 class="sub-title">3.1 &amp; 3.2. Phân tích Cạnh tranh &amp; Chứng minh Khác biệt ≥ 30% Tính năng Cốt lõi (10đ)</h2>
-<p>Thị trường phần mềm đấu thầu hiện phân mảnh thành hai thái cực: <strong>DauThau.info</strong> thống trị mảng <em>săn tin &amp; lịch sử đấu thầu</em> tại Việt Nam (14–21 triệu/module/năm) nhưng không bóc phụ lục PDF scan, không soạn thảo và không kiểm lỗi E-HSDT; trong khi <strong>AutogenAI</strong> và <strong>Sweetspot</strong> mạnh ở thị trường Anh/Mỹ (SAM.gov) nhưng giá Enterprise USD cao, không hiểu <strong>Luật Đấu thầu 22/2023 &amp; TT 79/2025/TT-BTC</strong> và không thể triển khai có chủ quyền nội địa. Các công cụ <strong>ChatGPT/Copilot thuần</strong> đối mặt rủi ro rò rỉ giá thầu và hallucination thông số.</p>
-<p class="foot-note"><strong>Quy ước chấm điểm minh bạch (tài liệu công khai 12/2026 · chưa kiểm thử trả phí độc lập):</strong> <span class="mono">1,0</span> = Hỗ trợ đầy đủ chuyên biệt · <span class="mono">0,5</span> = Hỗ trợ sơ bộ/thủ công một phần · <span class="mono">0,0</span> = Không hỗ trợ. Cột <em>Trạng thái</em> phân rõ tính năng đã chạy trên Prototype mô phỏng (<span class="mono">Proto</span>) vs cần nối API thực ở Vòng 2 (<span class="mono">MVP V2</span>).</p>
+<h2 class="sub-title">3.1. Bức tranh Cạnh tranh &amp; Khoảng trống Thị trường tại Việt Nam</h2>
+<p>Thị trường phần mềm đấu thầu hiện phân mảnh thành hai thái cực: <strong>DauThau.info</strong> thống trị mảng <em>săn tin &amp; lịch sử đấu thầu</em> tại Việt Nam (14–21 triệu/module/năm) nhưng không bóc phụ lục PDF scan, không soạn thảo và không kiểm lỗi E-HSDT; trong khi <strong>AutogenAI</strong> và <strong>Sweetspot</strong> mạnh ở thị trường Anh/Mỹ (SAM.gov) nhưng giá Enterprise USD cao, không hiểu <strong>Luật Đấu thầu 22/2023 &amp; TT 79/2025/TT-BTC</strong> và không thể triển khai có chủ quyền nội địa. Các công cụ <strong>ChatGPT/Copilot thuần</strong> đối mặt rủi ro rò rỉ giá thầu và suy diễn sai thông số.</p>
+<p class="foot-note"><strong>Cách đánh giá (dựa trên tài liệu công khai 12/2026 · chưa kiểm thử trả phí độc lập):</strong> <span class="mono">1,0</span> = Hỗ trợ đầy đủ chuyên biệt · <span class="mono">0,5</span> = Hỗ trợ sơ bộ/thủ công một phần · <span class="mono">0,0</span> = Không hỗ trợ. Cột <em>Trạng thái</em> phân rõ tính năng đã chạy trên Prototype mô phỏng (<span class="mono">Proto</span>) vs cần nối API thực ở Vòng 2 (<span class="mono">MVP V2</span>).</p>
 
 <table>
   <thead>
@@ -473,12 +466,12 @@ def build_vn_html() -> str:
       <td class="td-center"><strong>1,5 (+87,5%)</strong></td>
     </tr>
     <tr class="ok">
-      <td colspan="2"><strong>KIỂM CHỨNG CHỐNG CHERRY-PICKING (CHỈ 9 TÍNH NĂNG LÕI 1–9)</strong></td>
+      <td colspan="2"><strong>TỔNG RIÊNG 9 NĂNG LỰC LÕI THUẦN ĐẤU THẦU (DÒNG 1–9)</strong></td>
       <td class="td-center"><strong>9,0 (Chuẩn)</strong></td>
-      <td class="td-center"><strong>+77,8% ĐẠT</strong></td>
-      <td class="td-center"><strong>+72,2% ĐẠT</strong></td>
-      <td class="td-center"><strong>+72,2% ĐẠT</strong></td>
-      <td class="td-center"><strong>+88,9% ĐẠT</strong></td>
+      <td class="td-center"><strong>+77,8%</strong></td>
+      <td class="td-center"><strong>+72,2%</strong></td>
+      <td class="td-center"><strong>+72,2%</strong></td>
+      <td class="td-center"><strong>+88,9%</strong></td>
     </tr>
   </tbody>
 </table>
@@ -489,7 +482,7 @@ def build_vn_html() -> str:
 
 <!-- ==================== PAGE 7: SECTION 3.3 (GTM & SAAS P&L) + SECTION 4.1 ==================== -->
 <div class="page-break"></div>
-<h2 class="sub-title" style="margin-top:0;">3.3. Mô hình Tạo Giá trị, Unit Economics (Khách hàng &amp; AegisBid) và Chiến lược Co-Sell GTM (5đ)</h2>
+<h2 class="sub-title" style="margin-top:0;">3.2. Mô hình Kinh doanh, Kinh tế Đơn vị &amp; Kênh Đồng bán (Co-Sell GTM)</h2>
 <ul>
   <li><strong>Cấu trúc doanh thu B2B SaaS + Sovereign Enterprise:</strong> 3 gói thuê bao minh bạch gồm <strong>Starter Sovereign (3 Tr VNĐ/tháng)</strong>, <strong>Pro Bid Team (6 Tr VNĐ/tháng)</strong> và <strong>Enterprise VPC (15 Tr VNĐ/tháng)</strong> — Blended ARPA đạt <strong>6,3 Tr VNĐ/tháng (75,6 Tr/năm)</strong>, kèm phí triển khai tích hợp Private VPC/ERP cho khối Tập đoàn.</li>
   <li><strong>Độ nhạy Biên lợi nhuận Gộp theo sản lượng (Sheet 2 Excel):</strong> Chi phí biến đổi (COGS) VNPT AI + Cloud ước tính <strong>~189.400 VNĐ/gói 186 trang</strong> <em>(SmartReader 70k + SmartBot+ 54k + SmartVoice 20,4k + eKYC 20k + Cloud 25k; giả định đơn giá chưa xác nhận hóa đơn)</em> → trên gói Pro 6 Tr/tháng, biên gộp dự phóng đạt <strong>81,06%</strong> (6 gói/tháng), <strong>74,75%</strong> (8 gói/tháng) và <strong>68,43%</strong> (10 gói/tháng — tải cao).</li>
@@ -527,25 +520,25 @@ def build_vn_html() -> str:
   </tbody>
 </table>
 
-<h1 class="sec-title" style="margin-top:10px;">Phần 4. Tính Phù hợp của Phương pháp &amp; Công nghệ AI <span class="pts-pill">25 / 100 điểm</span></h1>
+<h1 class="sec-title" style="margin-top:10px;">4. Thiết kế Kỹ thuật AI: Kiến trúc Lai &amp; Kiểm định Thực nghiệm</h1>
 
-<h2 class="sub-title">4.1. Cơ sở Ứng dụng AI &amp; Triết lý Kiến trúc "Hybrid Neuro-Symbolic" (5đ)</h2>
-<p>Một bộ E-HSMT thực tế luôn chứa <strong>hai bản chất dữ liệu đối nghịch</strong> khiến cả lập trình quy tắc thuần lẫn LLM thuần đều thất bại nếu đứng một mình:</p>
+<h2 class="sub-title">4.1. Tại sao Cần Kiến trúc Lai "Hybrid Neuro-Symbolic"?</h2>
+<p>Một bộ E-HSMT thực tế luôn chứa <strong>hai nhóm dữ liệu trái ngược nhau</strong> khiến cả lập trình quy tắc thuần lẫn LLM thuần đều dễ gặp lỗi nếu dùng đơn lẻ:</p>
 <div class="algo-grid">
   <div class="algo-box">
     <h3>(A) Bài toán Phi cấu trúc Đa phương thức → Giao VNPT AI</h3>
-    Hàng trăm trang tiếng Việt pháp lý, phụ lục bảng thông số kỹ thuật scan mờ, biên bản nghiệm thu hợp đồng khác mẫu, ghi âm cuộc họp chiến lược 3 miền và hồ sơ định danh chuyên gia liên danh. <strong>Lập trình luật cứng bất lực hoàn toàn</strong> → bắt buộc dùng AI đa phương thức (OCR, Legal/Vault RAG, Speech, eKYC, SmartUX).
+    Hàng trăm trang tiếng Việt pháp lý, phụ lục bảng thông số kỹ thuật scan mờ, biên bản nghiệm thu hợp đồng khác mẫu, ghi âm cuộc họp chiến lược 3 miền và hồ sơ định danh chuyên gia liên danh. <strong>Lập trình quy tắc thuần không thể xử lý linh hoạt</strong> → cần AI đa phương thức (OCR, Legal/Vault RAG, Speech, eKYC, SmartUX).
   </div>
   <div class="algo-box">
     <h3>(B) Bài toán Logic, Toán học &amp; Lịch Tuyệt đối → Giao Python Tất định</h3>
     Tính mốc 36 tháng lùi đúng từ ngày đóng thầu (<span class="mono">08/01/2024</span> vs <span class="mono">07/01/2024</span>), kiểm ngưỡng giá trị <span class="mono">≥ 24,25 tỷ</span>, cộng biểu giá đối chiếu Webform↔PDF lệch 15 triệu, đếm 150 ngày hiệu lực bảo lãnh, phát hiện trùng lịch nhân sự đa gói. <strong>LLM thuần dễ mắc ảo giác số học</strong> → tách 100% sang Deterministic Rule Engine (0đ token, kiểm chứng 100%).
   </div>
 </div>
-<p>Nguyên tắc thiết kế bất di bất dịch của AegisBid OS: <strong>AI hiểu ngôn ngữ, trích cấu trúc và dự thảo; Python tất định kiểm chứng toán học, ngày tháng và nắm khóa Cổng Xuất; Con người (Pháp chế / SA / Giám đốc) giữ quyền phê duyệt cuối cùng.</strong></p>
+<p>Nguyên tắc phân tách trách nhiệm của AegisBid OS: <strong>AI hiểu ngôn ngữ, trích cấu trúc và dự thảo; Python tất định kiểm chứng toán học, ngày tháng và nắm khóa Cổng Xuất; Con người (Pháp chế / SA / Giám đốc) giữ quyền phê duyệt cuối cùng.</strong></p>
 
-<!-- ==================== PAGE 8: SECTION 4.2 PART 1 (AI PIPELINE SVG + 3-AGENT SPEC) ==================== -->
+<!-- ==================== PAGE 8: SECTION 4.2 PART 1 ==================== -->
 <div class="page-break"></div>
-<h2 class="sub-title" style="margin-top:0;">4.2. Thiết kế Kỹ thuật AI Chuyên sâu: Pipeline End-to-End &amp; Hội đồng 3 Tác nhân Phản biện (15đ)</h2>
+<h2 class="sub-title" style="margin-top:0;">4.2. Pipeline Xử lý Toàn trình &amp; Hội đồng 3 Tác nhân Phản biện</h2>
 
 <div class="svg-wrap">
   {svg_pipe}
@@ -725,7 +718,7 @@ Diff [v1.1]: AlignTree(v1.0,v1.1) -&gt; Delta(KT-11,NL-03)
   </tbody>
 </table>
 
-<h2 class="sub-title">4.3. Kế hoạch Đánh giá Chất lượng AI &amp; Thử nghiệm Đối chứng Đổi chéo 10 Hồ sơ Ẩn danh (5đ)</h2>
+<h2 class="sub-title">4.3. Phương pháp Đo kiểm Chất lượng AI &amp; Thử nghiệm Đổi chéo 10 Hồ sơ Ẩn danh</h2>
 <p>Ở Vòng 1, toàn bộ KPI dưới đây là <strong>mục tiêu kiểm chứng thực nghiệm cho MVP Vòng 2</strong> (chưa đo trên API thực). Để đánh giá khách quan ở Vòng 2, đội thiết kế <strong>Phép thử đối chứng đổi chéo mù trên 10 bộ E-HSMT CNTT thật đã ẩn thông tin nhạy cảm</strong> (gồm ca đủ, thiếu và sát mốc 36 tháng <span class="mono">07/08/09-01-2024</span>, trong đó có ít nhất 5 bộ chứa phụ lục scan dày 150+ trang). Chuyên gia nghiệp vụ lập đáp án chuẩn trước; chia đổi chéo 2 nhóm <strong>5+5</strong> giữa đọc thủ công và dùng AegisBid OS (tránh hiệu ứng nhớ đáp án) để đo 4 chỉ số cốt lõi: <em>thời gian trung vị tới quyết định, số điều kiện bắt buộc bỏ sót, tỷ lệ cảnh báo nhầm (FPR) và tỷ lệ trích dẫn mở đúng trang nguồn</em> — công bố kết quả đủ 10/10 ca và <strong>không suy diễn sớm thành tỷ lệ thắng thầu</strong>:</p>
 
 <table>
@@ -780,9 +773,9 @@ Diff [v1.1]: AlignTree(v1.0,v1.1) -&gt; Delta(KT-11,NL-03)
 
 <!-- ==================== PAGE 11: SECTION 5.1 PART 1 (USER FLOW SVG + FIRST 4 FOCUS UX SCREENS) ==================== -->
 <div class="page-break"></div>
-<h1 class="sec-title">Phần 5. Thiết kế UX, Kiến trúc Giải pháp &amp; Phạm vi MVP Vòng 2 <span class="pts-pill">15 / 100 điểm</span></h1>
+<h1 class="sec-title">5. Trải nghiệm Sản phẩm, Kiến trúc Hệ thống &amp; Lộ trình MVP</h1>
 
-<h2 class="sub-title">5.1. Thiết kế Chức năng, Luồng Focus UX 6 Màn hình &amp; Minh họa Prototype Thực tế (5đ)</h2>
+<h2 class="sub-title">5.1. Luồng Focus UX 6 Màn hình &amp; Minh họa Prototype Hoạt động</h2>
 <p>Đội thi đã xây dựng hoàn chỉnh <strong>Interactive Web Prototype v3.1 (Focus UX)</strong> đạt chuẩn WCAG 2.1 AA, đóng gói font <span class="mono">Inter Vietnamese</span> cục bộ, tách hoàn toàn trạng thái theo mã gói (<span class="mono">Đồng Nai 48,5 tỷ ∥ Cần Thơ 22,0 tỷ</span>) và vượt qua kiểm thử tự động <strong>19/19 E2E · 32/32 cổng xuất · 0px tràn ngang trên 9 độ rộng (320px–1440px)</strong>:</p>
 
 <div class="svg-wrap">
@@ -827,7 +820,7 @@ Diff [v1.1]: AlignTree(v1.0,v1.1) -&gt; Delta(KT-11,NL-03)
   </div>
 </div>
 
-<h2 class="sub-title">5.2. Kiến trúc Hệ thống 5 Tầng Có Chủ quyền Kép &amp; Hàng đợi Xử lý Bất đồng bộ (5đ)</h2>
+<h2 class="sub-title">5.2. Kiến trúc 5 Tầng Có Chủ quyền Kép &amp; Hàng đợi Bất đồng bộ</h2>
 <div class="svg-wrap">
   {svg_arch}
   <div class="svg-cap"><strong>Hình 5.8:</strong> Kiến trúc 5 tầng của AegisBid OS nằm trọn trong ranh giới Private VPC (<em>Zero Public LLM Egress</em>) — tách luồng API đồng bộ khỏi <strong>Async OCR/Audit Worker Queue</strong> để xử lý mượt các lô E-HSMT 186 trang mà không timeout, vận hành linh hoạt trên <strong>VNPT Cloud ATTT Cấp 3</strong> hoặc <strong>AWS Private VPC (G-AsiaPacific)</strong>.</div>
@@ -880,7 +873,7 @@ Diff [v1.1]: AlignTree(v1.0,v1.1) -&gt; Delta(KT-11,NL-03)
   </tbody>
 </table>
 
-<h2 class="sub-title">5.3. Kế hoạch &amp; Phạm vi MVP Vòng 2 (Sprint 4 Ngày: 29/12/2026 – 02/01/2027) (5đ)</h2>
+<h2 class="sub-title">5.3. Phạm vi MVP &amp; Kế hoạch Triển khai 4 Ngày (29/12/2026 – 02/01/2027)</h2>
 <p>Để đảm bảo bàn giao sản phẩm MVP <strong>chạy thật End-to-End 100%</strong> trong 4 ngày vắt qua Tết Dương lịch, toàn bộ vỏ giao diện Focus UX đã hoàn thiện và kiểm thử ở Vòng 1; phạm vi tích hợp được phân tầng chặt <strong><span class="tag-p0">P0</span> (Bắt buộc live 100%: SmartReader + SmartBot+ + Deterministic Engine + 3-Agent + Batch Triage)</strong> và <strong><span class="tag-p1">P1</span> (Tích hợp tăng cường có fallback an toàn: SmartVoice, VNPT eKYC, SmartUX SDK)</strong> với phân công rõ từng thành viên đội <strong>Hustler</strong>:</p>
 
 <table>
@@ -928,9 +921,9 @@ Diff [v1.1]: AlignTree(v1.0,v1.1) -&gt; Delta(KT-11,NL-03)
 <!-- ==================== PAGE 14: SECTION 6 (DATA, NĐ 356/2025, OSS 0-AGPL, RISK & REFS) ==================== -->
 <div class="page-break"></div>
 <div class="compact">
-<h1 class="sec-title">Phần 6. Tính Khả thi Dữ liệu, Quản trị Rủi ro &amp; Tuân thủ <span class="pts-pill">10 / 100 điểm</span></h1>
+<h1 class="sec-title">6. Quản trị Dữ liệu, Tuân thủ Pháp lý &amp; Kiểm soát Rủi ro</h1>
 
-<h2 class="sub-title">6.1. Nguồn Dữ liệu Hợp pháp, Vòng đời Bảo vệ NĐ 356/2025 &amp; Danh mục Open-Source (5đ)</h2>
+<h2 class="sub-title">6.1. Nguồn Dữ liệu Hợp pháp, Vòng đời Bảo vệ NĐ 356/2025 &amp; Mã nguồn mở</h2>
 <table>
   <thead>
     <tr>
@@ -963,7 +956,7 @@ Diff [v1.1]: AlignTree(v1.0,v1.1) -&gt; Delta(KT-11,NL-03)
   </tbody>
 </table>
 
-<h2 class="sub-title">6.2. Quản trị Rủi ro, An toàn Thông tin &amp; Tuân thủ Pháp lý (5đ)</h2>
+<h2 class="sub-title">6.2. Quản trị Rủi ro Trọng yếu, Bảo mật &amp; Tuân thủ</h2>
 <p>Đội thi quản trị chặt 7 Rủi ro Trọng yếu (Sheet <span class="mono">5_Risk_Compliance_Register</span>), giảm điểm rủi ro trung bình từ <strong>17,1/25 xuống 2,9/25 (giảm 83,3%)</strong>:</p>
 <table>
   <thead>

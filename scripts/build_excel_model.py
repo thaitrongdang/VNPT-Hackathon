@@ -437,7 +437,7 @@ def build_sheet3_competitive(wb):
     ws.cell(r_pass, 2).border = BORDER_CELL
     ws.cell(r_pass, 3).border = BORDER_CELL
 
-    style_section(ws, 22, 7, "KIỂM CHỨNG ĐỘ NHẠY CHỐNG CHERRY-PICKING: CHỈ SO SÁNH 9 TÍNH NĂNG LÕI THUẦN ĐẤU THẦU (DÒNG 1–9, LOẠI TRỪ P1)")
+    style_section(ws, 22, 7, "PHÂN TÍCH ĐỘ NHẠY: CHỈ SO SÁNH 9 NĂNG LỰC LÕI THUẦN ĐẤU THẦU (DÒNG 1–9, LOẠI TRỪ TIỆN ÍCH BỔ TRỢ P1)")
     ws.cell(23, 2, "Tổng điểm trên riêng 9 tính năng lõi thuần Đấu thầu (Dòng 1–9)")
     for c_i in range(3, 8):
         col = get_column_letter(c_i)
@@ -467,7 +467,7 @@ def build_sheet4_eval(wb):
     style_banner(
         ws, 7,
         "KHUNG ĐÁNH GIÁ CHẤT LƯỢNG AI & KẾ HOẠCH THỬ NGHIỆM ĐỐI CHỨNG 10 HỒ SƠ ẨN DANH",
-        "Đáp ứng Tiêu chí 4.3 (Vòng 1): Mục tiêu kiểm chứng thực nghiệm ở Vòng 2 (chưa đo trên dữ liệu thật ở Prototype Vòng 1)"
+        "Mục tiêu kiểm chứng thực nghiệm ở giai đoạn MVP Vòng 2 (chưa đo trên API thực ở Prototype Vòng 1)"
     )
     style_table_header(ws, 4, ["Phân hệ AI", "Chỉ số đo lường (Metric)", "Baseline (Đọc tay / LLM thường)", "Mục tiêu MVP V2", "Mục tiêu Production", "Thiết kế Tập Kiểm thử", "Phương pháp Đánh giá Đối chứng"])
 
@@ -497,7 +497,7 @@ def build_sheet5_risk(wb):
     style_banner(
         ws, 8,
         "MA TRẬN QUẢN TRỊ RỦI RO & TUÂN THỦ PHÁP LÝ (RISK & COMPLIANCE REGISTER)",
-        "Đáp ứng Tiêu chí 6.2 (Vòng 1) & 3.4 (Vòng 2): Luật 22/2023/QH15, NĐ 214/2025, TT 79/2025/TT-BTC, Luật 91/2025/QH15 & NĐ 356/2025/NĐ-CP (hiệu lực 01/01/2026)"
+        "Khung tham chiếu pháp lý 2026: Luật 22/2023/QH15, NĐ 214/2025, TT 79/2025/TT-BTC, Luật 91/2025/QH15 & NĐ 356/2025/NĐ-CP (hiệu lực 01/01/2026)"
     )
     style_table_header(ws, 4, ["Mã", "Nhóm Rủi ro", "Mô tả Rủi ro Trọng yếu", "Xác suất (1–5)", "Tác động (1–5)", "Điểm Rủi ro Gốc", "Biện pháp Kiểm soát & Phòng ngừa", "Điểm Rủi ro Còn lại"])
 

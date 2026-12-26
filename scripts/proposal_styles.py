@@ -182,20 +182,7 @@ h1.sec-title {
   border-bottom: 2px solid #0052cc;
   padding-bottom: 4px;
   margin: 0 0 8px 0;
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
   page-break-after: avoid;
-}
-.pts-pill {
-  font-size: 8.1pt;
-  font-weight: 700;
-  background: #e8f1ff;
-  color: #0052cc;
-  padding: 2px 8px;
-  border-radius: 4px;
-  border: 1px solid #bfdbfe;
-  white-space: nowrap;
 }
 h2.sub-title {
   font-size: 10pt;
@@ -546,11 +533,13 @@ def architecture_svg(lang: str = "vi") -> str:
         l3 = "TẦNG 3 · LÕI ĐIỀU PHỐI LAI & HÀNG ĐỢI BẤT ĐỒNG BỘ (FastAPI Sync Gateway + Async OCR/Audit Worker Queue)"
         l3_a = "Async Job Queue & Ingestion\n(Celery/Redis ↔ AWS SQS+DLQ)\n• Tách PDF text vs scan 186 trang\n• Không timeout HTTP khi tải lô\n• Lưu tọa độ crop [page, bbox]"
         l3_b = "Deterministic & 3-Agent Core\n(Python 100% + SmartBot+ RAG)\n• NL-03 36th & giá · Webform↔PDF\n• Bảo lãnh (<50Tr mẫu) & liên danh\n• Phụ lục Diff & 2-GO KTS Graph"
-        l3_c = "Citation Lock & Hard Gate\n(Chống bịa <1% · Không tin LLM)\n• Verifier 3 bước [Source#Page]\n• Tệp ngoài -> Chờ OCR duyệt\n• Boolean Gate độc lập điểm số"
+        l3_c = "Citation Lock & Hard Gate\n(Khóa trích dẫn <1% sai lệch)\n• Verifier 3 bước [Source#Page]\n• Tệp ngoài -> Chờ OCR duyệt\n• Boolean Gate độc lập điểm số"
         l4 = "TẦNG 4 · HỆ SINH THÁI 5 TÀI NGUYÊN VNPT AI CỐT LÕI (P0: SmartReader, SmartBot+ | P1: SmartVoice, eKYC, SmartUX)"
         l5 = "TẦNG 5 · HẠ TẦNG CÓ CHỦ QUYỀN KÉP — ZERO PUBLIC LLM EGRESS (Cô lập theo tenant_id & tender_id)"
         l5_a = "VNPT Cloud Private Region (VKE · Managed PG/pgvector)\nISO 27001/27017 · ATTT Cấp 3 · Object Storage AES-256 · BYOK HSM"
         l5_b = "AWS Private VPC – G-AsiaPacific (EKS/Fargate · RDS pgvector)\nAWS Well-Architected · S3 SSE-KMS · AWS KMS BYOK · PrivateLink"
+        l5_a_foot = "Phù hợp khối Cơ quan Nhà nước · Viễn thông · BFSI nội địa"
+        l5_b_foot = "Sẵn sàng đồng bán cùng hệ sinh thái AWS của G-AsiaPacific"
     else:
         l1 = "LAYER 1 · ROLE-ADAPTIVE FOCUS UX PRESENTATION (VNPT SmartUX SDK · Web App 320px–1440px)"
         l1_boxes = [
@@ -562,11 +551,13 @@ def architecture_svg(lang: str = "vi") -> str:
         l3 = "LAYER 3 · HYBRID NEURO-SYMBOLIC ORCHESTRATION & ASYNC QUEUE (FastAPI Sync Gateway + Async OCR/Audit Workers)"
         l3_a = "Async Job Queue & Ingestion\n(Celery/Redis ↔ AWS SQS+DLQ)\n• Text vs scan split (186 pages)\n• Zero HTTP timeout on batches\n• Preserves crop [page, bbox]"
         l3_b = "Deterministic & 3-Agent Core\n(Python 100% + SmartBot+ RAG)\n• NL-03 36m+val · Webform↔PDF\n• Bid bond (<50M) & JV format\n• Addendum Diff & 2-GO Staff"
-        l3_c = "Citation Lock & Hard Gate\n(Zero-Hallucination <1%)\n• 3-step verifier [Source#Page]\n• Ext. file -> Pending OCR\n• Boolean Gate ≠ review score"
+        l3_c = "Citation Lock & Hard Gate\n(Grounded Claims <1% err)\n• 3-step verifier [Source#Page]\n• Ext. file -> Pending OCR\n• Boolean Gate ≠ review score"
         l4 = "LAYER 4 · 5 CORE VNPT AI SERVICES (P0 Mandatory: SmartReader, SmartBot+ | P1 Enhanced: SmartVoice, eKYC, SmartUX)"
         l5 = "LAYER 5 · DUAL-SOVEREIGN INFRASTRUCTURE — ZERO PUBLIC LLM EGRESS (Row-Level Isolation by tenant_id & tender_id)"
         l5_a = "VNPT Cloud Private Region (VKE · Managed PG/pgvector)\nISO 27001/27017 · Level-3 InfoSec · S3-Compat AES-256 · BYOK HSM"
         l5_b = "AWS Private VPC – G-AsiaPacific (EKS/Fargate · RDS pgvector)\nAWS Well-Architected · S3 SSE-KMS · AWS KMS BYOK · PrivateLink"
+        l5_a_foot = "Domestic Public Sector · Telco · BFSI Sovereignty"
+        l5_b_foot = "G-AsiaPacific AWS Premier Partner Co-Sell Ready"
 
     def arrow_down(x, y1, y2, color="#0052cc"):
         return f'<line x1="{x}" y1="{y1}" x2="{x}" y2="{y2-4}" stroke="{color}" stroke-width="1.5"/><polygon points="{x-4},{y2-5} {x},{y2} {x+4},{y2-5}" fill="{color}"/>'
@@ -650,9 +641,9 @@ def architecture_svg(lang: str = "vi") -> str:
   <text x="20" y="342" font-size="8.2" font-weight="800" fill="#0d7a6f">{l5}</text>
   <rect x="20" y="350" width="352" height="62" rx="5" fill="#ffffff" stroke="#0d7a6f" stroke-width="1.1"/>
   {_multiline(30, 367, l5_a, 7.8, "#0a2540", step=14)}
-  <text x="30" y="401" font-size="7.2" fill="#0d7a6f" font-weight="700">✓ Domestic Public Sector · Telco · BFSI Sovereignty</text>
+  <text x="30" y="401" font-size="7.2" fill="#0d7a6f" font-weight="700">{l5_a_foot}</text>
   <rect x="388" y="350" width="352" height="62" rx="5" fill="#ffffff" stroke="#0052cc" stroke-width="1.1"/>
   {_multiline(398, 367, l5_b, 7.8, "#0052cc", step=14)}
-  <text x="398" y="401" font-size="7.2" fill="#0052cc" font-weight="700">✓ G-AsiaPacific AWS Premier Partner Co-Sell Ready</text>
+  <text x="398" y="401" font-size="7.2" fill="#0052cc" font-weight="700">{l5_b_foot}</text>
 </svg>
 """

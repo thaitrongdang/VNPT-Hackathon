@@ -1,4 +1,4 @@
-"""Builds the complete v4.0 English Round 1 Proposal HTML for AegisBid OS (14 balanced A4 pages, 1-to-1 mirrored to VN edition & all 17 sub-criteria)."""
+"""Builds the v4.0 English Round 1 Proposal HTML for AegisBid OS (14 balanced A4 pages, mirrored 1-to-1 to VN edition)."""
 from proposal_styles import (
     PROPOSAL_CSS,
     ai_pipeline_svg,
@@ -55,7 +55,7 @@ def build_en_html() -> str:
       </div>
       <div class="cover-kpi">
         <div class="cover-kpi-val">72% – 89%</div>
-        <div class="cover-kpi-lbl">Differentiation even on 9 pure core features (&gt;30%)</div>
+        <div class="cover-kpi-lbl">Lead across 9 pure core bidding capabilities</div>
       </div>
       <div class="cover-kpi">
         <div class="cover-kpi-val">5 VNPT AI</div>
@@ -68,9 +68,9 @@ def build_en_html() -> str:
     </div>
 
     <div class="cover-badges">
-      <span class="cover-badge">✓ Focus UX Prototype: 19/19 E2E · 32/32 Export Gate · 9 Viewports (320–1440px)</span>
-      <span class="cover-badge">✓ 2026 Bidding Law: Law 22/2023 · Decree 214/2025 · Circular 79/2025/TT-BTC</span>
-      <span class="cover-badge">✓ Personal Data Protection: Law 91/2025/QH15 &amp; Decree 356/2025/ND-CP</span>
+      <span class="cover-badge">Focus UX Prototype: 19/19 E2E · 32/32 Export Gate · 9 Viewports (320–1440px)</span>
+      <span class="cover-badge">Bidding Framework: Law 22/2023 · Decree 214/2025 · Circular 79/2025/TT-BTC</span>
+      <span class="cover-badge">Personal Data Protection: Law 91/2025/QH15 &amp; Decree 356/2025/ND-CP</span>
     </div>
   </div>
 
@@ -88,16 +88,16 @@ def build_en_html() -> str:
   </div>
 </section>
 
-<!-- ==================== PAGE 2: EXECUTIVE SUMMARY & RUBRIC MAP ==================== -->
-<h1 class="sec-title">Executive Summary &amp; 17-Criterion Scoring Navigation Map <span class="pts-pill">100 / 100 pts</span></h1>
+<!-- ==================== PAGE 2: EXECUTIVE SUMMARY & STRUCTURE ==================== -->
+<h1 class="sec-title">Executive Summary &amp; Proposal Overview</h1>
 
 <div class="callout teal">
-  <strong>Solution Thesis:</strong> <strong>AegisBid OS</strong> is a Sovereign Bidding Operating System uniting a <strong>Hybrid Neuro-Symbolic Architecture (Python Deterministic Rule Engine + Multi-Agent LLM)</strong> with <strong>5 VNPT AI services</strong> across the full lifecycle: <strong>Batch Opportunity Triage &amp; Multi-GO 2-Architect Resolution</strong>, E-HSMT shredding, <strong>Addendum Impact Tracking (v1.0 → v1.1)</strong>, neutral restrictive-clause review under <em>Law 22/2023/QH15 (Art. 44), Decree 214/2025/ND-CP &amp; Circular 79/2025/TT-BTC (eff. Aug 4, 2025)</em>, <em>Citation-Locked Drafting</em>, and an <strong>Adversarial 3-Agent Simulator</strong> enforcing a Hard Pass/Fail Export Gate decoupled from illustrative review scoring. <em>(Scientific transparency: Round 1 Prototype executes automatically verified simulated fixtures without live API calls yet; all AI KPIs are empirical Round 2 targets.)</em>
+  <strong>Executive Overview:</strong> <strong>AegisBid OS</strong> is a Sovereign Bidding Operating System uniting a <strong>Hybrid Neuro-Symbolic Architecture (Python Deterministic Rule Engine + Multi-Agent LLM)</strong> across <strong>5 VNPT AI services</strong> to streamline end-to-end E-HSDT delivery: <strong>Batch Opportunity Triage &amp; Multi-GO 2-Architect Resolution</strong>, E-HSMT shredding, <strong>Addendum Impact Tracking (v1.0 → v1.1)</strong>, neutral restrictive-clause review under <em>Law 22/2023/QH15 (Art. 44), Decree 214/2025/ND-CP &amp; Circular 79/2025/TT-BTC (eff. Aug 4, 2025)</em>, <em>Citation-Locked Drafting</em>, and an <strong>Adversarial 3-Agent Simulator</strong> enforcing a Hard Pass/Fail Export Gate decoupled from illustrative review scoring. <em>(Round 1 scope note: The working prototype executes automatically tested simulated fixtures without live API calls yet; AI KPIs are empirical Round 2 targets.)</em>
 </div>
 
 <p>Rather than building another generic PDF-chat wrapper that risks fabricating technical specs or leaking confidential bid pricing offshore, AegisBid OS launches with the highest-pain beachhead segment—<strong>Vietnamese ICT, System Integration (SI), Cloud, and Digital Transformation firms</strong> (facing 100–300 page mixed scanned RFPs and acute Solutions Architect bottlenecks)—before scaling across all <strong>220,360 registered contractors</strong> on Vietnam's National E-Procurement System (<span class="mono">muasamcong.mpi.gov.vn</span>).</p>
 
-<h2 class="sub-title">Automated Engineering Verification of Round 1 Prototype (Committed in Git Repo)</h2>
+<h2 class="sub-title">Round 1 Prototype Test Coverage (Committed in Git Repository)</h2>
 <div class="stat-grid">
   <div class="stat-card teal">
     <div class="stat-val">19 / 19 PASS</div>
@@ -117,65 +117,58 @@ def build_en_html() -> str:
   </div>
 </div>
 
-<h2 class="sub-title">1-to-1 Alignment with Round 1 Evaluation Criteria (6 Categories / 17 Sub-Criteria)</h2>
+<h2 class="sub-title">Document Structure &amp; Companion Evidence</h2>
 <table>
   <thead>
     <tr>
-      <th style="width:17%;">Rubric Section</th>
-      <th style="width:7%;" class="td-center">Weight</th>
-      <th style="width:46%;">Technical &amp; Business Depth Delivered in Proposal v4.0</th>
-      <th style="width:30%;">Pages &amp; Companion Sheets</th>
+      <th style="width:22%;">Section</th>
+      <th style="width:50%;">Core Analysis &amp; Supporting Evidence</th>
+      <th style="width:28%;">Pages &amp; Companion Files</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><strong>Section 1.</strong> Relevance</td>
-      <td class="td-center"><strong>20 pts</strong></td>
-      <td>1.1 Topic 06 &amp; Sovereign AI · 1.2 Beachhead ICP &amp; 3 Personas · 1.3 Official 2024–2025 e-GP stats + <strong>52.0h → 20.8h Time-Motion Breakdown</strong>.</td>
+      <td><strong>Section 1.</strong> Context &amp; Problem</td>
+      <td>Why domestic tendering requires Sovereign AI · ICT/SI beachhead &amp; 3 personas · Official 2024–2025 e-GP stats + <strong>52.0h → 20.8h Time-Motion Breakdown</strong>.</td>
       <td>Pages 3–4 · Sheet <span class="mono">1_TAM_SAM_SOM</span>.</td>
     </tr>
     <tr>
       <td><strong>Section 2.</strong> Value &amp; Market</td>
-      <td class="td-center"><strong>15 pts</strong></td>
-      <td>2.1 Before/After · 2.2 TAM (5,288.6B) – SAM (1,027.4B, 18% funnel proof) – Y3 SOM (56.51B) · 2.3 <strong>0% double-counting</strong> + 2,496h SVG Chart.</td>
+      <td>Before/After workflow · TAM (5,288.6B) – SAM (1,027.4B, 18% funnel) – Y3 SOM (56.51B) · <strong>0% double-counting</strong> capacity model + 2,496h Chart.</td>
       <td>Page 5 · Sheets <span class="mono">1</span> &amp; <span class="mono">2_Customer_ROI</span>.</td>
     </tr>
     <tr>
-      <td><strong>Section 3.</strong> Innovation &amp; GTM</td>
-      <td class="td-center"><strong>15 pts</strong></td>
-      <td>3.1 4 rivals (0/0.5/1 rubric) · 3.2 Proven <strong>72.2%–88.9%</strong> on 9 pure core features · 3.3 68.4%–81.1% GM, LTV:CAC &amp; VNPT/G-AsiaPacific Co-sell.</td>
+      <td><strong>Section 3.</strong> Competition &amp; GTM</td>
+      <td>Comparison across 4 rival categories · <strong>72.2%–88.9%</strong> lead on 9 core features · 68.4%–81.1% GM, LTV:CAC &amp; VNPT / G-AsiaPacific Co-sell.</td>
       <td>Pages 6–7 · Sheet <span class="mono">3_Competitive_Matrix</span>.</td>
     </tr>
     <tr>
-      <td><strong>Section 4.</strong> AI Methodology</td>
-      <td class="td-center"><strong>25 pts</strong></td>
-      <td>4.1 Hybrid Neuro-Symbolic · 4.2 <strong>AI Pipeline SVG + 3-Agent I/O Spec + 3-Step Citation Lock + 4 Deterministic Rules + Addendum Diff + 5 VNPT AI + 6 Failure Modes</strong> · 4.3 10-tender blind cross-over eval.</td>
+      <td><strong>Section 4.</strong> AI Engineering</td>
+      <td>Hybrid Neuro-Symbolic design · <strong>5-Stage Pipeline, 3-Agent I/O Spec, 3-Step Citation Lock, 4 Deterministic Rules, Addendum Diff, 5 VNPT AI &amp; 6 Failure Modes</strong> · 10-tender study.</td>
       <td>Pages 7–10 · Sheet <span class="mono">4_AI_Eval_Metrics_KPI</span>.</td>
     </tr>
     <tr>
-      <td><strong>Section 5.</strong> Architecture &amp; MVP</td>
-      <td class="td-center"><strong>15 pts</strong></td>
-      <td>5.1 <strong>6-Screen User Flow SVG + All 7 Focus UX screenshots</strong> · 5.2 <strong>5-Layer Architecture (Async Queue) + VNPT Cloud ↔ AWS VPC Blueprint</strong> · 5.3 4-Day P0/P1 Sprint (Dang–Khoa–Vu) &amp; Not Doing.</td>
+      <td><strong>Section 5.</strong> UX, Cloud &amp; MVP</td>
+      <td><strong>6-Screen Focus UX Journey + All 7 live screenshots</strong> · <strong>5-Layer Architecture (Async Queue) &amp; VNPT Cloud ↔ AWS VPC Blueprint</strong> · 4-Day Sprint &amp; Not Doing.</td>
       <td>Pages 11–13 · Web Prototype &amp; 12-slide Deck.</td>
     </tr>
     <tr>
-      <td><strong>Section 6.</strong> Feasibility &amp; Risk</td>
-      <td class="td-center"><strong>10 pts</strong></td>
-      <td>6.1 Legal public e-GP data + <strong>Decree 356/2025 Lifecycle</strong> · 6.2 <strong>0-AGPL OSS License Inventory</strong> + 7-Risk Register (cut <strong>17.1 → 2.9 / -83.3%</strong>).</td>
+      <td><strong>Section 6.</strong> Data, Law &amp; Risk</td>
+      <td>Public e-GP data rights · <strong>Decree 356/2025 Lifecycle</strong> · <strong>0-AGPL OSS Inventory</strong> · 7-Risk Register (severity cut <strong>17.1 → 2.9 / -83.3%</strong>).</td>
       <td>Page 14 · Sheet <span class="mono">5_Risk_Compliance</span>.</td>
     </tr>
   </tbody>
 </table>
 
-<!-- ==================== PAGE 3: SECTION 1 (1.1, 1.2, 1.3 START) ==================== -->
+<!-- ==================== PAGE 3: SECTION 1 ==================== -->
 <div class="page-break"></div>
-<h1 class="sec-title">Section 1. Relevance &amp; Evidence-Backed Problem Validation <span class="pts-pill">20 / 100 pts</span></h1>
+<h1 class="sec-title">1. Market Context &amp; The Enterprise Bidding Bottleneck</h1>
 
-<h2 class="sub-title">1.1. Strategic Alignment with Topic 06 &amp; "Sovereign Intelligence, NOW!" (5 pts)</h2>
-<p>Topic 06 establishes a demanding dual mandate: <em>(i) enable enterprises to access significantly more bidding opportunities</em> while <em>(ii) increasing win rates without proportionate headcount growth</em>, asking what AI breakthroughs can transform the end-to-end tendering workflow.</p>
-<p>AegisBid OS answers both imperatives while embodying <strong>Sovereign Intelligence</strong> at its core: bid pricing schedules, audited financials, client contracts, and personnel records are existential trade secrets. Vietnamese enterprises (especially in ICT, infrastructure, telecom, and BFSI) cannot upload confidential bid packets to offshore public LLM clouds. Deploying natively on <strong>VNPT AI + VNPT Cloud (Level-3 InfoSec)</strong> or <strong>AWS Private VPC (G-AsiaPacific Well-Architected)</strong> is not a nice-to-have feature—it is the prerequisite for real enterprise adoption.</p>
+<h2 class="sub-title">1.1. Why Vietnamese Enterprise Tendering Demands Sovereign AI</h2>
+<p>Vietnamese contractors face an acute operational squeeze: winning growth requires pursuing more bids while raising compliance quality to avoid disqualifications, yet hiring proportionate numbers of Bid Managers and Solutions Architects is cost-prohibitive.</p>
+<p>At the same time, bid pricing schedules, audited financials, client contracts, and personnel records are strictly confidential trade secrets. Enterprises across ICT, infrastructure, telecom, and BFSI cannot upload tender packets to offshore public LLM clouds. Deploying natively on <strong>VNPT AI + VNPT Cloud (Level-3 InfoSec)</strong> or <strong>AWS Private VPC (G-AsiaPacific Well-Architected)</strong> is therefore not an optional security add-on—it is the prerequisite for real production adoption.</p>
 
-<h2 class="sub-title">1.2. Target Audience Definition (Beachhead ICP &amp; 3 Core Personas) (5 pts)</h2>
+<h2 class="sub-title">1.2. Initial Beachhead (ICP) &amp; Three Core User Personas</h2>
 <ul>
   <li><strong>Beachhead ICP (Phase 1):</strong> <strong>Vietnamese ICT, System Integration (SI), Cloud, and Digital Transformation firms</strong> (mid-market to enterprise) bidding on B2G/B2B contracts worth 2B–100B+ VND. These tenders exhibit the highest technical complexity (100–300 page mixed scanned RFPs with ISO 27001, Level-3 InfoSec, SLA, and hardware/cloud matrices), acute Solutions Architect scarcity, and strong willingness to pay.</li>
   <li><strong>Expansion Path (Phase 2–3):</strong> Medical Equipment, Construction, Engineering Consultancy, and Commercial Supply SMEs across Vietnam's <strong>220,360 registered e-GP contractors</strong>.</li>
@@ -208,7 +201,7 @@ def build_en_html() -> str:
   </tbody>
 </table>
 
-<h2 class="sub-title">1.3. Problem Analysis &amp; Validation via Official 2024–2025 Statistics (10 pts)</h2>
+<h2 class="sub-title">1.3. Vietnam e-GP Reality (2024–2025) &amp; Market Evidence</h2>
 <div class="stat-grid">
   <div class="stat-card">
     <div class="stat-val">99.99%</div>
@@ -301,9 +294,9 @@ def build_en_html() -> str:
 <!-- ==================== PAGE 5: SECTION 2 (VALUE, TAM-SAM-SOM, CAPACITY 0% DOUBLE-COUNT) ==================== -->
 <div class="page-break"></div>
 <div class="compact compact-p5">
-<h1 class="sec-title">Section 2. Value Proposition &amp; Practical Market Potential <span class="pts-pill">15 / 100 pts</span></h1>
+<h1 class="sec-title">2. Value Proposition, Market Sizing &amp; Economic Impact</h1>
 
-<h2 class="sub-title">2.1. Core Value Proposition: End-to-End Transformation (5 pts)</h2>
+<h2 class="sub-title">2.1. End-to-End Bidding Transformation (Before vs. After AegisBid OS)</h2>
 <table>
   <thead>
     <tr>
@@ -336,7 +329,7 @@ def build_en_html() -> str:
   </tbody>
 </table>
 
-<h2 class="sub-title">2.2. Practical Market Sizing — Bottom-Up TAM · SAM · SOM (5 pts)</h2>
+<h2 class="sub-title">2.2. Target Market Sizing — Bottom-Up TAM · SAM · SOM</h2>
 <p>Formula-driven bottom-up sizing in Sheet <span class="mono">1_TAM_SAM_SOM</span> (<span class="mono">04_AegisBid_OS_Market_ROI_Eval_Model.xlsx</span>, FX: 25,400 VND/USD). <strong>Explicit 18% SAM Funnel Justification:</strong> From <strong>75,500 digital tech enterprises</strong> (MIC mid-2025), excluding ~60% micro/pure offshore outsourcing/B2C-only firms yields <strong>~30,200 domestic B2B/B2G ICT/SI/hardware firms</strong>; filtering the 45% bidding regularly on e-GP (≥ 2 bids/mo) yields exactly <strong>13,590 SAM firms (18.0%)</strong>:</p>
 <table>
   <thead>
@@ -373,7 +366,7 @@ def build_en_html() -> str:
   </tbody>
 </table>
 
-<h2 class="sub-title">2.3. Capacity Proof &amp; Modeled Financial Impact (0% Double-Counting) (5 pts)</h2>
+<h2 class="sub-title">2.3. Capacity Model &amp; Projected Economic Impact (0% Double-Counting)</h2>
 <p>Modeled for <strong>1 mid-sized ICT/SI firm</strong> on the Pro Plan (<strong>72M VND/yr</strong>, dynamically linked from Sheet 1 → Sheet 2). Hours reinvested to prepare 24–48 additional bids are <strong>subtracted first</strong>; strictly <strong>Net Spare Capacity</strong> is monetized (0% double-counting):</p>
 
 <div class="svg-wrap">
@@ -433,11 +426,11 @@ def build_en_html() -> str:
 
 <!-- ==================== PAGE 6: SECTION 3.1 & 3.2 (COMPETITIVE >= 30%) ==================== -->
 <div class="page-break"></div>
-<h1 class="sec-title">Section 3. Innovation, Competitive Edge &amp; Go-to-Market <span class="pts-pill">15 / 100 pts</span></h1>
+<h1 class="sec-title">3. Competitive Edge, Differentiation &amp; Go-to-Market Strategy</h1>
 
-<h2 class="sub-title">3.1 &amp; 3.2. Competitive Landscape &amp; Proof of ≥ 30% Core Differentiation (10 pts)</h2>
-<p>The bidding software landscape is sharply split: <strong>DauThau.info</strong> dominates <em>top-of-funnel tender alerts &amp; historical data</em> in Vietnam (14–21M VND/module/year) yet lacks scanned E-HSMT shredding, drafting, or pre-submission audit. Global platforms <strong>AutogenAI</strong> and <strong>Sweetspot</strong> target UK/US frameworks (SAM.gov) at opaque Enterprise USD tiers, lack <strong>Vietnam Bidding Law 22/2023 &amp; Circular 79/2025/TT-BTC</strong> rules, and cannot deploy sovereignly in Vietnam. Meanwhile, <strong>generic ChatGPT/Copilot</strong> exposes pricing secrets and hallucinates specifications.</p>
-<p class="foot-note"><strong>Transparent Scoring Rubric (public documentation as of Dec 2026 · no independent paid competitor audit):</strong> <span class="mono">1.0</span> = Native specialized capability · <span class="mono">0.5</span> = Partial/manual support · <span class="mono">0.0</span> = Unsupported. The <em>Status</em> column distinguishes simulated Round 1 Prototype (<span class="mono">Proto</span>) from live API integration in Round 2 (<span class="mono">MVP V2</span>).</p>
+<h2 class="sub-title">3.1. Competitive Landscape &amp; Market Gaps in Vietnam</h2>
+<p>The bidding software landscape is sharply split: <strong>DauThau.info</strong> dominates <em>top-of-funnel tender alerts &amp; historical data</em> in Vietnam (14–21M VND/module/year) yet lacks scanned E-HSMT shredding, drafting, or pre-submission audit. Global platforms <strong>AutogenAI</strong> and <strong>Sweetspot</strong> target UK/US frameworks (SAM.gov) at opaque Enterprise USD tiers, lack <strong>Vietnam Bidding Law 22/2023 &amp; Circular 79/2025/TT-BTC</strong> rules, and cannot deploy sovereignly in Vietnam. Meanwhile, <strong>generic ChatGPT/Copilot</strong> exposes pricing secrets and fabricates unverified specifications.</p>
+<p class="foot-note"><strong>Evaluation basis (public documentation as of Dec 2026 · no independent paid competitor audit):</strong> <span class="mono">1.0</span> = Native specialized capability · <span class="mono">0.5</span> = Partial/manual support · <span class="mono">0.0</span> = Unsupported. The <em>Status</em> column distinguishes simulated Round 1 Prototype (<span class="mono">Proto</span>) from live API integration in Round 2 (<span class="mono">MVP V2</span>).</p>
 
 <table>
   <thead>
@@ -456,7 +449,7 @@ def build_en_html() -> str:
     <tr><td>2. Restrictive-clause review (Law 22/2023 Art. 44 &amp; Circular 79/2025)</td><td class="td-center mono">Proto+V2</td><td class="td-center ok">1.0</td><td class="td-center mid">0.5</td><td class="td-center no">0.0</td><td class="td-center no">0.0</td><td class="td-center no">0.0</td></tr>
     <tr><td>3. Clarification Letter draft &amp; Addendum Impact Tracker (v1.0→v1.1)</td><td class="td-center mono">Proto+V2</td><td class="td-center ok">1.0</td><td class="td-center no">0.0</td><td class="td-center no">0.0</td><td class="td-center no">0.0</td><td class="td-center mid">0.5</td></tr>
     <tr><td>4. Batch Opportunity Triage &amp; Multi-GO 2-Architect Resolution</td><td class="td-center mono">Proto+V2</td><td class="td-center ok">1.0</td><td class="td-center mid">0.5</td><td class="td-center mid">0.5</td><td class="td-center ok">1.0</td><td class="td-center no">0.0</td></tr>
-    <tr><td>5. Citation-Locked E-HSDT &amp; Tech Compliance Drafting (Zero-Hallucination)</td><td class="td-center mono">Proto+V2</td><td class="td-center ok">1.0</td><td class="td-center no">0.0</td><td class="td-center ok">1.0</td><td class="td-center mid">0.5</td><td class="td-center no">0.0</td></tr>
+    <tr><td>5. Citation-Locked E-HSDT &amp; Tech Compliance Drafting (Source-Verified)</td><td class="td-center mono">Proto+V2</td><td class="td-center ok">1.0</td><td class="td-center no">0.0</td><td class="td-center ok">1.0</td><td class="td-center mid">0.5</td><td class="td-center no">0.0</td></tr>
     <tr><td>6. Adversarial 3-Agent Mock Board + Hard Pass/Fail JSON Export Gate</td><td class="td-center mono">Proto+V2</td><td class="td-center ok">1.0</td><td class="td-center no">0.0</td><td class="td-center mid">0.5</td><td class="td-center no">0.0</td><td class="td-center no">0.0</td></tr>
     <tr><td>7. Deterministic Engine (Webform↔PDF, 36-mo cutoff &amp; NL-03 min value)</td><td class="td-center mono">Proto+V2</td><td class="td-center ok">1.0</td><td class="td-center no">0.0</td><td class="td-center no">0.0</td><td class="td-center mid">0.5</td><td class="td-center no">0.0</td></tr>
     <tr><td>8. Cross-Bid Key Personnel Conflict Graph (anti-double-booking)</td><td class="td-center mono">Proto+V2</td><td class="td-center ok">1.0</td><td class="td-center no">0.0</td><td class="td-center no">0.0</td><td class="td-center no">0.0</td><td class="td-center no">0.0</td></tr>
@@ -473,12 +466,12 @@ def build_en_html() -> str:
       <td class="td-center"><strong>1.5 (+87.5%)</strong></td>
     </tr>
     <tr class="ok">
-      <td colspan="2"><strong>ANTI-CHERRY-PICKING CHECK (9 PURE CORE FEATURES 1–9 ONLY)</strong></td>
+      <td colspan="2"><strong>SUBTOTAL: 9 CORE BIDDING CAPABILITIES ONLY (ROWS 1–9)</strong></td>
       <td class="td-center"><strong>9.0 (Base)</strong></td>
-      <td class="td-center"><strong>+77.8% PASS</strong></td>
-      <td class="td-center"><strong>+72.2% PASS</strong></td>
-      <td class="td-center"><strong>+72.2% PASS</strong></td>
-      <td class="td-center"><strong>+88.9% PASS</strong></td>
+      <td class="td-center"><strong>+77.8%</strong></td>
+      <td class="td-center"><strong>+72.2%</strong></td>
+      <td class="td-center"><strong>+72.2%</strong></td>
+      <td class="td-center"><strong>+88.9%</strong></td>
     </tr>
   </tbody>
 </table>
@@ -489,7 +482,7 @@ def build_en_html() -> str:
 
 <!-- ==================== PAGE 7: SECTION 3.3 (GTM & SAAS P&L) + SECTION 4.1 ==================== -->
 <div class="page-break"></div>
-<h2 class="sub-title" style="margin-top:0;">3.3. Value Capture Model, SaaS Unit Economics &amp; Co-Sell Go-to-Market (5 pts)</h2>
+<h2 class="sub-title" style="margin-top:0;">3.2. Revenue Model, SaaS Unit Economics &amp; Co-Sell Go-to-Market</h2>
 <ul>
   <li><strong>B2B SaaS + Sovereign Enterprise Pricing:</strong> 3 transparent tiers — <strong>Starter Sovereign (3M VND/mo)</strong>, <strong>Pro Bid Team (6M VND/mo)</strong>, and <strong>Enterprise VPC (15M VND/mo)</strong> — yielding a Blended ARPA of <strong>6.3M VND/mo (75.6M VND/yr)</strong>, plus Private VPC/ERP integration fees for enterprise groups.</li>
   <li><strong>Volume-Sensitive Gross Margin (Excel Sheet 2):</strong> Estimated variable COGS is <strong>~189,400 VND per 186-page tender</strong> <em>(SmartReader 70k + SmartBot+ 54k + SmartVoice 20.4k + eKYC 20k + Cloud 25k; modeled estimates pending live billing)</em> → on the 6M VND/mo Pro tier, modeled gross margin spans <strong>81.06%</strong> (6 bids/mo), <strong>74.75%</strong> (8 bids/mo), and <strong>68.43%</strong> (10 bids/mo — heavy load).</li>
@@ -527,25 +520,25 @@ def build_en_html() -> str:
   </tbody>
 </table>
 
-<h1 class="sec-title" style="margin-top:10px;">Section 4. AI Methodology, Technical Design &amp; Evaluation <span class="pts-pill">25 / 100 pts</span></h1>
+<h1 class="sec-title" style="margin-top:10px;">4. AI Engineering: Hybrid Neuro-Symbolic Design &amp; Evaluation</h1>
 
-<h2 class="sub-title">4.1. Rationale for AI &amp; "Hybrid Neuro-Symbolic" Engineering Philosophy (5 pts)</h2>
-<p>Every Vietnamese E-HSMT combines <strong>two fundamentally opposite data regimes</strong> where neither pure rule-based software nor pure LLMs succeed alone:</p>
+<h2 class="sub-title">4.1. Why Hybrid Neuro-Symbolic Architecture (VNPT AI + Deterministic Rules)?</h2>
+<p>Every Vietnamese E-HSMT mixes <strong>two distinct workload types</strong> where neither classical scripts nor standalone LLMs perform reliably alone:</p>
 <div class="algo-grid">
   <div class="algo-box">
     <h3>(A) Unstructured Multimodal Inputs → Delegated to VNPT AI</h3>
-    Hundreds of dense Vietnamese statutory pages, noisy scanned technical appendices, non-standard contract acceptance minutes, 3-region spoken strategy meetings, and external partner IDs. <strong>Classical rules fail completely</strong> → requires multimodal AI (OCR, Legal/Vault RAG, Speech, eKYC, SmartUX).
+    Hundreds of dense Vietnamese statutory pages, noisy scanned technical appendices, non-standard contract acceptance minutes, 3-region spoken strategy meetings, and external partner IDs. <strong>Rule-based parsers break down on unstructured layouts</strong> → requires multimodal AI (OCR, Legal/Vault RAG, Speech, eKYC, SmartUX).
   </div>
   <div class="algo-box">
     <h3>(B) Strict Arithmetic, Calendar &amp; Graph Constraints → Deterministic Python</h3>
     Exact 36-month lookbacks (<span class="mono">08/01/2024</span> vs <span class="mono">07/01/2024</span>), minimum contract thresholds (<span class="mono">≥ 24.25B</span>), Webform↔PDF price parity (15M VND gap), 150-day bond validity, and cross-bid staff interval overlaps. <strong>Pure LLMs hallucinate arithmetic</strong> → isolated 100% in Deterministic Python (zero tokens, 100% verifiable).
   </div>
 </div>
-<p>Our non-negotiable engineering principle: <strong>VNPT AI reads, extracts, and drafts; Deterministic Python verifies math, dates, and holds the Export Gate key; Humans (Legal / SA / Sponsor) retain final sign-off accountability.</strong></p>
+<p>Clear division of responsibility in AegisBid OS: <strong>VNPT AI reads, extracts, and drafts; Deterministic Python verifies math, dates, and holds the Export Gate key; Humans (Legal / SA / Sponsor) retain final sign-off accountability.</strong></p>
 
-<!-- ==================== PAGE 8: SECTION 4.2 PART 1 (AI PIPELINE SVG + 3-AGENT SPEC) ==================== -->
+<!-- ==================== PAGE 8: SECTION 4.2 PART 1 ==================== -->
 <div class="page-break"></div>
-<h2 class="sub-title" style="margin-top:0;">4.2. Deep AI Technical Design: End-to-End Pipeline &amp; Adversarial 3-Agent Spec (15 pts)</h2>
+<h2 class="sub-title" style="margin-top:0;">4.2. End-to-End AI Pipeline &amp; Adversarial 3-Agent Architecture</h2>
 
 <div class="svg-wrap">
   {svg_pipe}
@@ -725,7 +718,7 @@ Diff [v1.1]: AlignTree(v1.0,v1.1) -&gt; Delta(KT-11,NL-03)
   </tbody>
 </table>
 
-<h2 class="sub-title">4.3. AI Evaluation Plan &amp; 10-Tender Anonymized Blind Cross-Over Protocol (5 pts)</h2>
+<h2 class="sub-title">4.3. AI Quality Evaluation &amp; 10-Tender Anonymized Blind Cross-Over Protocol</h2>
 <p>In Round 1, all metrics below represent <strong>target empirical benchmarks for Round 2 MVP validation</strong> (not yet measured on live APIs). To prevent biased evaluation in Round 2, we designed a <strong>10-tender anonymized blind cross-over study</strong> using real public ICT E-HSMTs (covering complete, deficient, and boundary-date cases around <span class="mono">07/08/09-01-2024</span>, including ≥ 5 scan-heavy tenders with 150+ scanned pages). Domain experts pre-label ground truth; reviewers split <strong>5+5 cross-over</strong> across manual vs. AegisBid OS review (eliminating recall bias) to measure four primary KPIs—<em>median time-to-decision, missed mandatory criteria, false-positive rate (FPR), and exact source-page citation accuracy</em>—publishing all 10/10 cases transparently <strong>without prematurely extrapolating win rates</strong>:</p>
 
 <table>
@@ -780,9 +773,9 @@ Diff [v1.1]: AlignTree(v1.0,v1.1) -&gt; Delta(KT-11,NL-03)
 
 <!-- ==================== PAGE 11: SECTION 5.1 PART 1 (USER FLOW SVG + FIRST 4 FOCUS UX SCREENS) ==================== -->
 <div class="page-break"></div>
-<h1 class="sec-title">Section 5. UX Design, Architecture &amp; Round 2 MVP Scope <span class="pts-pill">15 / 100 pts</span></h1>
+<h1 class="sec-title">5. Product UX, System Architecture &amp; Round 2 MVP Plan</h1>
 
-<h2 class="sub-title">5.1. Core Functional Design, 6-Screen Focus UX Journey &amp; Live Prototype Evidence (5 pts)</h2>
+<h2 class="sub-title">5.1. 6-Screen Focus UX Journey &amp; Live Prototype Walkthrough</h2>
 <p>Our team has built a WCAG 2.1 AA-compliant <strong>Interactive Web Prototype v3.1 (Focus UX)</strong> bundling local <span class="mono">Inter Vietnamese</span> typography, isolating per-tender state (<span class="mono">Dong Nai 48.5B ∥ Can Tho 22.0B</span>), and passing automated verification: <strong>19/19 E2E · 32/32 Export Gate · 0px horizontal overflow across 9 viewports (320px–1440px)</strong>:</p>
 
 <div class="svg-wrap">
@@ -827,7 +820,7 @@ Diff [v1.1]: AlignTree(v1.0,v1.1) -&gt; Delta(KT-11,NL-03)
   </div>
 </div>
 
-<h2 class="sub-title">5.2. 5-Layer Dual-Sovereign Architecture &amp; Asynchronous OCR Pipeline (5 pts)</h2>
+<h2 class="sub-title">5.2. 5-Layer Dual-Sovereign Architecture &amp; Asynchronous OCR Pipeline</h2>
 <div class="svg-wrap">
   {svg_arch}
   <div class="svg-cap"><strong>Figure 5.8:</strong> 5-Layer AegisBid OS Architecture confined within a Private VPC boundary (<em>Zero Public LLM Egress</em>)—decoupling synchronous REST traffic from the <strong>Async OCR/Audit Worker Queue</strong> so 186-page batches never timeout HTTP, deployable identically on <strong>VNPT Cloud Level-3 InfoSec</strong> or <strong>AWS Private VPC (G-AsiaPacific)</strong>.</div>
@@ -880,7 +873,7 @@ Diff [v1.1]: AlignTree(v1.0,v1.1) -&gt; Delta(KT-11,NL-03)
   </tbody>
 </table>
 
-<h2 class="sub-title">5.3. Round 2 MVP Scope &amp; 4-Day Sprint Plan (Dec 29, 2026 – Jan 2, 2027) (5 pts)</h2>
+<h2 class="sub-title">5.3. Round 2 MVP Scope &amp; 4-Day Implementation Plan (Dec 29, 2026 – Jan 2, 2027)</h2>
 <p>To guarantee a <strong>100% live End-to-End MVP</strong> within the 4-day holiday sprint, our Focus UX frontend is already built and verified in Round 1; API integration is strictly stratified into <strong><span class="tag-p0">P0</span> (Mandatory 100% live: SmartReader + SmartBot+ + Deterministic Engine + 3-Agent + Batch Triage)</strong> and <strong><span class="tag-p1">P1</span> (Enhanced with safe fallback: SmartVoice, VNPT eKYC, SmartUX SDK)</strong> with clear ownership across all 3 <strong>Team Hustler</strong> members:</p>
 
 <table>
@@ -928,9 +921,9 @@ Diff [v1.1]: AlignTree(v1.0,v1.1) -&gt; Delta(KT-11,NL-03)
 <!-- ==================== PAGE 14: SECTION 6 (DATA, DECREE 356/2025, 0-AGPL OSS, RISK & REFS) ==================== -->
 <div class="page-break"></div>
 <div class="compact">
-<h1 class="sec-title">Section 6. Data Feasibility, Risk Governance &amp; Compliance <span class="pts-pill">10 / 100 pts</span></h1>
+<h1 class="sec-title">6. Data Governance, Statutory Compliance &amp; Risk Controls</h1>
 
-<h2 class="sub-title">6.1. Legal Data Sources, Decree 356/2025 Lifecycle &amp; Commercial-Safe Open Source (5 pts)</h2>
+<h2 class="sub-title">6.1. Data Sources, Decree 356/2025 Lifecycle &amp; Commercial-Safe Open Source</h2>
 <table>
   <thead>
     <tr>
@@ -963,7 +956,7 @@ Diff [v1.1]: AlignTree(v1.0,v1.1) -&gt; Delta(KT-11,NL-03)
   </tbody>
 </table>
 
-<h2 class="sub-title">6.2. Risk Governance, Security &amp; Statutory Compliance Matrix (5 pts)</h2>
+<h2 class="sub-title">6.2. Material Risk Register, Security &amp; Statutory Compliance</h2>
 <p>Seven material risks are actively governed (Sheet <span class="mono">5_Risk_Compliance_Register</span>), cutting mean risk severity from <strong>17.1/25 down to 2.9/25 (83.3% risk reduction)</strong>:</p>
 <table>
   <thead>
