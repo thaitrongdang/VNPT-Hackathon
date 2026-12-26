@@ -83,7 +83,7 @@ def build_vn_html() -> str:
     <div>
       <strong>Đội thi:</strong> {TEAM_NAME}<br/>
       <strong>Thành viên:</strong> {TEAM_MEMBERS}<br/>
-      <strong>Phụ lục đi kèm:</strong> Proposal EN · Pitch Deck (12 slide) · Excel Model (.xlsx) · 12/2026
+      <strong>Phụ lục đi kèm:</strong> Proposal EN · Pitch Deck (14 slide) · Excel Model (.xlsx) · 12/2026
     </div>
   </div>
 </section>
@@ -150,7 +150,7 @@ def build_vn_html() -> str:
     <tr>
       <td><strong>Phần 5.</strong> Sản phẩm, Kiến trúc &amp; MVP</td>
       <td><strong>Luồng Focus UX 6 màn hình + 7 ảnh Prototype thực tế</strong> · <strong>Kiến trúc 5 tầng (Async Queue) &amp; Hạ tầng Chủ quyền Kép VNPT Cloud ↔ AWS VPC</strong> · Kế hoạch 4 ngày &amp; Not Doing.</td>
-      <td>Trang 11–13 · Web Prototype &amp; Deck 12 slide.</td>
+      <td>Trang 11–13 · Web Prototype &amp; Deck 14 slide.</td>
     </tr>
     <tr>
       <td><strong>Phần 6.</strong> Dữ liệu, Pháp lý &amp; Rủi ro</td>
