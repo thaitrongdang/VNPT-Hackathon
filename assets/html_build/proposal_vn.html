@@ -14,19 +14,20 @@
     content: "AegisBid OS v4.0 · VNPT AI Hackathon 2026 (Track 1 · Topic 06)";
     font-family: "Be Vietnam Pro", "Segoe UI", Arial, sans-serif;
     font-size: 7.4pt;
-    color: #64748b;
+    color: #565966;
   }
   @bottom-left {
     content: "Team Hustler · Sovereign Intelligence, NOW! — Dual-Sovereign VNPT Cloud & AWS Private VPC";
     font-family: "Be Vietnam Pro", "Segoe UI", Arial, sans-serif;
     font-size: 7.4pt;
-    color: #64748b;
+    color: #565966;
   }
   @bottom-right {
     content: counter(page) " / " counter(pages);
     font-family: "JetBrains Mono", Consolas, monospace;
     font-size: 7.4pt;
-    color: #475569;
+    color: #405bff;
+    font-weight: 700;
   }
 }
 @page :first {
@@ -41,7 +42,7 @@ html, body {
   margin: 0;
   padding: 0;
   font-family: "Be Vietnam Pro", "Segoe UI", Arial, sans-serif;
-  color: #0f172a;
+  color: #15161d;
   font-size: 8.7pt;
   line-height: 1.46;
   -webkit-print-color-adjust: exact;
@@ -51,11 +52,11 @@ html, body {
 .page-break { page-break-before: always; break-before: page; }
 .no-break { page-break-inside: avoid; break-inside: avoid; }
 
-/* Cover Page */
+/* Cover Page — Unified Obsidian #0E0E0E + Electric Indigo #405BFF + Brand Logo & Mesh */
 .cover {
   width: 210mm;
   height: 297mm;
-  background: linear-gradient(155deg, #07192e 0%, #0a2540 55%, #003b99 100%);
+  background: #0e0e0e;
   color: #ffffff;
   padding: 24mm 20mm 18mm 20mm;
   display: flex;
@@ -65,105 +66,120 @@ html, body {
   overflow: hidden;
   page-break-after: always;
 }
-.cover::after {
-  content: "";
+.cover-mesh {
   position: absolute;
-  right: -35mm;
-  top: -35mm;
+  right: -24mm;
+  top: 6mm;
   width: 155mm;
-  height: 155mm;
-  border-radius: 50%;
-  border: 24mm solid rgba(56, 189, 248, 0.08);
+  height: 112mm;
+  opacity: 0.48;
+  z-index: 1;
+  pointer-events: none;
 }
-.cover-top { position: relative; z-index: 2; }
+.cover-mesh svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.cover-logo-hero {
+  position: absolute;
+  right: 18mm;
+  top: 26mm;
+  width: 44mm;
+  height: 42mm;
+  z-index: 2;
+}
+.cover-logo-hero svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.cover-top { position: relative; z-index: 3; }
 .cover-eyebrow {
   display: inline-block;
-  padding: 5px 12px;
-  border-radius: 4px;
-  background: rgba(13, 148, 136, 0.25);
-  border: 1px solid rgba(94, 234, 212, 0.45);
-  color: #99f6e4;
-  font-size: 8.4pt;
+  color: #8595ff;
+  font-size: 8.6pt;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
-  margin-bottom: 13mm;
+  margin-bottom: 10mm;
 }
 .cover-title {
-  font-size: 32pt;
+  font-size: 36pt;
   font-weight: 800;
-  letter-spacing: -0.025em;
-  line-height: 1.12;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
   margin: 0 0 6mm 0;
   color: #ffffff;
+  max-width: 122mm;
 }
 .cover-subtitle {
   font-size: 13.5pt;
   font-weight: 500;
-  color: #bae6fd;
-  line-height: 1.45;
-  max-width: 162mm;
+  color: #e4e6f5;
+  line-height: 1.44;
+  max-width: 125mm;
   margin: 0 0 9mm 0;
 }
 .cover-tagline {
-  border-left: 3px solid #38bdf8;
+  border-left: 2.5px solid #405bff;
   padding-left: 12px;
-  font-size: 10.2pt;
-  color: #e2e8f0;
-  max-width: 162mm;
+  font-size: 10pt;
+  color: #adadb8;
+  max-width: 165mm;
+  line-height: 1.55;
 }
+.cover-tagline strong { color: #ffffff; }
 .cover-kpis {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
-  margin-top: 11mm;
+  gap: 12px;
+  margin-top: 15mm;
+  padding-top: 7mm;
+  border-top: 1px solid rgba(133, 149, 255, 0.24);
   position: relative;
-  z-index: 2;
+  z-index: 3;
 }
 .cover-kpi {
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 6px;
-  padding: 10px 10px;
+  padding: 2px 0;
 }
 .cover-kpi-val {
-  font-size: 13.8pt;
+  font-size: 16.5pt;
   font-weight: 800;
-  color: #38bdf8;
+  color: #8595ff;
   line-height: 1.15;
+  letter-spacing: -0.02em;
 }
 .cover-kpi-lbl {
-  font-size: 7.4pt;
-  color: #cbd5e1;
-  margin-top: 4px;
+  font-size: 7.6pt;
+  color: #adadb8;
+  margin-top: 5px;
+  line-height: 1.38;
 }
 .cover-badges {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 8mm;
+  gap: 14px;
+  margin-top: 11mm;
   position: relative;
-  z-index: 2;
+  z-index: 3;
 }
 .cover-badge {
   font-size: 7.5pt;
   font-weight: 600;
-  padding: 4px 9px;
-  border-radius: 4px;
-  background: rgba(15, 23, 42, 0.45);
-  border: 1px solid rgba(148, 163, 184, 0.35);
-  color: #e2e8f0;
+  color: #d6d8e8;
+  padding: 0;
 }
 .cover-meta {
   position: relative;
-  z-index: 2;
-  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  z-index: 3;
+  border-top: 1px solid #2a2a32;
   padding-top: 7mm;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 6mm;
-  font-size: 8.6pt;
-  color: #cbd5e1;
+  font-size: 8.5pt;
+  color: #adadb8;
 }
 .cover-meta strong { color: #ffffff; }
 
@@ -171,16 +187,17 @@ html, body {
 h1.sec-title {
   font-size: 13.2pt;
   font-weight: 800;
-  color: #0a2540;
-  border-bottom: 2px solid #0052cc;
+  color: #15161d;
+  border-bottom: 2px solid #405bff;
   padding-bottom: 4px;
   margin: 0 0 8px 0;
+  letter-spacing: -0.02em;
   page-break-after: avoid;
 }
 h2.sub-title {
   font-size: 10pt;
   font-weight: 700;
-  color: #0052cc;
+  color: #405bff;
   margin: 9px 0 4px 0;
   page-break-after: avoid;
 }
@@ -190,34 +207,34 @@ li { margin-bottom: 3px; }
 
 /* Callout & Cards */
 .callout {
-  background: #f0f7ff;
-  border-left: 3.5px solid #0052cc;
+  background: #f4f5fa;
+  border-left: 3px solid #405bff;
   padding: 7px 10px;
-  border-radius: 0 5px 5px 0;
+  border-radius: 0 4px 4px 0;
   margin: 6px 0 8px 0;
   font-size: 8.4pt;
   page-break-inside: avoid;
 }
-.callout.teal { background: #f0fdfa; border-left-color: #0d7a6f; }
+.callout.teal { background: #f3f5ff; border-left-color: #405bff; }
 .callout.warn { background: #fffbeb; border-left-color: #d97706; }
 
 .stat-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 7px;
+  gap: 8px;
   margin: 6px 0 8px 0;
   page-break-inside: avoid;
 }
 .stat-card {
-  border: 1px solid #cbd5e1;
-  border-top: 3px solid #0052cc;
-  border-radius: 5px;
-  padding: 6px 8px;
-  background: #f8fafc;
+  border-top: 2px solid #405bff;
+  border-bottom: 1px solid #dedfe7;
+  padding: 6px 6px 6px 0;
+  background: transparent;
 }
-.stat-card.teal { border-top-color: #0d7a6f; background: #f0fdfa; }
-.stat-val { font-size: 12pt; font-weight: 800; color: #0a2540; line-height: 1.15; }
-.stat-lbl { font-size: 7.2pt; color: #475569; margin-top: 2px; line-height: 1.3; }
+.stat-card.teal { border-top-color: #405bff; background: transparent; }
+.stat-val { font-size: 12pt; font-weight: 800; color: #15161d; line-height: 1.15; letter-spacing: -0.02em; }
+.stat-card.teal .stat-val { color: #405bff; }
+.stat-lbl { font-size: 7.2pt; color: #565966; margin-top: 2px; line-height: 1.3; }
 
 .algo-grid {
   display: grid;
@@ -227,10 +244,10 @@ li { margin-bottom: 3px; }
   page-break-inside: avoid;
 }
 .algo-box {
-  border: 1px solid #cbd5e1;
-  border-radius: 6px;
+  border: 1px solid #dedfe7;
+  border-radius: 5px;
   padding: 7px 9px;
-  background: #f8fafc;
+  background: #fafafd;
   font-size: 8pt;
   line-height: 1.4;
 }
@@ -238,23 +255,24 @@ li { margin-bottom: 3px; }
   margin: 0 0 4px 0;
   font-size: 8.6pt;
   font-weight: 800;
-  color: #0a2540;
-  border-bottom: 1px solid #e2e8f0;
+  color: #15161d;
+  border-bottom: 1px solid #dedfe7;
   padding-bottom: 3px;
 }
 .code-pill {
   font-family: "JetBrains Mono", Consolas, monospace;
   font-size: 6.4pt;
-  background: #0f172a;
-  color: #e2e8f0;
+  background: #0e0e0e;
+  color: #e4e6f5;
   padding: 5px 7px;
   border-radius: 4px;
+  border-left: 2.5px solid #405bff;
   margin: 4px 0;
   line-height: 1.38;
   white-space: pre-wrap;
 }
 
-/* Tables */
+/* Tables — Editorial Hairline Rules */
 table {
   width: 100%;
   border-collapse: collapse;
@@ -263,26 +281,29 @@ table {
   line-height: 1.36;
 }
 th {
-  background: #0a2540;
+  background: #15161d;
   color: #ffffff;
   font-weight: 700;
   text-align: left;
   padding: 5px 6px;
-  border: 1px solid #0a2540;
+  border: 1px solid #15161d;
 }
 td {
   padding: 4.5px 6px;
-  border: 1px solid #cbd5e1;
+  border-top: 1px solid #dedfe7;
+  border-bottom: 1px solid #dedfe7;
+  border-left: 1px solid #eef0f6;
+  border-right: 1px solid #eef0f6;
   vertical-align: top;
 }
-tbody tr:nth-child(even) { background: #f8fafc; }
+tbody tr:nth-child(even) { background: #fafafd; }
 .td-center { text-align: center; }
 .td-right { text-align: right; font-variant-numeric: tabular-nums; }
-.ok { color: #047857; font-weight: 700; background: #ecfdf5 !important; }
+.ok { color: #059669; font-weight: 700; background: #ecfdf5 !important; }
 .mid { color: #b45309; font-weight: 700; background: #fffbeb !important; }
 .no { color: #b91c1c; font-weight: 600; background: #fef2f2 !important; }
-.tag-p0 { display:inline-block; background:#0052cc; color:#fff; font-weight:700; font-size:7pt; padding:1px 5px; border-radius:3px; }
-.tag-p1 { display:inline-block; background:#0d7a6f; color:#fff; font-weight:700; font-size:7pt; padding:1px 5px; border-radius:3px; }
+.tag-p0 { display:inline-block; background:#405bff; color:#fff; font-weight:700; font-size:7pt; padding:1px 5px; border-radius:3px; }
+.tag-p1 { display:inline-block; background:#15161d; color:#8595ff; font-weight:700; font-size:7pt; padding:1px 5px; border-radius:3px; }
 
 .compact table { font-size: 7.5pt; line-height: 1.31; margin: 4px 0 6px 0; }
 .compact th { padding: 4px 5px; }
@@ -315,8 +336,8 @@ tbody tr:nth-child(even) { background: #f8fafc; }
   margin: 5px 0 7px 0;
 }
 .figure {
-  border: 1px solid #cbd5e1;
-  border-radius: 6px;
+  border: 1px solid #dedfe7;
+  border-radius: 5px;
   overflow: hidden;
   background: #ffffff;
   page-break-inside: avoid;
@@ -325,18 +346,18 @@ tbody tr:nth-child(even) { background: #f8fafc; }
   display: block;
   width: 100%;
   height: auto;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid #dedfe7;
 }
 .figure-cap {
   padding: 4.5px 7px;
   font-size: 7.4pt;
-  color: #334155;
-  background: #f8fafc;
+  color: #565966;
+  background: #fafafd;
   line-height: 1.34;
 }
 .svg-wrap {
-  border: 1px solid #cbd5e1;
-  border-radius: 6px;
+  border: 1px solid #dedfe7;
+  border-radius: 5px;
   padding: 6px 7px;
   background: #ffffff;
   margin: 5px 0 7px 0;
@@ -344,18 +365,78 @@ tbody tr:nth-child(even) { background: #f8fafc; }
 }
 .svg-cap {
   font-size: 7.4pt;
-  color: #475569;
+  color: #565966;
   margin-top: 3px;
   line-height: 1.34;
 }
 .mono { font-family: "JetBrains Mono", Consolas, monospace; font-size: 7.8pt; }
-.foot-note { font-size: 7.4pt; color: #475569; line-height: 1.35; margin: 3px 0 5px 0; }
+.foot-note { font-size: 7.4pt; color: #565966; line-height: 1.35; margin: 3px 0 5px 0; }
 </style>
 </head>
 <body>
 
 <!-- ==================== PAGE 1: COVER ==================== -->
 <section class="cover">
+  <div class="cover-mesh"><svg viewBox="0 0 800 420" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" fill="none" stroke-linecap="round" stroke-dasharray=".2 6.4">
+  <defs>
+    <linearGradient id="line">
+      <stop stop-color="#4048c2"/><stop offset=".45" stop-color="#7c8dff"/>
+      <stop offset=".78" stop-color="#7182ff"/><stop offset="1" stop-color="#4858ef"/>
+    </linearGradient>
+  </defs>
+  <g stroke="url(#line)" stroke-width="1.5" opacity=".82">
+    <path d="M0 295C190 305 310 355 469 193S680 -40 800 150"/>
+    <path d="M0 293C189 299 310 353 469 196S680 -32 800 152"/>
+    <path d="M0 291C188 293 310 351 469 199S680 -24 800 154"/>
+    <path d="M0 289C187 287 310 349 469 202S680 -16 800 156"/>
+    <path d="M0 287C186 281 310 348 469 205S680 -8 800 158"/>
+    <path d="M0 285C185 275 310 346 469 208S680 0 800 160"/>
+    <path d="M0 283C184 269 310 344 469 211S680 8 800 162"/>
+    <path d="M0 281C183 263 310 343 469 214S680 16 800 164"/>
+    <path d="M0 279C182 257 310 341 469 217S680 24 800 166"/>
+    <path d="M0 277C181 251 310 339 469 220S680 32 800 168"/>
+    <path d="M0 275C180 245 310 338 469 223S680 40 800 170"/>
+    <path d="M0 273C179 239 310 336 469 226S680 48 800 172"/>
+    <path d="M0 271C178 233 310 334 469 229S680 56 800 174"/>
+    <path d="M0 269C177 227 310 332 469 232S680 64 800 176"/>
+    <path d="M0 267C176 221 310 331 469 235S680 72 800 178"/>
+    <path d="M0 265C175 215 310 329 469 238S680 80 800 180"/>
+    <path d="M0 263C174 209 310 327 469 241S680 88 800 182"/>
+    <path d="M0 261C173 203 310 326 469 244S680 96 800 184"/>
+    <path d="M0 259C172 197 310 324 469 247S680 104 800 186"/>
+    <path d="M0 257C171 191 310 322 469 250S680 112 800 188"/>
+    <path d="M0 255C170 185 310 321 469 253S680 120 800 190"/>
+    <path d="M0 253C169 179 310 319 469 256S680 128 800 192"/>
+    <path d="M0 251C168 173 310 317 469 259S680 136 800 194"/>
+    <path d="M0 249C167 167 310 315 469 262S680 144 800 196"/>
+    <path d="M0 247C166 161 310 314 469 265S680 152 800 198"/>
+    <path d="M0 245C165 155 310 312 469 268S680 160 800 200"/>
+    <path d="M0 243C164 149 310 310 469 271S680 168 800 202"/>
+    <path d="M0 241C163 143 310 309 469 274S680 176 800 204"/>
+    <path d="M0 239C162 137 310 307 469 277S680 184 800 206"/>
+    <path d="M0 237C161 131 310 305 469 280S680 192 800 208"/>
+    <path d="M0 235C160 125 310 304 469 283S680 200 800 210"/>
+    <path d="M0 233C159 119 310 302 469 286S680 208 800 212"/>
+    <path d="M0 231C158 113 310 300 469 289S680 216 800 214"/>
+    <path d="M0 229C157 107 310 298 469 292S680 224 800 216"/>
+    <path d="M0 227C156 101 310 297 469 295S680 232 800 218"/>
+    <path d="M0 225C155 95 310 295 469 298S680 240 800 220"/>
+    <path d="M0 223C154 89 310 293 469 301S680 248 800 222"/>
+    <path d="M0 221C153 83 310 292 469 304S680 256 800 224"/>
+    <path d="M0 219C152 77 310 290 469 307S680 264 800 226"/>
+    <path d="M0 217C151 71 310 288 469 310S680 272 800 228"/>
+    <path d="M0 215C150 65 310 287 469 313S680 280 800 230"/>
+    <path d="M0 213C149 59 310 285 469 316S680 288 800 232"/>
+    <path d="M0 211C148 53 310 283 469 319S680 296 800 234"/>
+    <path d="M0 209C147 47 310 281 469 322S680 304 800 236"/>
+    <path d="M0 207C146 41 310 280 469 325S680 312 800 238"/>
+    <path d="M0 205C145 35 310 278 469 328S680 320 800 240"/>
+    <path d="M0 203C144 29 310 276 469 331S680 328 800 242"/>
+    <path d="M0 201C143 23 310 275 469 334S680 336 800 244"/>
+    <path d="M0 199C142 17 310 273 469 337S680 344 800 246"/>
+  </g>
+</svg></div>
+  <div class="cover-logo-hero"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 38" fill="none"><path d="M1 34 18.5 3H24L11 34Z" fill="#8090ff"/><path d="M17 26 26 6l13 28H29l-3-8Z" fill="#fff"/><path d="M17 26h9l-4-8Z" fill="#566aff"/></svg></div>
   <div class="cover-top">
     <div class="cover-eyebrow">VNPT AI Hackathon 2026 · Sovereign Intelligence, NOW! · Track 1 – The Dreamer</div>
     <h1 class="cover-title">AegisBid OS</h1>
@@ -688,35 +769,35 @@ tbody tr:nth-child(even) { background: #f8fafc; }
 <div class="svg-wrap">
   
 <svg viewBox="0 0 760 124" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Be Vietnam Pro, Segoe UI, Arial, sans-serif">
-  <text x="10" y="13" font-size="8.2" font-weight="800" fill="#0a2540">SO SÁNH QUỸ GIỜ CÔNG HÀNG NĂM (NỀN 2.496 GIỜ · KHÔNG TÍNH TRÙNG GIỜ TÁI ĐẦU TƯ)</text>
+  <text x="10" y="13" font-size="8.2" font-weight="800" fill="#15161d">SO SÁNH QUỸ GIỜ CÔNG HÀNG NĂM (NỀN 2.496 GIỜ · KHÔNG TÍNH TRÙNG GIỜ TÁI ĐẦU TƯ)</text>
   <!-- Legend -->
-  <rect x="10" y="20" width="10" height="8" rx="2" fill="#0052cc"/>
-  <text x="25" y="27" font-size="7.2" fill="#334155">Giờ công thực dùng lập hồ sơ (đã gồm 24–48 gói tăng thêm)</text>
-  <rect x="365" y="20" width="10" height="8" rx="2" fill="#0d9488"/>
-  <text x="380" y="27" font-size="7.2" fill="#0f766e" font-weight="600">Quỹ giờ công suất DƯ THỰC (0% tính trùng — phần duy nhất được quy đổi)</text>
+  <rect x="10" y="20" width="10" height="8" rx="2" fill="#405bff"/>
+  <text x="25" y="27" font-size="7.2" fill="#565966">Giờ công thực dùng lập hồ sơ (đã gồm 24–48 gói tăng thêm)</text>
+  <rect x="365" y="20" width="10" height="8" rx="2" fill="#059669"/>
+  <text x="380" y="27" font-size="7.2" fill="#059669" font-weight="600">Quỹ giờ công suất DƯ THỰC (0% tính trùng — phần duy nhất được quy đổi)</text>
 
   <!-- Row 1: 2496h = 540px -->
-  <text x="10" y="49" font-size="8.0" font-weight="700" fill="#0f172a">Hiện tại (48 gói · 52h/gói)</text>
-  <rect x="195" y="36" width="540" height="19" rx="3.5" fill="#334155"/>
+  <text x="10" y="49" font-size="8.0" font-weight="700" fill="#15161d">Hiện tại (48 gói · 52h/gói)</text>
+  <rect x="195" y="36" width="540" height="19" rx="3.5" fill="#15161d"/>
   <text x="465" y="48.5" text-anchor="middle" font-size="7.6" font-weight="700" fill="#ffffff">2.496,0h sử dụng (100% trần · 0h dư)</text>
 
   <!-- Row 2: 1872h = 405px, 624h = 135px -->
-  <text x="10" y="75" font-size="8.0" font-weight="700" fill="#0f172a">Thận trọng (72 gói · 26h/gói)</text>
-  <rect x="195" y="62" width="405" height="19" rx="3.5" fill="#0052cc"/>
+  <text x="10" y="75" font-size="8.0" font-weight="700" fill="#15161d">Thận trọng (72 gói · 26h/gói)</text>
+  <rect x="195" y="62" width="405" height="19" rx="3.5" fill="#405bff"/>
   <text x="397" y="74.5" text-anchor="middle" font-size="7.6" font-weight="700" fill="#ffffff">1.872,0h làm 72 gói (75%)</text>
-  <rect x="602" y="62" width="133" height="19" rx="3.5" fill="#0d9488"/>
+  <rect x="602" y="62" width="133" height="19" rx="3.5" fill="#059669"/>
   <text x="668" y="74.5" text-anchor="middle" font-size="7.0" font-weight="700" fill="#ffffff">+624,0h dư thực (280,8 Tr)</text>
 
   <!-- Row 3: 1996.8h = 432px, 499.2h = 108px -->
-  <text x="10" y="101" font-size="8.0" font-weight="700" fill="#0f172a">Mục tiêu (96 gói · 20,8h/gói)</text>
-  <rect x="195" y="88" width="432" height="19" rx="3.5" fill="#0052cc"/>
+  <text x="10" y="101" font-size="8.0" font-weight="700" fill="#15161d">Mục tiêu (96 gói · 20,8h/gói)</text>
+  <rect x="195" y="88" width="432" height="19" rx="3.5" fill="#405bff"/>
   <text x="411" y="100.5" text-anchor="middle" font-size="7.6" font-weight="700" fill="#ffffff">1.996,8h làm 96 gói (80%)</text>
-  <rect x="629" y="88" width="106" height="19" rx="3.5" fill="#0d9488"/>
+  <rect x="629" y="88" width="106" height="19" rx="3.5" fill="#059669"/>
   <text x="682" y="100.5" text-anchor="middle" font-size="6.8" font-weight="700" fill="#ffffff">+499,2h dư thực (224,6 Tr)</text>
 
   <!-- Cap dashed guide at 2496h -->
   <line x1="735" y1="33" x2="735" y2="112" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="3 2"/>
-  <text x="733" y="120" text-anchor="end" font-size="6.9" font-weight="700" fill="#b91c1c">Trần 2.496h</text>
+  <text x="733" y="120" text-anchor="end" font-size="6.9" font-weight="700" fill="#dc2626">Trần 2.496h</text>
 </svg>
 
 </div>
@@ -889,27 +970,27 @@ tbody tr:nth-child(even) { background: #f8fafc; }
 <h2 class="sub-title" style="margin-top:0;">4.2. Pipeline Xử lý Toàn trình &amp; Hội đồng 3 Tác nhân Phản biện</h2>
 
 <div class="svg-wrap">
-  <svg viewBox="0 0 748 142" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Be Vietnam Pro, Segoe UI, Arial, sans-serif"><text x="10" y="16" font-size="8.3" font-weight="800" fill="#0a2540">LUỒNG XỬ LÝ AI LAI (HYBRID NEURO-SYMBOLIC PIPELINE) CHO 01 BỘ E-HSMT 186 TRANG</text><rect x="10" y="25" width="136" height="82" rx="5" fill="#e8f1ff" stroke="#0052cc" stroke-width="1.2"/><text x="17" y="39.0" font-size="7.5" font-weight="700" fill="#0052cc">1. Nạp & Phân loại</text>
-<text x="17" y="51.5" font-size="7.5" font-weight="400" fill="#334155">PDF E-HSMT + Phụ lục</text>
-<text x="17" y="64.0" font-size="7.5" font-weight="400" fill="#334155">• Text -> pdfplumber</text>
-<text x="17" y="76.5" font-size="7.5" font-weight="400" fill="#334155">• Scan -> SmartReader</text>
-<text x="17" y="89.0" font-size="7.5" font-weight="400" fill="#334155">• Giữ [page, bbox]</text><line x1="146" y1="66" x2="156" y2="66" stroke="#475569" stroke-width="1.5"/><polygon points="152,62 158,66 152,70" fill="#475569"/><rect x="158" y="25" width="136" height="82" rx="5" fill="#f0fdfa" stroke="#0d7a6f" stroke-width="1.2"/><text x="165" y="39.0" font-size="7.5" font-weight="700" fill="#0d7a6f">2. Hai Kho RAG Cô lập</text>
-<text x="165" y="51.5" font-size="7.5" font-weight="400" fill="#334155">PostgreSQL + pgvector</text>
-<text x="165" y="64.0" font-size="7.5" font-weight="400" fill="#334155">• Legal KB (TT 79/2025)</text>
-<text x="165" y="76.5" font-size="7.5" font-weight="400" fill="#334155">• Sovereign Vault (RLS)</text>
-<text x="165" y="89.0" font-size="7.5" font-weight="400" fill="#334155">• Dense + BM25 + RRF</text><line x1="294" y1="66" x2="304" y2="66" stroke="#475569" stroke-width="1.5"/><polygon points="300,62 306,66 300,70" fill="#475569"/><rect x="306" y="25" width="136" height="82" rx="5" fill="#eef2ff" stroke="#4338ca" stroke-width="1.2"/><text x="313" y="39.0" font-size="7.5" font-weight="700" fill="#4338ca">3. 3-Agent Song song</text>
-<text x="313" y="51.5" font-size="7.5" font-weight="400" fill="#334155">VNPT SmartBot+ & Tool</text>
-<text x="313" y="64.0" font-size="7.5" font-weight="400" fill="#334155">• A1: Pháp lý & Biểu giá</text>
-<text x="313" y="76.5" font-size="7.5" font-weight="400" fill="#334155">• A2: NL-03 & Nhân sự</text>
-<text x="313" y="89.0" font-size="7.5" font-weight="400" fill="#334155">• A3: Kỹ thuật & Diff v1.1</text><line x1="442" y1="66" x2="452" y2="66" stroke="#475569" stroke-width="1.5"/><polygon points="448,62 454,66 448,70" fill="#475569"/><rect x="454" y="25" width="136" height="82" rx="5" fill="#fffbeb" stroke="#d97706" stroke-width="1.2"/><text x="461" y="39.0" font-size="7.5" font-weight="700" fill="#b45309">4. Khóa Nguồn & Rule</text>
-<text x="461" y="51.5" font-size="7.5" font-weight="400" fill="#334155">Deterministic Python</text>
-<text x="461" y="64.0" font-size="7.5" font-weight="400" fill="#334155">• Citation Verifier 3 bước</text>
-<text x="461" y="76.5" font-size="7.5" font-weight="400" fill="#334155">• 4 Quy tắc số/ngày 100%</text>
-<text x="461" y="89.0" font-size="7.5" font-weight="400" fill="#334155">• Tệp ngoài -> Chờ OCR</text><line x1="590" y1="66" x2="600" y2="66" stroke="#475569" stroke-width="1.5"/><polygon points="596,62 602,66 596,70" fill="#475569"/><rect x="602" y="25" width="136" height="82" rx="5" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/><text x="609" y="39.0" font-size="7.5" font-weight="700" fill="#047857">5. Cổng Xuất Cứng</text>
-<text x="609" y="51.5" font-size="7.5" font-weight="400" fill="#334155">Hard Boolean Gate</text>
-<text x="609" y="64.0" font-size="7.5" font-weight="400" fill="#334155">• ∀ Pass/Fail == ĐẠT</text>
-<text x="609" y="76.5" font-size="7.5" font-weight="400" fill="#334155">• Tách rời điểm rà soát</text>
-<text x="609" y="89.0" font-size="7.5" font-weight="400" fill="#334155">• Audit JSON + Công văn</text><rect x="10" y="114" width="728" height="22" rx="4" fill="#0a2540"/><text x="374" y="128" text-anchor="middle" font-size="7.4" font-weight="600" fill="#e2e8f0">Tách hoàn toàn LLM khỏi phép tính: Mọi mốc 36 tháng, giá trị tối thiểu, bảo lãnh, lệch Webform↔PDF & trùng lịch chạy 100% Python tất định (0đ token · 0% ảo giác).</text></svg>
+  <svg viewBox="0 0 748 142" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Be Vietnam Pro, Segoe UI, Arial, sans-serif"><text x="10" y="16" font-size="8.3" font-weight="800" fill="#15161d">LUỒNG XỬ LÝ AI LAI (HYBRID NEURO-SYMBOLIC PIPELINE) CHO 01 BỘ E-HSMT 186 TRANG</text><rect x="10" y="25" width="136" height="82" rx="5" fill="#f3f5ff" stroke="#405bff" stroke-width="1.15"/><text x="17" y="39.0" font-size="7.5" font-weight="700" fill="#405bff">1. Nạp & Phân loại</text>
+<text x="17" y="51.5" font-size="7.5" font-weight="400" fill="#565966">PDF E-HSMT + Phụ lục</text>
+<text x="17" y="64.0" font-size="7.5" font-weight="400" fill="#565966">• Text -> pdfplumber</text>
+<text x="17" y="76.5" font-size="7.5" font-weight="400" fill="#565966">• Scan -> SmartReader</text>
+<text x="17" y="89.0" font-size="7.5" font-weight="400" fill="#565966">• Giữ [page, bbox]</text><line x1="146" y1="66" x2="156" y2="66" stroke="#565966" stroke-width="1.4"/><polygon points="152,62 158,66 152,70" fill="#565966"/><rect x="158" y="25" width="136" height="82" rx="5" fill="#f8f9fc" stroke="#565966" stroke-width="1.15"/><text x="165" y="39.0" font-size="7.5" font-weight="700" fill="#15161d">2. Hai Kho RAG Cô lập</text>
+<text x="165" y="51.5" font-size="7.5" font-weight="400" fill="#565966">PostgreSQL + pgvector</text>
+<text x="165" y="64.0" font-size="7.5" font-weight="400" fill="#565966">• Legal KB (TT 79/2025)</text>
+<text x="165" y="76.5" font-size="7.5" font-weight="400" fill="#565966">• Sovereign Vault (RLS)</text>
+<text x="165" y="89.0" font-size="7.5" font-weight="400" fill="#565966">• Dense + BM25 + RRF</text><line x1="294" y1="66" x2="304" y2="66" stroke="#565966" stroke-width="1.4"/><polygon points="300,62 306,66 300,70" fill="#565966"/><rect x="306" y="25" width="136" height="82" rx="5" fill="#eef1ff" stroke="#405bff" stroke-width="1.15"/><text x="313" y="39.0" font-size="7.5" font-weight="700" fill="#405bff">3. 3-Agent Song song</text>
+<text x="313" y="51.5" font-size="7.5" font-weight="400" fill="#565966">VNPT SmartBot+ & Tool</text>
+<text x="313" y="64.0" font-size="7.5" font-weight="400" fill="#565966">• A1: Pháp lý & Biểu giá</text>
+<text x="313" y="76.5" font-size="7.5" font-weight="400" fill="#565966">• A2: NL-03 & Nhân sự</text>
+<text x="313" y="89.0" font-size="7.5" font-weight="400" fill="#565966">• A3: Kỹ thuật & Diff v1.1</text><line x1="442" y1="66" x2="452" y2="66" stroke="#565966" stroke-width="1.4"/><polygon points="448,62 454,66 448,70" fill="#565966"/><rect x="454" y="25" width="136" height="82" rx="5" fill="#fffbeb" stroke="#d97706" stroke-width="1.15"/><text x="461" y="39.0" font-size="7.5" font-weight="700" fill="#b45309">4. Khóa Nguồn & Rule</text>
+<text x="461" y="51.5" font-size="7.5" font-weight="400" fill="#565966">Deterministic Python</text>
+<text x="461" y="64.0" font-size="7.5" font-weight="400" fill="#565966">• Citation Verifier 3 bước</text>
+<text x="461" y="76.5" font-size="7.5" font-weight="400" fill="#565966">• 4 Quy tắc số/ngày 100%</text>
+<text x="461" y="89.0" font-size="7.5" font-weight="400" fill="#565966">• Tệp ngoài -> Chờ OCR</text><line x1="590" y1="66" x2="600" y2="66" stroke="#565966" stroke-width="1.4"/><polygon points="596,62 602,66 596,70" fill="#565966"/><rect x="602" y="25" width="136" height="82" rx="5" fill="#ecfdf5" stroke="#059669" stroke-width="1.15"/><text x="609" y="39.0" font-size="7.5" font-weight="700" fill="#047857">5. Cổng Xuất Cứng</text>
+<text x="609" y="51.5" font-size="7.5" font-weight="400" fill="#565966">Hard Boolean Gate</text>
+<text x="609" y="64.0" font-size="7.5" font-weight="400" fill="#565966">• ∀ Pass/Fail == ĐẠT</text>
+<text x="609" y="76.5" font-size="7.5" font-weight="400" fill="#565966">• Tách rời điểm rà soát</text>
+<text x="609" y="89.0" font-size="7.5" font-weight="400" fill="#565966">• Audit JSON + Công văn</text><rect x="10" y="114" width="728" height="22" rx="4" fill="#15161d"/><text x="374" y="128" text-anchor="middle" font-size="7.4" font-weight="600" fill="#e4e6f5">Tách hoàn toàn LLM khỏi phép tính: Mọi mốc 36 tháng, giá trị tối thiểu, bảo lãnh, lệch Webform↔PDF & trùng lịch chạy 100% Python tất định (0đ token · 0% ảo giác).</text></svg>
   <div class="svg-cap"><strong>Hình 4.1:</strong> Pipeline AI lai 5 chặng xử lý trọn gói 01 bộ E-HSMT 186 trang — tách biệt hoàn toàn hai kho RAG (<span class="mono">Legal KB</span> có phiên bản hiệu lực vs <span class="mono">Sovereign Vault</span> cô lập theo <span class="mono">tenant_id</span>), chạy song song 3 Agent chuyên biệt và kiểm chứng cưỡng bức qua Middleware Citation Lock + Deterministic Gate.</div>
 </div>
 
@@ -1147,22 +1228,22 @@ Diff [v1.1]: AlignTree(v1.0,v1.1) -&gt; Delta(KT-11,NL-03)
 <p>Đội thi đã xây dựng hoàn chỉnh <strong>Interactive Web Prototype v3.1 (Focus UX)</strong> đạt chuẩn WCAG 2.1 AA, đóng gói font <span class="mono">Inter Vietnamese</span> cục bộ, tách hoàn toàn trạng thái theo mã gói (<span class="mono">Đồng Nai 48,5 tỷ ∥ Cần Thơ 22,0 tỷ</span>) và vượt qua kiểm thử tự động <strong>19/19 E2E · 32/32 cổng xuất · 0px tràn ngang trên 9 độ rộng (320px–1440px)</strong>:</p>
 
 <div class="svg-wrap">
-  <svg viewBox="0 0 748 146" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Be Vietnam Pro, Segoe UI, Arial, sans-serif"><text x="10" y="15" font-size="8.1" font-weight="800" fill="#0a2540">LUỒNG TƯƠNG TÁC 6 MÀN HÌNH FOCUS UX & ĐỒNG BỘ SINGLE SOURCE OF TRUTH (TÁCH STATE THEO MÃ GÓI)</text><rect x="10" y="23" width="136" height="62" rx="5" fill="#e8f1ff" stroke="#0052cc" stroke-width="1.2"/><text x="17" y="36.0" font-size="7.3" font-weight="700" fill="#0052cc">1. Gói thầu (Batch)</text>
-<text x="17" y="47.5" font-size="7.3" font-weight="400" fill="#334155">Xếp hạng 5 gói động</text>
-<text x="17" y="59.0" font-size="7.3" font-weight="400" fill="#334155">Phân công 2 KTS độc lập</text>
-<text x="17" y="70.5" font-size="7.3" font-weight="400" fill="#334155">Lọc GO / Có ĐK / RISK</text><line x1="146" y1="54" x2="156" y2="54" stroke="#475569" stroke-width="1.4"/><polygon points="152,50 158,54 152,58" fill="#475569"/><line x1="78" y1="85" x2="78" y2="95" stroke="#0d7a6f" stroke-width="1" stroke-dasharray="2 2"/><rect x="158" y="23" width="136" height="62" rx="5" fill="#f1f5f9" stroke="#0a2540" stroke-width="1.2"/><text x="165" y="36.0" font-size="7.3" font-weight="700" fill="#0a2540">2. Tổng quan</text>
-<text x="165" y="47.5" font-size="7.3" font-weight="400" fill="#334155">Đồng hồ phù hợp 86/100</text>
-<text x="165" y="59.0" font-size="7.3" font-weight="400" fill="#334155">Việc cần xử lý 1-click</text>
-<text x="165" y="70.5" font-size="7.3" font-weight="400" fill="#334155">Tóm tắt Audio 90s</text><line x1="294" y1="54" x2="304" y2="54" stroke="#475569" stroke-width="1.4"/><polygon points="300,50 306,54 300,58" fill="#475569"/><line x1="226" y1="85" x2="226" y2="95" stroke="#0d7a6f" stroke-width="1" stroke-dasharray="2 2"/><rect x="306" y="23" width="136" height="62" rx="5" fill="#f0fdfa" stroke="#0d7a6f" stroke-width="1.2"/><text x="313" y="36.0" font-size="7.3" font-weight="700" fill="#0d7a6f">3. Rà soát</text>
-<text x="313" y="47.5" font-size="7.3" font-weight="400" fill="#334155">Ma trận E-HSMT + OCR</text>
-<text x="313" y="59.0" font-size="7.3" font-weight="400" fill="#334155">Phụ lục Diff v1.0→v1.1</text>
-<text x="313" y="70.5" font-size="7.3" font-weight="400" fill="#334155">Công văn TT 79/2025</text><line x1="442" y1="54" x2="452" y2="54" stroke="#475569" stroke-width="1.4"/><polygon points="448,50 454,54 448,58" fill="#475569"/><line x1="374" y1="85" x2="374" y2="95" stroke="#0d7a6f" stroke-width="1" stroke-dasharray="2 2"/><rect x="454" y="23" width="136" height="62" rx="5" fill="#eef2ff" stroke="#4338ca" stroke-width="1.2"/><text x="461" y="36.0" font-size="7.3" font-weight="700" fill="#4338ca">4. Soạn thảo</text>
-<text x="461" y="47.5" font-size="7.3" font-weight="400" fill="#334155">Thẻ nguồn Citation Lock</text>
-<text x="461" y="59.0" font-size="7.3" font-weight="400" fill="#334155">Tệp ngoài -> Chờ OCR</text>
-<text x="461" y="70.5" font-size="7.3" font-weight="400" fill="#334155">War-Room 3 Action</text><line x1="590" y1="54" x2="600" y2="54" stroke="#475569" stroke-width="1.4"/><polygon points="596,50 602,54 596,58" fill="#475569"/><line x1="522" y1="85" x2="522" y2="95" stroke="#0d7a6f" stroke-width="1" stroke-dasharray="2 2"/><rect x="602" y="23" width="136" height="62" rx="5" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.2"/><text x="609" y="36.0" font-size="7.3" font-weight="700" fill="#b91c1c">5. Kiểm tra</text>
-<text x="609" y="47.5" font-size="7.3" font-weight="400" fill="#334155">0/5 → 5/5 kiểm tra</text>
-<text x="609" y="59.0" font-size="7.3" font-weight="400" fill="#334155">Tách bảo lãnh & giá</text>
-<text x="609" y="70.5" font-size="7.3" font-weight="400" fill="#334155">Cổng Xuất JSON cứng</text><line x1="670" y1="85" x2="670" y2="95" stroke="#0d7a6f" stroke-width="1" stroke-dasharray="2 2"/><rect x="10" y="95" width="728" height="22" rx="4" fill="#f0fdfa" stroke="#0d7a6f" stroke-width="1.2"/><text x="374" y="109" text-anchor="middle" font-size="7.4" font-weight="700" fill="#0f766e">6. KHO NĂNG LỰC (SOVEREIGN VAULT · NĐ 356/2025): Hợp đồng 36 tháng + ngưỡng giá trị NL-03 · Lịch 4 nhân sự & VNPT eKYC · RBAC chặn Pháp chế xem CCCD</text><rect x="10" y="121" width="728" height="20" rx="4" fill="#0a2540"/><text x="374" y="134" text-anchor="middle" font-size="7.2" font-weight="600" fill="#99f6e4">state.byTender[tenderId] (Đồng Nai 48,5T ∥ Cần Thơ 22,0T cô lập 100%)  ·  Đã kiểm định tự động: 19/19 E2E · 32/32 Cổng Xuất · 9 độ rộng 320px–1440px</text></svg>
+  <svg viewBox="0 0 748 146" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Be Vietnam Pro, Segoe UI, Arial, sans-serif"><text x="10" y="15" font-size="8.1" font-weight="800" fill="#15161d">LUỒNG TƯƠNG TÁC 6 MÀN HÌNH FOCUS UX & ĐỒNG BỘ SINGLE SOURCE OF TRUTH (TÁCH STATE THEO MÃ GÓI)</text><rect x="10" y="23" width="136" height="62" rx="5" fill="#f3f5ff" stroke="#405bff" stroke-width="1.15"/><text x="17" y="36.0" font-size="7.3" font-weight="700" fill="#405bff">1. Gói thầu (Batch)</text>
+<text x="17" y="47.5" font-size="7.3" font-weight="400" fill="#565966">Xếp hạng 5 gói động</text>
+<text x="17" y="59.0" font-size="7.3" font-weight="400" fill="#565966">Phân công 2 KTS độc lập</text>
+<text x="17" y="70.5" font-size="7.3" font-weight="400" fill="#565966">Lọc GO / Có ĐK / RISK</text><line x1="146" y1="54" x2="156" y2="54" stroke="#565966" stroke-width="1.4"/><polygon points="152,50 158,54 152,58" fill="#565966"/><line x1="78" y1="85" x2="78" y2="95" stroke="#405bff" stroke-width="1" stroke-dasharray="2 2"/><rect x="158" y="23" width="136" height="62" rx="5" fill="#f8f9fc" stroke="#15161d" stroke-width="1.15"/><text x="165" y="36.0" font-size="7.3" font-weight="700" fill="#15161d">2. Tổng quan</text>
+<text x="165" y="47.5" font-size="7.3" font-weight="400" fill="#565966">Đồng hồ phù hợp 86/100</text>
+<text x="165" y="59.0" font-size="7.3" font-weight="400" fill="#565966">Việc cần xử lý 1-click</text>
+<text x="165" y="70.5" font-size="7.3" font-weight="400" fill="#565966">Tóm tắt Audio 90s</text><line x1="294" y1="54" x2="304" y2="54" stroke="#565966" stroke-width="1.4"/><polygon points="300,50 306,54 300,58" fill="#565966"/><line x1="226" y1="85" x2="226" y2="95" stroke="#405bff" stroke-width="1" stroke-dasharray="2 2"/><rect x="306" y="23" width="136" height="62" rx="5" fill="#eef1ff" stroke="#405bff" stroke-width="1.15"/><text x="313" y="36.0" font-size="7.3" font-weight="700" fill="#405bff">3. Rà soát</text>
+<text x="313" y="47.5" font-size="7.3" font-weight="400" fill="#565966">Ma trận E-HSMT + OCR</text>
+<text x="313" y="59.0" font-size="7.3" font-weight="400" fill="#565966">Phụ lục Diff v1.0→v1.1</text>
+<text x="313" y="70.5" font-size="7.3" font-weight="400" fill="#565966">Công văn TT 79/2025</text><line x1="442" y1="54" x2="452" y2="54" stroke="#565966" stroke-width="1.4"/><polygon points="448,50 454,54 448,58" fill="#565966"/><line x1="374" y1="85" x2="374" y2="95" stroke="#405bff" stroke-width="1" stroke-dasharray="2 2"/><rect x="454" y="23" width="136" height="62" rx="5" fill="#f8f9fc" stroke="#15161d" stroke-width="1.15"/><text x="461" y="36.0" font-size="7.3" font-weight="700" fill="#15161d">4. Soạn thảo</text>
+<text x="461" y="47.5" font-size="7.3" font-weight="400" fill="#565966">Thẻ nguồn Citation Lock</text>
+<text x="461" y="59.0" font-size="7.3" font-weight="400" fill="#565966">Tệp ngoài -> Chờ OCR</text>
+<text x="461" y="70.5" font-size="7.3" font-weight="400" fill="#565966">War-Room 3 Action</text><line x1="590" y1="54" x2="600" y2="54" stroke="#565966" stroke-width="1.4"/><polygon points="596,50 602,54 596,58" fill="#565966"/><line x1="522" y1="85" x2="522" y2="95" stroke="#405bff" stroke-width="1" stroke-dasharray="2 2"/><rect x="602" y="23" width="136" height="62" rx="5" fill="#ecfdf5" stroke="#059669" stroke-width="1.15"/><text x="609" y="36.0" font-size="7.3" font-weight="700" fill="#059669">5. Kiểm tra</text>
+<text x="609" y="47.5" font-size="7.3" font-weight="400" fill="#565966">0/5 → 5/5 kiểm tra</text>
+<text x="609" y="59.0" font-size="7.3" font-weight="400" fill="#565966">Tách bảo lãnh & giá</text>
+<text x="609" y="70.5" font-size="7.3" font-weight="400" fill="#565966">Cổng Xuất JSON cứng</text><line x1="670" y1="85" x2="670" y2="95" stroke="#405bff" stroke-width="1" stroke-dasharray="2 2"/><rect x="10" y="95" width="728" height="22" rx="4" fill="#f3f5ff" stroke="#405bff" stroke-width="1.1"/><text x="374" y="109" text-anchor="middle" font-size="7.4" font-weight="700" fill="#405bff">6. KHO NĂNG LỰC (SOVEREIGN VAULT · NĐ 356/2025): Hợp đồng 36 tháng + ngưỡng giá trị NL-03 · Lịch 4 nhân sự & VNPT eKYC · RBAC chặn Pháp chế xem CCCD</text><rect x="10" y="121" width="728" height="20" rx="4" fill="#15161d"/><text x="374" y="134" text-anchor="middle" font-size="7.2" font-weight="600" fill="#8595ff">state.byTender[tenderId] (Đồng Nai 48,5T ∥ Cần Thơ 22,0T cô lập 100%)  ·  Đã kiểm định tự động: 19/19 E2E · 32/32 Cổng Xuất · 9 độ rộng 320px–1440px</text></svg>
 </div>
 
 <div class="figure-grid">
@@ -1208,100 +1289,100 @@ Diff [v1.1]: AlignTree(v1.0,v1.1) -&gt; Delta(KT-11,NL-03)
   
 <svg viewBox="0 0 760 434" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Be Vietnam Pro, Segoe UI, Arial, sans-serif">
   <!-- Outer Private VPC Boundary -->
-  <rect x="2" y="2" width="756" height="430" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1" stroke-dasharray="5 3"/>
+  <rect x="2" y="2" width="756" height="430" rx="8" fill="#ffffff" stroke="#b5b9cf" stroke-width="1" stroke-dasharray="5 3"/>
 
   <!-- Layer 1 -->
-  <rect x="10" y="10" width="740" height="60" rx="6" fill="#f0f9ff" stroke="#0052cc" stroke-width="1.2"/>
-  <text x="20" y="24" font-size="8.2" font-weight="800" fill="#0052cc">TẦNG 1 · GIAO DIỆN FOCUS UX THÍCH ỨNG VAI TRÒ (VNPT SmartUX SDK · Web App 320px–1440px)</text>
-  <rect x="20" y="30" width="230" height="32" rx="4" fill="#ffffff" stroke="#93c5fd"/>
-  <text x="29" y="43.0" font-size="7.8" font-weight="700" fill="#0f172a">Giám đốc Kinh doanh</text>
-<text x="29" y="54.5" font-size="7.8" font-weight="400" fill="#334155">(Tổng quan 86/100 · Audio 90s)</text>
-  <rect x="265" y="30" width="230" height="32" rx="4" fill="#ffffff" stroke="#93c5fd"/>
-  <text x="274" y="43.0" font-size="7.8" font-weight="700" fill="#0f172a">Bid Manager / Solutions Architect</text>
-<text x="274" y="54.5" font-size="7.8" font-weight="400" fill="#334155">(Gói thầu · Rà soát Diff · Soạn thảo)</text>
-  <rect x="510" y="30" width="230" height="32" rx="4" fill="#ffffff" stroke="#93c5fd"/>
-  <text x="519" y="43.0" font-size="7.8" font-weight="700" fill="#0f172a">Pháp chế & Kiểm toán</text>
-<text x="519" y="54.5" font-size="7.8" font-weight="400" fill="#334155">(Công văn TT 79/2025 · Kiểm tra)</text>
+  <rect x="10" y="10" width="740" height="60" rx="6" fill="#f4f5fa" stroke="#405bff" stroke-width="1.15"/>
+  <text x="20" y="24" font-size="8.2" font-weight="800" fill="#405bff">TẦNG 1 · GIAO DIỆN FOCUS UX THÍCH ỨNG VAI TRÒ (VNPT SmartUX SDK · Web App 320px–1440px)</text>
+  <rect x="20" y="30" width="230" height="32" rx="4" fill="#ffffff" stroke="#c5cfff"/>
+  <text x="29" y="43.0" font-size="7.8" font-weight="700" fill="#15161d">Giám đốc Kinh doanh</text>
+<text x="29" y="54.5" font-size="7.8" font-weight="400" fill="#565966">(Tổng quan 86/100 · Audio 90s)</text>
+  <rect x="265" y="30" width="230" height="32" rx="4" fill="#ffffff" stroke="#c5cfff"/>
+  <text x="274" y="43.0" font-size="7.8" font-weight="700" fill="#15161d">Bid Manager / Solutions Architect</text>
+<text x="274" y="54.5" font-size="7.8" font-weight="400" fill="#565966">(Gói thầu · Rà soát Diff · Soạn thảo)</text>
+  <rect x="510" y="30" width="230" height="32" rx="4" fill="#ffffff" stroke="#c5cfff"/>
+  <text x="519" y="43.0" font-size="7.8" font-weight="700" fill="#15161d">Pháp chế & Kiểm toán</text>
+<text x="519" y="54.5" font-size="7.8" font-weight="400" fill="#565966">(Công văn TT 79/2025 · Kiểm tra)</text>
 
-  <line x1="185" y1="74" x2="185" y2="78" stroke="#0052cc" stroke-width="1.5"/><polygon points="181,75 185,70 189,75" fill="#0052cc"/><polygon points="181,77 185,82 189,77" fill="#0052cc"/>
-  <line x1="380" y1="74" x2="380" y2="78" stroke="#0052cc" stroke-width="1.5"/><polygon points="376,75 380,70 384,75" fill="#0052cc"/><polygon points="376,77 380,82 384,77" fill="#0052cc"/>
-  <line x1="575" y1="74" x2="575" y2="78" stroke="#0052cc" stroke-width="1.5"/><polygon points="571,75 575,70 579,75" fill="#0052cc"/><polygon points="571,77 575,82 579,77" fill="#0052cc"/>
+  <line x1="185" y1="74" x2="185" y2="78" stroke="#405bff" stroke-width="1.4"/><polygon points="181,75 185,70 189,75" fill="#405bff"/><polygon points="181,77 185,82 189,77" fill="#405bff"/>
+  <line x1="380" y1="74" x2="380" y2="78" stroke="#405bff" stroke-width="1.4"/><polygon points="376,75 380,70 384,75" fill="#405bff"/><polygon points="376,77 380,82 384,77" fill="#405bff"/>
+  <line x1="575" y1="74" x2="575" y2="78" stroke="#405bff" stroke-width="1.4"/><polygon points="571,75 575,70 579,75" fill="#405bff"/><polygon points="571,77 575,82 579,77" fill="#405bff"/>
 
   <!-- Layer 2 -->
-  <rect x="10" y="82" width="740" height="27" rx="5" fill="#0a2540"/>
+  <rect x="10" y="82" width="740" height="27" rx="5" fill="#15161d"/>
   <text x="380" y="99" text-anchor="middle" font-size="8.1" font-weight="700" fill="#ffffff">TẦNG 2 · CỔNG BẢO MẬT, PHÂN QUYỀN & CHỦ QUYỀN PII (RBAC · Ẩn danh Luật 91/2025 & NĐ 356/2025 · SHA-256 Audit · TLS 1.3)</text>
 
-  <line x1="135" y1="109" x2="135" y2="117" stroke="#0a2540" stroke-width="1.5"/><polygon points="131,116 135,121 139,116" fill="#0a2540"/>
-  <line x1="380" y1="113" x2="380" y2="117" stroke="#0a2540" stroke-width="1.5"/><polygon points="376,114 380,109 384,114" fill="#0a2540"/><polygon points="376,116 380,121 384,116" fill="#0a2540"/>
-  <line x1="625" y1="113" x2="625" y2="117" stroke="#0a2540" stroke-width="1.5"/><polygon points="621,114 625,109 629,114" fill="#0a2540"/><polygon points="621,116 625,121 629,116" fill="#0a2540"/>
+  <line x1="135" y1="109" x2="135" y2="117" stroke="#15161d" stroke-width="1.4"/><polygon points="131,116 135,121 139,116" fill="#15161d"/>
+  <line x1="380" y1="113" x2="380" y2="117" stroke="#15161d" stroke-width="1.4"/><polygon points="376,114 380,109 384,114" fill="#15161d"/><polygon points="376,116 380,121 384,116" fill="#15161d"/>
+  <line x1="625" y1="113" x2="625" y2="117" stroke="#15161d" stroke-width="1.4"/><polygon points="621,114 625,109 629,114" fill="#15161d"/><polygon points="621,116 625,121 629,116" fill="#15161d"/>
 
   <!-- Layer 3 -->
-  <rect x="10" y="121" width="740" height="108" rx="6" fill="#f8fafc" stroke="#0a2540" stroke-width="1.2"/>
-  <text x="20" y="136" font-size="8.2" font-weight="800" fill="#0a2540">TẦNG 3 · LÕI ĐIỀU PHỐI LAI & HÀNG ĐỢI BẤT ĐỒNG BỘ (FastAPI Sync Gateway + Async OCR/Audit Worker Queue)</text>
-  <rect x="20" y="143" width="224" height="78" rx="5" fill="#e8f1ff" stroke="#0052cc"/>
-  <text x="28" y="156.0" font-size="7.6" font-weight="700" fill="#0052cc">Async Job Queue & Ingestion</text>
-<text x="28" y="167.8" font-size="7.6" font-weight="400" fill="#334155">(Celery/Redis ↔ AWS SQS+DLQ)</text>
-<text x="28" y="179.6" font-size="7.6" font-weight="400" fill="#334155">• Tách PDF text vs scan 186 trang</text>
-<text x="28" y="191.4" font-size="7.6" font-weight="400" fill="#334155">• Không timeout HTTP khi tải lô</text>
-<text x="28" y="203.2" font-size="7.6" font-weight="400" fill="#334155">• Lưu tọa độ crop [page, bbox]</text>
-  <line x1="244" y1="182" x2="262" y2="182" stroke="#475569" stroke-width="1.5"/>
-  <polygon points="258,178 264,182 258,186" fill="#475569"/>
+  <rect x="10" y="121" width="740" height="108" rx="6" fill="#fafafd" stroke="#15161d" stroke-width="1.15"/>
+  <text x="20" y="136" font-size="8.2" font-weight="800" fill="#15161d">TẦNG 3 · LÕI ĐIỀU PHỐI LAI & HÀNG ĐỢI BẤT ĐỒNG BỘ (FastAPI Sync Gateway + Async OCR/Audit Worker Queue)</text>
+  <rect x="20" y="143" width="224" height="78" rx="5" fill="#eef1ff" stroke="#405bff"/>
+  <text x="28" y="156.0" font-size="7.6" font-weight="700" fill="#405bff">Async Job Queue & Ingestion</text>
+<text x="28" y="167.8" font-size="7.6" font-weight="400" fill="#565966">(Celery/Redis ↔ AWS SQS+DLQ)</text>
+<text x="28" y="179.6" font-size="7.6" font-weight="400" fill="#565966">• Tách PDF text vs scan 186 trang</text>
+<text x="28" y="191.4" font-size="7.6" font-weight="400" fill="#565966">• Không timeout HTTP khi tải lô</text>
+<text x="28" y="203.2" font-size="7.6" font-weight="400" fill="#565966">• Lưu tọa độ crop [page, bbox]</text>
+  <line x1="244" y1="182" x2="262" y2="182" stroke="#565966" stroke-width="1.4"/>
+  <polygon points="258,178 264,182 258,186" fill="#565966"/>
   <rect x="266" y="143" width="228" height="78" rx="5" fill="#fef2f2" stroke="#dc2626"/>
   <text x="274" y="156.0" font-size="7.6" font-weight="700" fill="#b91c1c">Deterministic & 3-Agent Core</text>
-<text x="274" y="167.8" font-size="7.6" font-weight="400" fill="#334155">(Python 100% + SmartBot+ RAG)</text>
-<text x="274" y="179.6" font-size="7.6" font-weight="400" fill="#334155">• NL-03 36th & giá · Webform↔PDF</text>
-<text x="274" y="191.4" font-size="7.6" font-weight="400" fill="#334155">• Bảo lãnh (cam kết <50Tr) & liên danh</text>
-<text x="274" y="203.2" font-size="7.6" font-weight="400" fill="#334155">• Phụ lục Diff & 2-GO KTS Graph</text>
-  <line x1="494" y1="182" x2="512" y2="182" stroke="#475569" stroke-width="1.5"/>
-  <polygon points="508,178 514,182 508,186" fill="#475569"/>
+<text x="274" y="167.8" font-size="7.6" font-weight="400" fill="#565966">(Python 100% + SmartBot+ RAG)</text>
+<text x="274" y="179.6" font-size="7.6" font-weight="400" fill="#565966">• NL-03 36th & giá · Webform↔PDF</text>
+<text x="274" y="191.4" font-size="7.6" font-weight="400" fill="#565966">• Bảo lãnh (cam kết <50Tr) & liên danh</text>
+<text x="274" y="203.2" font-size="7.6" font-weight="400" fill="#565966">• Phụ lục Diff & 2-GO KTS Graph</text>
+  <line x1="494" y1="182" x2="512" y2="182" stroke="#565966" stroke-width="1.4"/>
+  <polygon points="508,178 514,182 508,186" fill="#565966"/>
   <rect x="516" y="143" width="224" height="78" rx="5" fill="#fffbeb" stroke="#d97706"/>
   <text x="524" y="156.0" font-size="7.6" font-weight="700" fill="#b45309">Citation Lock & Hard Gate</text>
-<text x="524" y="167.8" font-size="7.6" font-weight="400" fill="#334155">(Khóa trích dẫn <1% sai lệch)</text>
-<text x="524" y="179.6" font-size="7.6" font-weight="400" fill="#334155">• Verifier 3 bước [Source#Page]</text>
-<text x="524" y="191.4" font-size="7.6" font-weight="400" fill="#334155">• Tệp ngoài -> Chờ OCR duyệt</text>
-<text x="524" y="203.2" font-size="7.6" font-weight="400" fill="#334155">• Boolean Gate độc lập điểm số</text>
+<text x="524" y="167.8" font-size="7.6" font-weight="400" fill="#565966">(Khóa trích dẫn <1% sai lệch)</text>
+<text x="524" y="179.6" font-size="7.6" font-weight="400" fill="#565966">• Verifier 3 bước [Source#Page]</text>
+<text x="524" y="191.4" font-size="7.6" font-weight="400" fill="#565966">• Tệp ngoài -> Chờ OCR duyệt</text>
+<text x="524" y="203.2" font-size="7.6" font-weight="400" fill="#565966">• Boolean Gate độc lập điểm số</text>
 
-  <line x1="132" y1="233" x2="132" y2="237" stroke="#0052cc" stroke-width="1.5"/><polygon points="128,234 132,229 136,234" fill="#0052cc"/><polygon points="128,236 132,241 136,236" fill="#0052cc"/>
-  <line x1="380" y1="233" x2="380" y2="237" stroke="#0052cc" stroke-width="1.5"/><polygon points="376,234 380,229 384,234" fill="#0052cc"/><polygon points="376,236 380,241 384,236" fill="#0052cc"/>
-  <line x1="628" y1="233" x2="628" y2="237" stroke="#0d7a6f" stroke-width="1.5"/><polygon points="624,234 628,229 632,234" fill="#0d7a6f"/><polygon points="624,236 628,241 632,236" fill="#0d7a6f"/>
+  <line x1="132" y1="233" x2="132" y2="237" stroke="#405bff" stroke-width="1.4"/><polygon points="128,234 132,229 136,234" fill="#405bff"/><polygon points="128,236 132,241 136,236" fill="#405bff"/>
+  <line x1="380" y1="233" x2="380" y2="237" stroke="#405bff" stroke-width="1.4"/><polygon points="376,234 380,229 384,234" fill="#405bff"/><polygon points="376,236 380,241 384,236" fill="#405bff"/>
+  <line x1="628" y1="233" x2="628" y2="237" stroke="#15161d" stroke-width="1.4"/><polygon points="624,234 628,229 632,234" fill="#15161d"/><polygon points="624,236 628,241 632,236" fill="#15161d"/>
 
   <!-- Layer 4 -->
-  <rect x="10" y="241" width="740" height="72" rx="6" fill="#e8f1ff" stroke="#0052cc" stroke-width="1.2"/>
-  <text x="20" y="256" font-size="8.2" font-weight="800" fill="#0052cc">TẦNG 4 · HỆ SINH THÁI 5 TÀI NGUYÊN VNPT AI CỐT LÕI (P0: SmartReader, SmartBot+ | P1: SmartVoice, eKYC, SmartUX)</text>
-  <rect x="20" y="264" width="138" height="40" rx="4" fill="#0052cc"/>
+  <rect x="10" y="241" width="740" height="72" rx="6" fill="#f3f5ff" stroke="#405bff" stroke-width="1.15"/>
+  <text x="20" y="256" font-size="8.2" font-weight="800" fill="#405bff">TẦNG 4 · HỆ SINH THÁI 5 TÀI NGUYÊN VNPT AI CỐT LÕI (P0: SmartReader, SmartBot+ | P1: SmartVoice, eKYC, SmartUX)</text>
+  <rect x="20" y="264" width="138" height="40" rx="4" fill="#405bff"/>
   <text x="89" y="280" text-anchor="middle" font-size="8.2" font-weight="700" fill="#fff">VNPT SmartReader</text>
-  <text x="89" y="294" text-anchor="middle" font-size="7.0" fill="#dbeafe">OCR · Extract · Summary [P0]</text>
+  <text x="89" y="294" text-anchor="middle" font-size="7.0" fill="#e4e6f5">OCR · Extract · Summary [P0]</text>
 
-  <rect x="166" y="264" width="142" height="40" rx="4" fill="#0052cc"/>
+  <rect x="166" y="264" width="142" height="40" rx="4" fill="#405bff"/>
   <text x="237" y="280" text-anchor="middle" font-size="8.2" font-weight="700" fill="#fff">VNPT SmartBot+</text>
-  <text x="237" y="294" text-anchor="middle" font-size="7.0" fill="#dbeafe">Dual Legal/Vault RAG [P0]</text>
+  <text x="237" y="294" text-anchor="middle" font-size="7.0" fill="#e4e6f5">Dual Legal/Vault RAG [P0]</text>
 
-  <rect x="316" y="264" width="138" height="40" rx="4" fill="#0d7a6f"/>
+  <rect x="316" y="264" width="138" height="40" rx="4" fill="#15161d"/>
   <text x="385" y="280" text-anchor="middle" font-size="8.2" font-weight="700" fill="#fff">VNPT SmartVoice</text>
-  <text x="385" y="294" text-anchor="middle" font-size="7.0" fill="#ccfbf1">STT · TTS · Summary [P1]</text>
+  <text x="385" y="294" text-anchor="middle" font-size="7.0" fill="#8595ff">STT · TTS · Summary [P1]</text>
 
-  <rect x="462" y="264" width="136" height="40" rx="4" fill="#0d7a6f"/>
+  <rect x="462" y="264" width="136" height="40" rx="4" fill="#15161d"/>
   <text x="530" y="280" text-anchor="middle" font-size="8.2" font-weight="700" fill="#fff">VNPT eKYC</text>
-  <text x="530" y="294" text-anchor="middle" font-size="7.0" fill="#ccfbf1">OCR · Liveness · Compare [P1]</text>
+  <text x="530" y="294" text-anchor="middle" font-size="7.0" fill="#8595ff">OCR · Liveness · Compare [P1]</text>
 
-  <rect x="606" y="264" width="134" height="40" rx="4" fill="#0d7a6f"/>
+  <rect x="606" y="264" width="134" height="40" rx="4" fill="#15161d"/>
   <text x="673" y="280" text-anchor="middle" font-size="8.2" font-weight="700" fill="#fff">VNPT SmartUX</text>
-  <text x="673" y="294" text-anchor="middle" font-size="7.0" fill="#ccfbf1">Behavior + RBAC SDK [P1]</text>
+  <text x="673" y="294" text-anchor="middle" font-size="7.0" fill="#8595ff">Behavior + RBAC SDK [P1]</text>
 
-  <line x1="210" y1="317" x2="210" y2="322" stroke="#0d7a6f" stroke-width="1.5"/><polygon points="206,318 210,313 214,318" fill="#0d7a6f"/><polygon points="206,321 210,326 214,321" fill="#0d7a6f"/>
-  <line x1="550" y1="317" x2="550" y2="322" stroke="#0d7a6f" stroke-width="1.5"/><polygon points="546,318 550,313 554,318" fill="#0d7a6f"/><polygon points="546,321 550,326 554,321" fill="#0d7a6f"/>
+  <line x1="210" y1="317" x2="210" y2="322" stroke="#059669" stroke-width="1.4"/><polygon points="206,318 210,313 214,318" fill="#059669"/><polygon points="206,321 210,326 214,321" fill="#059669"/>
+  <line x1="550" y1="317" x2="550" y2="322" stroke="#405bff" stroke-width="1.4"/><polygon points="546,318 550,313 554,318" fill="#405bff"/><polygon points="546,321 550,326 554,321" fill="#405bff"/>
 
   <!-- Layer 5 -->
-  <rect x="10" y="326" width="740" height="96" rx="6" fill="#f0fdfa" stroke="#0d7a6f" stroke-width="1.3"/>
-  <text x="20" y="342" font-size="8.2" font-weight="800" fill="#0d7a6f">TẦNG 5 · HẠ TẦNG CÓ CHỦ QUYỀN KÉP — ZERO PUBLIC LLM EGRESS (Cô lập theo tenant_id & tender_id)</text>
-  <rect x="20" y="350" width="352" height="62" rx="5" fill="#ffffff" stroke="#0d7a6f" stroke-width="1.1"/>
-  <text x="30" y="367" font-size="7.8" font-weight="700" fill="#0a2540">VNPT Cloud Private Region (VKE · Managed PG/pgvector)</text>
-<text x="30" y="381" font-size="7.8" font-weight="400" fill="#334155">ISO 27001/27017 · ATTT Cấp 3 · Object Storage AES-256 · BYOK HSM</text>
-  <text x="30" y="401" font-size="7.2" fill="#0d7a6f" font-weight="700">Phù hợp khối Cơ quan Nhà nước · Viễn thông · BFSI nội địa</text>
-  <rect x="388" y="350" width="352" height="62" rx="5" fill="#ffffff" stroke="#0052cc" stroke-width="1.1"/>
-  <text x="398" y="367" font-size="7.8" font-weight="700" fill="#0052cc">AWS Private VPC – G-AsiaPacific (EKS/Fargate · RDS pgvector)</text>
-<text x="398" y="381" font-size="7.8" font-weight="400" fill="#334155">AWS Well-Architected · S3 SSE-KMS · AWS KMS BYOK · PrivateLink</text>
-  <text x="398" y="401" font-size="7.2" fill="#0052cc" font-weight="700">Sẵn sàng đồng bán cùng hệ sinh thái AWS của G-AsiaPacific</text>
+  <rect x="10" y="326" width="740" height="96" rx="6" fill="#fafafd" stroke="#059669" stroke-width="1.2"/>
+  <text x="20" y="342" font-size="8.2" font-weight="800" fill="#059669">TẦNG 5 · HẠ TẦNG CÓ CHỦ QUYỀN KÉP — ZERO PUBLIC LLM EGRESS (Cô lập theo tenant_id & tender_id)</text>
+  <rect x="20" y="350" width="352" height="62" rx="5" fill="#ffffff" stroke="#059669" stroke-width="1.1"/>
+  <text x="30" y="367" font-size="7.8" font-weight="700" fill="#15161d">VNPT Cloud Private Region (VKE · Managed PG/pgvector)</text>
+<text x="30" y="381" font-size="7.8" font-weight="400" fill="#565966">ISO 27001/27017 · ATTT Cấp 3 · Object Storage AES-256 · BYOK HSM</text>
+  <text x="30" y="401" font-size="7.2" fill="#059669" font-weight="700">Phù hợp khối Cơ quan Nhà nước · Viễn thông · BFSI nội địa</text>
+  <rect x="388" y="350" width="352" height="62" rx="5" fill="#ffffff" stroke="#405bff" stroke-width="1.1"/>
+  <text x="398" y="367" font-size="7.8" font-weight="700" fill="#405bff">AWS Private VPC – G-AsiaPacific (EKS/Fargate · RDS pgvector)</text>
+<text x="398" y="381" font-size="7.8" font-weight="400" fill="#565966">AWS Well-Architected · S3 SSE-KMS · AWS KMS BYOK · PrivateLink</text>
+  <text x="398" y="401" font-size="7.2" fill="#405bff" font-weight="700">Sẵn sàng đồng bán cùng hệ sinh thái AWS của G-AsiaPacific</text>
 </svg>
 
   <div class="svg-cap"><strong>Hình 5.8:</strong> Kiến trúc 5 tầng của AegisBid OS nằm trọn trong ranh giới Private VPC (<em>Zero Public LLM Egress</em>) — tách luồng API đồng bộ khỏi <strong>Async OCR/Audit Worker Queue</strong> để xử lý mượt các lô E-HSMT 186 trang mà không timeout, vận hành linh hoạt trên <strong>VNPT Cloud ATTT Cấp 3</strong> hoặc <strong>AWS Private VPC (G-AsiaPacific)</strong>.</div>

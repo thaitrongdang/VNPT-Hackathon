@@ -3,6 +3,8 @@ from proposal_styles import (
     PROPOSAL_CSS,
     ai_pipeline_svg,
     architecture_svg,
+    brand_logo_svg,
+    brand_mesh_svg,
     capacity_chart_svg,
     img_data_uri,
     user_flow_svg,
@@ -25,6 +27,8 @@ def build_en_html() -> str:
     svg_pipe = ai_pipeline_svg("en")
     svg_flow = user_flow_svg("en")
     svg_arch = architecture_svg("en")
+    svg_logo = brand_logo_svg()
+    svg_mesh = brand_mesh_svg()
 
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -40,6 +44,8 @@ def build_en_html() -> str:
 
 <!-- ==================== PAGE 1: COVER ==================== -->
 <section class="cover">
+  <div class="cover-mesh">{svg_mesh}</div>
+  <div class="cover-logo-hero">{svg_logo}</div>
   <div class="cover-top">
     <div class="cover-eyebrow">VNPT AI Hackathon 2026 · Sovereign Intelligence, NOW! · Track 1 – The Dreamer</div>
     <h1 class="cover-title">AegisBid OS</h1>

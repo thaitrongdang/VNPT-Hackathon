@@ -1,9 +1,15 @@
-"""Shared print-grade CSS and vector SVG diagrams for AegisBid OS v4.0 bilingual PDF proposals."""
+"""Shared print-grade CSS and vector SVG diagrams for AegisBid OS v4.1 bilingual PDF proposals.
+
+Unified Brand Identity (aligned 1-to-1 with prototype/logo.svg, prototype/mesh.svg & tokens.css):
+  Obsidian Dark: #0E0E0E · Obsidian Ink: #15161D · Electric Indigo: #405BFF · Periwinkle: #8595FF
+  Paper Surface: #FAFAFD · Hairline Border: #DEDFE7 · Emerald Accent: #059669
+"""
 import base64
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SHOT_DIR = ROOT / "assets" / "screenshots"
+PROTO_DIR = ROOT / "prototype"
 
 
 def img_data_uri(filename: str) -> str:
@@ -11,6 +17,14 @@ def img_data_uri(filename: str) -> str:
     raw = path.read_bytes()
     b64 = base64.b64encode(raw).decode("ascii")
     return f"data:image/png;base64,{b64}"
+
+
+def brand_logo_svg() -> str:
+    return (PROTO_DIR / "logo.svg").read_text(encoding="utf-8").strip()
+
+
+def brand_mesh_svg() -> str:
+    return (PROTO_DIR / "mesh.svg").read_text(encoding="utf-8").strip()
 
 
 PROPOSAL_CSS = """
@@ -21,19 +35,20 @@ PROPOSAL_CSS = """
     content: "AegisBid OS v4.0 · VNPT AI Hackathon 2026 (Track 1 · Topic 06)";
     font-family: "Be Vietnam Pro", "Segoe UI", Arial, sans-serif;
     font-size: 7.4pt;
-    color: #64748b;
+    color: #565966;
   }
   @bottom-left {
     content: "Team Hustler · Sovereign Intelligence, NOW! — Dual-Sovereign VNPT Cloud & AWS Private VPC";
     font-family: "Be Vietnam Pro", "Segoe UI", Arial, sans-serif;
     font-size: 7.4pt;
-    color: #64748b;
+    color: #565966;
   }
   @bottom-right {
     content: counter(page) " / " counter(pages);
     font-family: "JetBrains Mono", Consolas, monospace;
     font-size: 7.4pt;
-    color: #475569;
+    color: #405bff;
+    font-weight: 700;
   }
 }
 @page :first {
@@ -48,7 +63,7 @@ html, body {
   margin: 0;
   padding: 0;
   font-family: "Be Vietnam Pro", "Segoe UI", Arial, sans-serif;
-  color: #0f172a;
+  color: #15161d;
   font-size: 8.7pt;
   line-height: 1.46;
   -webkit-print-color-adjust: exact;
@@ -58,11 +73,11 @@ html, body {
 .page-break { page-break-before: always; break-before: page; }
 .no-break { page-break-inside: avoid; break-inside: avoid; }
 
-/* Cover Page */
+/* Cover Page — Unified Obsidian #0E0E0E + Electric Indigo #405BFF + Brand Logo & Mesh */
 .cover {
   width: 210mm;
   height: 297mm;
-  background: linear-gradient(155deg, #07192e 0%, #0a2540 55%, #003b99 100%);
+  background: #0e0e0e;
   color: #ffffff;
   padding: 24mm 20mm 18mm 20mm;
   display: flex;
@@ -72,105 +87,120 @@ html, body {
   overflow: hidden;
   page-break-after: always;
 }
-.cover::after {
-  content: "";
+.cover-mesh {
   position: absolute;
-  right: -35mm;
-  top: -35mm;
+  right: -24mm;
+  top: 6mm;
   width: 155mm;
-  height: 155mm;
-  border-radius: 50%;
-  border: 24mm solid rgba(56, 189, 248, 0.08);
+  height: 112mm;
+  opacity: 0.48;
+  z-index: 1;
+  pointer-events: none;
 }
-.cover-top { position: relative; z-index: 2; }
+.cover-mesh svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.cover-logo-hero {
+  position: absolute;
+  right: 18mm;
+  top: 26mm;
+  width: 44mm;
+  height: 42mm;
+  z-index: 2;
+}
+.cover-logo-hero svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.cover-top { position: relative; z-index: 3; }
 .cover-eyebrow {
   display: inline-block;
-  padding: 5px 12px;
-  border-radius: 4px;
-  background: rgba(13, 148, 136, 0.25);
-  border: 1px solid rgba(94, 234, 212, 0.45);
-  color: #99f6e4;
-  font-size: 8.4pt;
+  color: #8595ff;
+  font-size: 8.6pt;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
-  margin-bottom: 13mm;
+  margin-bottom: 10mm;
 }
 .cover-title {
-  font-size: 32pt;
+  font-size: 36pt;
   font-weight: 800;
-  letter-spacing: -0.025em;
-  line-height: 1.12;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
   margin: 0 0 6mm 0;
   color: #ffffff;
+  max-width: 122mm;
 }
 .cover-subtitle {
   font-size: 13.5pt;
   font-weight: 500;
-  color: #bae6fd;
-  line-height: 1.45;
-  max-width: 162mm;
+  color: #e4e6f5;
+  line-height: 1.44;
+  max-width: 125mm;
   margin: 0 0 9mm 0;
 }
 .cover-tagline {
-  border-left: 3px solid #38bdf8;
+  border-left: 2.5px solid #405bff;
   padding-left: 12px;
-  font-size: 10.2pt;
-  color: #e2e8f0;
-  max-width: 162mm;
+  font-size: 10pt;
+  color: #adadb8;
+  max-width: 165mm;
+  line-height: 1.55;
 }
+.cover-tagline strong { color: #ffffff; }
 .cover-kpis {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
-  margin-top: 11mm;
+  gap: 12px;
+  margin-top: 15mm;
+  padding-top: 7mm;
+  border-top: 1px solid rgba(133, 149, 255, 0.24);
   position: relative;
-  z-index: 2;
+  z-index: 3;
 }
 .cover-kpi {
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 6px;
-  padding: 10px 10px;
+  padding: 2px 0;
 }
 .cover-kpi-val {
-  font-size: 13.8pt;
+  font-size: 16.5pt;
   font-weight: 800;
-  color: #38bdf8;
+  color: #8595ff;
   line-height: 1.15;
+  letter-spacing: -0.02em;
 }
 .cover-kpi-lbl {
-  font-size: 7.4pt;
-  color: #cbd5e1;
-  margin-top: 4px;
+  font-size: 7.6pt;
+  color: #adadb8;
+  margin-top: 5px;
+  line-height: 1.38;
 }
 .cover-badges {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 8mm;
+  gap: 14px;
+  margin-top: 11mm;
   position: relative;
-  z-index: 2;
+  z-index: 3;
 }
 .cover-badge {
   font-size: 7.5pt;
   font-weight: 600;
-  padding: 4px 9px;
-  border-radius: 4px;
-  background: rgba(15, 23, 42, 0.45);
-  border: 1px solid rgba(148, 163, 184, 0.35);
-  color: #e2e8f0;
+  color: #d6d8e8;
+  padding: 0;
 }
 .cover-meta {
   position: relative;
-  z-index: 2;
-  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  z-index: 3;
+  border-top: 1px solid #2a2a32;
   padding-top: 7mm;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 6mm;
-  font-size: 8.6pt;
-  color: #cbd5e1;
+  font-size: 8.5pt;
+  color: #adadb8;
 }
 .cover-meta strong { color: #ffffff; }
 
@@ -178,16 +208,17 @@ html, body {
 h1.sec-title {
   font-size: 13.2pt;
   font-weight: 800;
-  color: #0a2540;
-  border-bottom: 2px solid #0052cc;
+  color: #15161d;
+  border-bottom: 2px solid #405bff;
   padding-bottom: 4px;
   margin: 0 0 8px 0;
+  letter-spacing: -0.02em;
   page-break-after: avoid;
 }
 h2.sub-title {
   font-size: 10pt;
   font-weight: 700;
-  color: #0052cc;
+  color: #405bff;
   margin: 9px 0 4px 0;
   page-break-after: avoid;
 }
@@ -197,34 +228,34 @@ li { margin-bottom: 3px; }
 
 /* Callout & Cards */
 .callout {
-  background: #f0f7ff;
-  border-left: 3.5px solid #0052cc;
+  background: #f4f5fa;
+  border-left: 3px solid #405bff;
   padding: 7px 10px;
-  border-radius: 0 5px 5px 0;
+  border-radius: 0 4px 4px 0;
   margin: 6px 0 8px 0;
   font-size: 8.4pt;
   page-break-inside: avoid;
 }
-.callout.teal { background: #f0fdfa; border-left-color: #0d7a6f; }
+.callout.teal { background: #f3f5ff; border-left-color: #405bff; }
 .callout.warn { background: #fffbeb; border-left-color: #d97706; }
 
 .stat-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 7px;
+  gap: 8px;
   margin: 6px 0 8px 0;
   page-break-inside: avoid;
 }
 .stat-card {
-  border: 1px solid #cbd5e1;
-  border-top: 3px solid #0052cc;
-  border-radius: 5px;
-  padding: 6px 8px;
-  background: #f8fafc;
+  border-top: 2px solid #405bff;
+  border-bottom: 1px solid #dedfe7;
+  padding: 6px 6px 6px 0;
+  background: transparent;
 }
-.stat-card.teal { border-top-color: #0d7a6f; background: #f0fdfa; }
-.stat-val { font-size: 12pt; font-weight: 800; color: #0a2540; line-height: 1.15; }
-.stat-lbl { font-size: 7.2pt; color: #475569; margin-top: 2px; line-height: 1.3; }
+.stat-card.teal { border-top-color: #405bff; background: transparent; }
+.stat-val { font-size: 12pt; font-weight: 800; color: #15161d; line-height: 1.15; letter-spacing: -0.02em; }
+.stat-card.teal .stat-val { color: #405bff; }
+.stat-lbl { font-size: 7.2pt; color: #565966; margin-top: 2px; line-height: 1.3; }
 
 .algo-grid {
   display: grid;
@@ -234,10 +265,10 @@ li { margin-bottom: 3px; }
   page-break-inside: avoid;
 }
 .algo-box {
-  border: 1px solid #cbd5e1;
-  border-radius: 6px;
+  border: 1px solid #dedfe7;
+  border-radius: 5px;
   padding: 7px 9px;
-  background: #f8fafc;
+  background: #fafafd;
   font-size: 8pt;
   line-height: 1.4;
 }
@@ -245,23 +276,24 @@ li { margin-bottom: 3px; }
   margin: 0 0 4px 0;
   font-size: 8.6pt;
   font-weight: 800;
-  color: #0a2540;
-  border-bottom: 1px solid #e2e8f0;
+  color: #15161d;
+  border-bottom: 1px solid #dedfe7;
   padding-bottom: 3px;
 }
 .code-pill {
   font-family: "JetBrains Mono", Consolas, monospace;
   font-size: 6.4pt;
-  background: #0f172a;
-  color: #e2e8f0;
+  background: #0e0e0e;
+  color: #e4e6f5;
   padding: 5px 7px;
   border-radius: 4px;
+  border-left: 2.5px solid #405bff;
   margin: 4px 0;
   line-height: 1.38;
   white-space: pre-wrap;
 }
 
-/* Tables */
+/* Tables — Editorial Hairline Rules */
 table {
   width: 100%;
   border-collapse: collapse;
@@ -270,26 +302,29 @@ table {
   line-height: 1.36;
 }
 th {
-  background: #0a2540;
+  background: #15161d;
   color: #ffffff;
   font-weight: 700;
   text-align: left;
   padding: 5px 6px;
-  border: 1px solid #0a2540;
+  border: 1px solid #15161d;
 }
 td {
   padding: 4.5px 6px;
-  border: 1px solid #cbd5e1;
+  border-top: 1px solid #dedfe7;
+  border-bottom: 1px solid #dedfe7;
+  border-left: 1px solid #eef0f6;
+  border-right: 1px solid #eef0f6;
   vertical-align: top;
 }
-tbody tr:nth-child(even) { background: #f8fafc; }
+tbody tr:nth-child(even) { background: #fafafd; }
 .td-center { text-align: center; }
 .td-right { text-align: right; font-variant-numeric: tabular-nums; }
-.ok { color: #047857; font-weight: 700; background: #ecfdf5 !important; }
+.ok { color: #059669; font-weight: 700; background: #ecfdf5 !important; }
 .mid { color: #b45309; font-weight: 700; background: #fffbeb !important; }
 .no { color: #b91c1c; font-weight: 600; background: #fef2f2 !important; }
-.tag-p0 { display:inline-block; background:#0052cc; color:#fff; font-weight:700; font-size:7pt; padding:1px 5px; border-radius:3px; }
-.tag-p1 { display:inline-block; background:#0d7a6f; color:#fff; font-weight:700; font-size:7pt; padding:1px 5px; border-radius:3px; }
+.tag-p0 { display:inline-block; background:#405bff; color:#fff; font-weight:700; font-size:7pt; padding:1px 5px; border-radius:3px; }
+.tag-p1 { display:inline-block; background:#15161d; color:#8595ff; font-weight:700; font-size:7pt; padding:1px 5px; border-radius:3px; }
 
 .compact table { font-size: 7.5pt; line-height: 1.31; margin: 4px 0 6px 0; }
 .compact th { padding: 4px 5px; }
@@ -322,8 +357,8 @@ tbody tr:nth-child(even) { background: #f8fafc; }
   margin: 5px 0 7px 0;
 }
 .figure {
-  border: 1px solid #cbd5e1;
-  border-radius: 6px;
+  border: 1px solid #dedfe7;
+  border-radius: 5px;
   overflow: hidden;
   background: #ffffff;
   page-break-inside: avoid;
@@ -332,18 +367,18 @@ tbody tr:nth-child(even) { background: #f8fafc; }
   display: block;
   width: 100%;
   height: auto;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid #dedfe7;
 }
 .figure-cap {
   padding: 4.5px 7px;
   font-size: 7.4pt;
-  color: #334155;
-  background: #f8fafc;
+  color: #565966;
+  background: #fafafd;
   line-height: 1.34;
 }
 .svg-wrap {
-  border: 1px solid #cbd5e1;
-  border-radius: 6px;
+  border: 1px solid #dedfe7;
+  border-radius: 5px;
   padding: 6px 7px;
   background: #ffffff;
   margin: 5px 0 7px 0;
@@ -351,21 +386,21 @@ tbody tr:nth-child(even) { background: #f8fafc; }
 }
 .svg-cap {
   font-size: 7.4pt;
-  color: #475569;
+  color: #565966;
   margin-top: 3px;
   line-height: 1.34;
 }
 .mono { font-family: "JetBrains Mono", Consolas, monospace; font-size: 7.8pt; }
-.foot-note { font-size: 7.4pt; color: #475569; line-height: 1.35; margin: 3px 0 5px 0; }
+.foot-note { font-size: 7.4pt; color: #565966; line-height: 1.35; margin: 3px 0 5px 0; }
 """
 
 
-def _multiline(x, y, text, size=8.0, fill="#0f172a", bold_first=True, step=11.5):
+def _multiline(x, y, text, size=8.0, fill="#15161d", bold_first=True, step=11.5):
     lines = text.split("\n")
     out = []
     for idx, ln in enumerate(lines):
         fw = "700" if (bold_first and idx == 0) else "400"
-        col = fill if idx == 0 else "#334155"
+        col = fill if idx == 0 else "#565966"
         out.append(f'<text x="{x}" y="{y + idx * step}" font-size="{size}" font-weight="{fw}" fill="{col}">{ln}</text>')
     return "\n".join(out)
 
@@ -401,41 +436,41 @@ def capacity_chart_svg(lang: str = "vi") -> str:
 
     return f"""
 <svg viewBox="0 0 760 124" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Be Vietnam Pro, Segoe UI, Arial, sans-serif">
-  <text x="10" y="13" font-size="8.2" font-weight="800" fill="#0a2540">{title}</text>
+  <text x="10" y="13" font-size="8.2" font-weight="800" fill="#15161d">{title}</text>
   <!-- Legend -->
-  <rect x="10" y="20" width="10" height="8" rx="2" fill="#0052cc"/>
-  <text x="25" y="27" font-size="7.2" fill="#334155">{leg1}</text>
-  <rect x="365" y="20" width="10" height="8" rx="2" fill="#0d9488"/>
-  <text x="380" y="27" font-size="7.2" fill="#0f766e" font-weight="600">{leg2}</text>
+  <rect x="10" y="20" width="10" height="8" rx="2" fill="#405bff"/>
+  <text x="25" y="27" font-size="7.2" fill="#565966">{leg1}</text>
+  <rect x="365" y="20" width="10" height="8" rx="2" fill="#059669"/>
+  <text x="380" y="27" font-size="7.2" fill="#059669" font-weight="600">{leg2}</text>
 
   <!-- Row 1: 2496h = 540px -->
-  <text x="10" y="49" font-size="8.0" font-weight="700" fill="#0f172a">{r1}</text>
-  <rect x="195" y="36" width="540" height="19" rx="3.5" fill="#334155"/>
+  <text x="10" y="49" font-size="8.0" font-weight="700" fill="#15161d">{r1}</text>
+  <rect x="195" y="36" width="540" height="19" rx="3.5" fill="#15161d"/>
   <text x="465" y="48.5" text-anchor="middle" font-size="7.6" font-weight="700" fill="#ffffff">{r1_used}</text>
 
   <!-- Row 2: 1872h = 405px, 624h = 135px -->
-  <text x="10" y="75" font-size="8.0" font-weight="700" fill="#0f172a">{r2}</text>
-  <rect x="195" y="62" width="405" height="19" rx="3.5" fill="#0052cc"/>
+  <text x="10" y="75" font-size="8.0" font-weight="700" fill="#15161d">{r2}</text>
+  <rect x="195" y="62" width="405" height="19" rx="3.5" fill="#405bff"/>
   <text x="397" y="74.5" text-anchor="middle" font-size="7.6" font-weight="700" fill="#ffffff">{r2_used}</text>
-  <rect x="602" y="62" width="133" height="19" rx="3.5" fill="#0d9488"/>
+  <rect x="602" y="62" width="133" height="19" rx="3.5" fill="#059669"/>
   <text x="668" y="74.5" text-anchor="middle" font-size="7.0" font-weight="700" fill="#ffffff">{r2_spare}</text>
 
   <!-- Row 3: 1996.8h = 432px, 499.2h = 108px -->
-  <text x="10" y="101" font-size="8.0" font-weight="700" fill="#0f172a">{r3}</text>
-  <rect x="195" y="88" width="432" height="19" rx="3.5" fill="#0052cc"/>
+  <text x="10" y="101" font-size="8.0" font-weight="700" fill="#15161d">{r3}</text>
+  <rect x="195" y="88" width="432" height="19" rx="3.5" fill="#405bff"/>
   <text x="411" y="100.5" text-anchor="middle" font-size="7.6" font-weight="700" fill="#ffffff">{r3_used}</text>
-  <rect x="629" y="88" width="106" height="19" rx="3.5" fill="#0d9488"/>
+  <rect x="629" y="88" width="106" height="19" rx="3.5" fill="#059669"/>
   <text x="682" y="100.5" text-anchor="middle" font-size="6.8" font-weight="700" fill="#ffffff">{r3_spare}</text>
 
   <!-- Cap dashed guide at 2496h -->
   <line x1="735" y1="33" x2="735" y2="112" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="3 2"/>
-  <text x="733" y="120" text-anchor="end" font-size="6.9" font-weight="700" fill="#b91c1c">{cap_lbl}</text>
+  <text x="733" y="120" text-anchor="end" font-size="6.9" font-weight="700" fill="#dc2626">{cap_lbl}</text>
 </svg>
 """
 
 
 def ai_pipeline_svg(lang: str = "vi") -> str:
-    """End-to-End Hybrid Neuro-Symbolic AI Pipeline SVG with explicit arrows and guardrails."""
+    """End-to-End Hybrid Neuro-Symbolic AI Pipeline SVG unified to Obsidian + Electric Indigo brand palette."""
     if lang == "vi":
         hdr = "LUỒNG XỬ LÝ AI LAI (HYBRID NEURO-SYMBOLIC PIPELINE) CHO 01 BỘ E-HSMT 186 TRANG"
         s1 = "1. Nạp & Phân loại\nPDF E-HSMT + Phụ lục\n• Text -> pdfplumber\n• Scan -> SmartReader\n• Giữ [page, bbox]"
@@ -454,23 +489,23 @@ def ai_pipeline_svg(lang: str = "vi") -> str:
         bot = "Strict Neuro-Symbolic Isolation: All 36-mo lookbacks, min values, bond dates, Webform↔PDF parity & staff overlaps run in deterministic Python (zero tokens · zero hallucination)."
 
     boxes = [
-        (10, "#e8f1ff", "#0052cc", "#0052cc", s1),
-        (158, "#f0fdfa", "#0d7a6f", "#0d7a6f", s2),
-        (306, "#eef2ff", "#4338ca", "#4338ca", s3),
+        (10, "#f3f5ff", "#405bff", "#405bff", s1),
+        (158, "#f8f9fc", "#565966", "#15161d", s2),
+        (306, "#eef1ff", "#405bff", "#405bff", s3),
         (454, "#fffbeb", "#d97706", "#b45309", s4),
         (602, "#ecfdf5", "#059669", "#047857", s5),
     ]
-    parts = [f'<text x="10" y="16" font-size="8.3" font-weight="800" fill="#0a2540">{hdr}</text>']
+    parts = [f'<text x="10" y="16" font-size="8.3" font-weight="800" fill="#15161d">{hdr}</text>']
     for i, (x, bg, bdr, clr, txt) in enumerate(boxes):
-        parts.append(f'<rect x="{x}" y="25" width="136" height="82" rx="5" fill="{bg}" stroke="{bdr}" stroke-width="1.2"/>')
+        parts.append(f'<rect x="{x}" y="25" width="136" height="82" rx="5" fill="{bg}" stroke="{bdr}" stroke-width="1.15"/>')
         parts.append(_multiline(x + 7, 39, txt, size=7.5, fill=clr, step=12.5))
         if i < len(boxes) - 1:
             ax = x + 136
-            parts.append(f'<line x1="{ax}" y1="66" x2="{ax+10}" y2="66" stroke="#475569" stroke-width="1.5"/>')
-            parts.append(f'<polygon points="{ax+6},62 {ax+12},66 {ax+6},70" fill="#475569"/>')
+            parts.append(f'<line x1="{ax}" y1="66" x2="{ax+10}" y2="66" stroke="#565966" stroke-width="1.4"/>')
+            parts.append(f'<polygon points="{ax+6},62 {ax+12},66 {ax+6},70" fill="#565966"/>')
 
-    parts.append('<rect x="10" y="114" width="728" height="22" rx="4" fill="#0a2540"/>')
-    parts.append(f'<text x="374" y="128" text-anchor="middle" font-size="7.4" font-weight="600" fill="#e2e8f0">{bot}</text>')
+    parts.append('<rect x="10" y="114" width="728" height="22" rx="4" fill="#15161d"/>')
+    parts.append(f'<text x="374" y="128" text-anchor="middle" font-size="7.4" font-weight="600" fill="#e4e6f5">{bot}</text>')
     return f'<svg viewBox="0 0 748 142" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Be Vietnam Pro, Segoe UI, Arial, sans-serif">{"".join(parts)}</svg>'
 
 
@@ -479,49 +514,48 @@ def user_flow_svg(lang: str = "vi") -> str:
     if lang == "vi":
         hdr = "LUỒNG TƯƠNG TÁC 6 MÀN HÌNH FOCUS UX & ĐỒNG BỘ SINGLE SOURCE OF TRUTH (TÁCH STATE THEO MÃ GÓI)"
         steps = [
-            ("1. Gói thầu (Batch)", "Xếp hạng 5 gói động\nPhân công 2 KTS độc lập\nLọc GO / Có ĐK / RISK", "#0052cc", "#e8f1ff"),
-            ("2. Tổng quan", "Đồng hồ phù hợp 86/100\nViệc cần xử lý 1-click\nTóm tắt Audio 90s", "#0a2540", "#f1f5f9"),
-            ("3. Rà soát", "Ma trận E-HSMT + OCR\nPhụ lục Diff v1.0→v1.1\nCông văn TT 79/2025", "#0d7a6f", "#f0fdfa"),
-            ("4. Soạn thảo", "Thẻ nguồn Citation Lock\nTệp ngoài -> Chờ OCR\nWar-Room 3 Action", "#4338ca", "#eef2ff"),
-            ("5. Kiểm tra", "0/5 → 5/5 kiểm tra\nTách bảo lãnh & giá\nCổng Xuất JSON cứng", "#b91c1c", "#fef2f2"),
+            ("1. Gói thầu (Batch)", "Xếp hạng 5 gói động\nPhân công 2 KTS độc lập\nLọc GO / Có ĐK / RISK", "#405bff", "#f3f5ff"),
+            ("2. Tổng quan", "Đồng hồ phù hợp 86/100\nViệc cần xử lý 1-click\nTóm tắt Audio 90s", "#15161d", "#f8f9fc"),
+            ("3. Rà soát", "Ma trận E-HSMT + OCR\nPhụ lục Diff v1.0→v1.1\nCông văn TT 79/2025", "#405bff", "#eef1ff"),
+            ("4. Soạn thảo", "Thẻ nguồn Citation Lock\nTệp ngoài -> Chờ OCR\nWar-Room 3 Action", "#15161d", "#f8f9fc"),
+            ("5. Kiểm tra", "0/5 → 5/5 kiểm tra\nTách bảo lãnh & giá\nCổng Xuất JSON cứng", "#059669", "#ecfdf5"),
         ]
         vault_txt = "6. KHO NĂNG LỰC (SOVEREIGN VAULT · NĐ 356/2025): Hợp đồng 36 tháng + ngưỡng giá trị NL-03 · Lịch 4 nhân sự & VNPT eKYC · RBAC chặn Pháp chế xem CCCD"
         state_txt = "state.byTender[tenderId] (Đồng Nai 48,5T ∥ Cần Thơ 22,0T cô lập 100%)  ·  Đã kiểm định tự động: 19/19 E2E · 32/32 Cổng Xuất · 9 độ rộng 320px–1440px"
     else:
         hdr = "END-TO-END 6-SCREEN FOCUS UX JOURNEY & SINGLE-SOURCE-OF-TRUTH STATE FLOW (ISOLATED PER TENDER)"
         steps = [
-            ("1. Tenders (Batch)", "Dynamic 5-bid ranking\n2-GO separate architects\nGO / Cond / RISK filters", "#0052cc", "#e8f1ff"),
-            ("2. Overview", "86/100 Fit Dial hero\n1-click Action Worklist\n90s Audio Brief modal", "#0a2540", "#f1f5f9"),
-            ("3. Review", "E-HSMT Matrix + OCR\nAddendum Diff v1.0→v1.1\nCir. 79/2025 Letter", "#0d7a6f", "#f0fdfa"),
-            ("4. Drafting", "Citation Lock badges\nExt. file -> Pending OCR\nWar-Room 3 Actions", "#4338ca", "#eef2ff"),
-            ("5. Pre-Bid Audit", "0/5 → 5/5 checks\nSplit bond & price checks\nHard JSON Export Gate", "#b91c1c", "#fef2f2"),
+            ("1. Tenders (Batch)", "Dynamic 5-bid ranking\n2-GO separate architects\nGO / Cond / RISK filters", "#405bff", "#f3f5ff"),
+            ("2. Overview", "86/100 Fit Dial hero\n1-click Action Worklist\n90s Audio Brief modal", "#15161d", "#f8f9fc"),
+            ("3. Review", "E-HSMT Matrix + OCR\nAddendum Diff v1.0→v1.1\nCir. 79/2025 Letter", "#405bff", "#eef1ff"),
+            ("4. Drafting", "Citation Lock badges\nExt. file -> Pending OCR\nWar-Room 3 Actions", "#15161d", "#f8f9fc"),
+            ("5. Pre-Bid Audit", "0/5 → 5/5 checks\nSplit bond & price checks\nHard JSON Export Gate", "#059669", "#ecfdf5"),
         ]
         vault_txt = "6. SOVEREIGN CAPABILITY VAULT (LAW 91/2025 · DECREE 356/2025): 36-Mo + Min-Value Contracts (NL-03) · 4-Staff Calendar & VNPT eKYC · RBAC PII Masking"
         state_txt = "state.byTender[tenderId] (Dong Nai 48.5B ∥ Can Tho 22.0B 100% isolated)  ·  Automated QA: 19/19 E2E · 32/32 Gate · 9 viewports (320px–1440px)"
 
-    parts = [f'<text x="10" y="15" font-size="8.1" font-weight="800" fill="#0a2540">{hdr}</text>']
+    parts = [f'<text x="10" y="15" font-size="8.1" font-weight="800" fill="#15161d">{hdr}</text>']
     for i, (t, body, clr, bg) in enumerate(steps):
         x = 10 + i * 148
-        parts.append(f'<rect x="{x}" y="23" width="136" height="62" rx="5" fill="{bg}" stroke="{clr}" stroke-width="1.2"/>')
+        parts.append(f'<rect x="{x}" y="23" width="136" height="62" rx="5" fill="{bg}" stroke="{clr}" stroke-width="1.15"/>')
         parts.append(_multiline(x + 7, 36, f"{t}\n{body}", size=7.3, fill=clr, step=11.5))
         if i < len(steps) - 1:
             ax = x + 136
-            parts.append(f'<line x1="{ax}" y1="54" x2="{ax+10}" y2="54" stroke="#475569" stroke-width="1.4"/>')
-            parts.append(f'<polygon points="{ax+6},50 {ax+12},54 {ax+6},58" fill="#475569"/>')
-        # Bidirectional vertical connector to Vault bar
+            parts.append(f'<line x1="{ax}" y1="54" x2="{ax+10}" y2="54" stroke="#565966" stroke-width="1.4"/>')
+            parts.append(f'<polygon points="{ax+6},50 {ax+12},54 {ax+6},58" fill="#565966"/>')
         cx = x + 68
-        parts.append(f'<line x1="{cx}" y1="85" x2="{cx}" y2="95" stroke="#0d7a6f" stroke-width="1" stroke-dasharray="2 2"/>')
+        parts.append(f'<line x1="{cx}" y1="85" x2="{cx}" y2="95" stroke="#405bff" stroke-width="1" stroke-dasharray="2 2"/>')
 
-    parts.append('<rect x="10" y="95" width="728" height="22" rx="4" fill="#f0fdfa" stroke="#0d7a6f" stroke-width="1.2"/>')
-    parts.append(f'<text x="374" y="109" text-anchor="middle" font-size="7.4" font-weight="700" fill="#0f766e">{vault_txt}</text>')
+    parts.append('<rect x="10" y="95" width="728" height="22" rx="4" fill="#f3f5ff" stroke="#405bff" stroke-width="1.1"/>')
+    parts.append(f'<text x="374" y="109" text-anchor="middle" font-size="7.4" font-weight="700" fill="#405bff">{vault_txt}</text>')
 
-    parts.append('<rect x="10" y="121" width="728" height="20" rx="4" fill="#0a2540"/>')
-    parts.append(f'<text x="374" y="134" text-anchor="middle" font-size="7.2" font-weight="600" fill="#99f6e4">{state_txt}</text>')
+    parts.append('<rect x="10" y="121" width="728" height="20" rx="4" fill="#15161d"/>')
+    parts.append(f'<text x="374" y="134" text-anchor="middle" font-size="7.2" font-weight="600" fill="#8595ff">{state_txt}</text>')
     return f'<svg viewBox="0 0 748 146" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Be Vietnam Pro, Segoe UI, Arial, sans-serif">{"".join(parts)}</svg>'
 
 
 def architecture_svg(lang: str = "vi") -> str:
-    """Upgraded 5-Layer Dual-Sovereign Architecture SVG with sync/async flows, Async OCR Queue, and VPC boundary."""
+    """5-Layer Dual-Sovereign Architecture SVG unified to Obsidian + Electric Indigo brand palette."""
     if lang == "vi":
         l1 = "TẦNG 1 · GIAO DIỆN FOCUS UX THÍCH ỨNG VAI TRÒ (VNPT SmartUX SDK · Web App 320px–1440px)"
         l1_boxes = [
@@ -559,91 +593,91 @@ def architecture_svg(lang: str = "vi") -> str:
         l5_a_foot = "Domestic Public Sector · Telco · BFSI Sovereignty"
         l5_b_foot = "G-AsiaPacific AWS Premier Partner Co-Sell Ready"
 
-    def arrow_down(x, y1, y2, color="#0052cc"):
-        return f'<line x1="{x}" y1="{y1}" x2="{x}" y2="{y2-4}" stroke="{color}" stroke-width="1.5"/><polygon points="{x-4},{y2-5} {x},{y2} {x+4},{y2-5}" fill="{color}"/>'
+    def arrow_down(x, y1, y2, color="#405bff"):
+        return f'<line x1="{x}" y1="{y1}" x2="{x}" y2="{y2-4}" stroke="{color}" stroke-width="1.4"/><polygon points="{x-4},{y2-5} {x},{y2} {x+4},{y2-5}" fill="{color}"/>'
 
-    def arrow_bi(x, y1, y2, color="#0d7a6f"):
-        return f'<line x1="{x}" y1="{y1+4}" x2="{x}" y2="{y2-4}" stroke="{color}" stroke-width="1.5"/><polygon points="{x-4},{y1+5} {x},{y1} {x+4},{y1+5}" fill="{color}"/><polygon points="{x-4},{y2-5} {x},{y2} {x+4},{y2-5}" fill="{color}"/>'
+    def arrow_bi(x, y1, y2, color="#405bff"):
+        return f'<line x1="{x}" y1="{y1+4}" x2="{x}" y2="{y2-4}" stroke="{color}" stroke-width="1.4"/><polygon points="{x-4},{y1+5} {x},{y1} {x+4},{y1+5}" fill="{color}"/><polygon points="{x-4},{y2-5} {x},{y2} {x+4},{y2-5}" fill="{color}"/>'
 
     return f"""
 <svg viewBox="0 0 760 434" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Be Vietnam Pro, Segoe UI, Arial, sans-serif">
   <!-- Outer Private VPC Boundary -->
-  <rect x="2" y="2" width="756" height="430" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1" stroke-dasharray="5 3"/>
+  <rect x="2" y="2" width="756" height="430" rx="8" fill="#ffffff" stroke="#b5b9cf" stroke-width="1" stroke-dasharray="5 3"/>
 
   <!-- Layer 1 -->
-  <rect x="10" y="10" width="740" height="60" rx="6" fill="#f0f9ff" stroke="#0052cc" stroke-width="1.2"/>
-  <text x="20" y="24" font-size="8.2" font-weight="800" fill="#0052cc">{l1}</text>
-  <rect x="20" y="30" width="230" height="32" rx="4" fill="#ffffff" stroke="#93c5fd"/>
+  <rect x="10" y="10" width="740" height="60" rx="6" fill="#f4f5fa" stroke="#405bff" stroke-width="1.15"/>
+  <text x="20" y="24" font-size="8.2" font-weight="800" fill="#405bff">{l1}</text>
+  <rect x="20" y="30" width="230" height="32" rx="4" fill="#ffffff" stroke="#c5cfff"/>
   {_multiline(29, 43, l1_boxes[0], 7.8)}
-  <rect x="265" y="30" width="230" height="32" rx="4" fill="#ffffff" stroke="#93c5fd"/>
+  <rect x="265" y="30" width="230" height="32" rx="4" fill="#ffffff" stroke="#c5cfff"/>
   {_multiline(274, 43, l1_boxes[1], 7.8)}
-  <rect x="510" y="30" width="230" height="32" rx="4" fill="#ffffff" stroke="#93c5fd"/>
+  <rect x="510" y="30" width="230" height="32" rx="4" fill="#ffffff" stroke="#c5cfff"/>
   {_multiline(519, 43, l1_boxes[2], 7.8)}
 
-  {arrow_bi(185, 70, 82, "#0052cc")}
-  {arrow_bi(380, 70, 82, "#0052cc")}
-  {arrow_bi(575, 70, 82, "#0052cc")}
+  {arrow_bi(185, 70, 82, "#405bff")}
+  {arrow_bi(380, 70, 82, "#405bff")}
+  {arrow_bi(575, 70, 82, "#405bff")}
 
   <!-- Layer 2 -->
-  <rect x="10" y="82" width="740" height="27" rx="5" fill="#0a2540"/>
+  <rect x="10" y="82" width="740" height="27" rx="5" fill="#15161d"/>
   <text x="380" y="99" text-anchor="middle" font-size="8.1" font-weight="700" fill="#ffffff">{l2}</text>
 
-  {arrow_down(135, 109, 121, "#0a2540")}
-  {arrow_bi(380, 109, 121, "#0a2540")}
-  {arrow_bi(625, 109, 121, "#0a2540")}
+  {arrow_down(135, 109, 121, "#15161d")}
+  {arrow_bi(380, 109, 121, "#15161d")}
+  {arrow_bi(625, 109, 121, "#15161d")}
 
   <!-- Layer 3 -->
-  <rect x="10" y="121" width="740" height="108" rx="6" fill="#f8fafc" stroke="#0a2540" stroke-width="1.2"/>
-  <text x="20" y="136" font-size="8.2" font-weight="800" fill="#0a2540">{l3}</text>
-  <rect x="20" y="143" width="224" height="78" rx="5" fill="#e8f1ff" stroke="#0052cc"/>
-  {_multiline(28, 156, l3_a, 7.6, "#0052cc", step=11.8)}
-  <line x1="244" y1="182" x2="262" y2="182" stroke="#475569" stroke-width="1.5"/>
-  <polygon points="258,178 264,182 258,186" fill="#475569"/>
+  <rect x="10" y="121" width="740" height="108" rx="6" fill="#fafafd" stroke="#15161d" stroke-width="1.15"/>
+  <text x="20" y="136" font-size="8.2" font-weight="800" fill="#15161d">{l3}</text>
+  <rect x="20" y="143" width="224" height="78" rx="5" fill="#eef1ff" stroke="#405bff"/>
+  {_multiline(28, 156, l3_a, 7.6, "#405bff", step=11.8)}
+  <line x1="244" y1="182" x2="262" y2="182" stroke="#565966" stroke-width="1.4"/>
+  <polygon points="258,178 264,182 258,186" fill="#565966"/>
   <rect x="266" y="143" width="228" height="78" rx="5" fill="#fef2f2" stroke="#dc2626"/>
   {_multiline(274, 156, l3_b, 7.6, "#b91c1c", step=11.8)}
-  <line x1="494" y1="182" x2="512" y2="182" stroke="#475569" stroke-width="1.5"/>
-  <polygon points="508,178 514,182 508,186" fill="#475569"/>
+  <line x1="494" y1="182" x2="512" y2="182" stroke="#565966" stroke-width="1.4"/>
+  <polygon points="508,178 514,182 508,186" fill="#565966"/>
   <rect x="516" y="143" width="224" height="78" rx="5" fill="#fffbeb" stroke="#d97706"/>
   {_multiline(524, 156, l3_c, 7.6, "#b45309", step=11.8)}
 
-  {arrow_bi(132, 229, 241, "#0052cc")}
-  {arrow_bi(380, 229, 241, "#0052cc")}
-  {arrow_bi(628, 229, 241, "#0d7a6f")}
+  {arrow_bi(132, 229, 241, "#405bff")}
+  {arrow_bi(380, 229, 241, "#405bff")}
+  {arrow_bi(628, 229, 241, "#15161d")}
 
   <!-- Layer 4 -->
-  <rect x="10" y="241" width="740" height="72" rx="6" fill="#e8f1ff" stroke="#0052cc" stroke-width="1.2"/>
-  <text x="20" y="256" font-size="8.2" font-weight="800" fill="#0052cc">{l4}</text>
-  <rect x="20" y="264" width="138" height="40" rx="4" fill="#0052cc"/>
+  <rect x="10" y="241" width="740" height="72" rx="6" fill="#f3f5ff" stroke="#405bff" stroke-width="1.15"/>
+  <text x="20" y="256" font-size="8.2" font-weight="800" fill="#405bff">{l4}</text>
+  <rect x="20" y="264" width="138" height="40" rx="4" fill="#405bff"/>
   <text x="89" y="280" text-anchor="middle" font-size="8.2" font-weight="700" fill="#fff">VNPT SmartReader</text>
-  <text x="89" y="294" text-anchor="middle" font-size="7.0" fill="#dbeafe">OCR · Extract · Summary [P0]</text>
+  <text x="89" y="294" text-anchor="middle" font-size="7.0" fill="#e4e6f5">OCR · Extract · Summary [P0]</text>
 
-  <rect x="166" y="264" width="142" height="40" rx="4" fill="#0052cc"/>
+  <rect x="166" y="264" width="142" height="40" rx="4" fill="#405bff"/>
   <text x="237" y="280" text-anchor="middle" font-size="8.2" font-weight="700" fill="#fff">VNPT SmartBot+</text>
-  <text x="237" y="294" text-anchor="middle" font-size="7.0" fill="#dbeafe">Dual Legal/Vault RAG [P0]</text>
+  <text x="237" y="294" text-anchor="middle" font-size="7.0" fill="#e4e6f5">Dual Legal/Vault RAG [P0]</text>
 
-  <rect x="316" y="264" width="138" height="40" rx="4" fill="#0d7a6f"/>
+  <rect x="316" y="264" width="138" height="40" rx="4" fill="#15161d"/>
   <text x="385" y="280" text-anchor="middle" font-size="8.2" font-weight="700" fill="#fff">VNPT SmartVoice</text>
-  <text x="385" y="294" text-anchor="middle" font-size="7.0" fill="#ccfbf1">STT · TTS · Summary [P1]</text>
+  <text x="385" y="294" text-anchor="middle" font-size="7.0" fill="#8595ff">STT · TTS · Summary [P1]</text>
 
-  <rect x="462" y="264" width="136" height="40" rx="4" fill="#0d7a6f"/>
+  <rect x="462" y="264" width="136" height="40" rx="4" fill="#15161d"/>
   <text x="530" y="280" text-anchor="middle" font-size="8.2" font-weight="700" fill="#fff">VNPT eKYC</text>
-  <text x="530" y="294" text-anchor="middle" font-size="7.0" fill="#ccfbf1">OCR · Liveness · Compare [P1]</text>
+  <text x="530" y="294" text-anchor="middle" font-size="7.0" fill="#8595ff">OCR · Liveness · Compare [P1]</text>
 
-  <rect x="606" y="264" width="134" height="40" rx="4" fill="#0d7a6f"/>
+  <rect x="606" y="264" width="134" height="40" rx="4" fill="#15161d"/>
   <text x="673" y="280" text-anchor="middle" font-size="8.2" font-weight="700" fill="#fff">VNPT SmartUX</text>
-  <text x="673" y="294" text-anchor="middle" font-size="7.0" fill="#ccfbf1">Behavior + RBAC SDK [P1]</text>
+  <text x="673" y="294" text-anchor="middle" font-size="7.0" fill="#8595ff">Behavior + RBAC SDK [P1]</text>
 
-  {arrow_bi(210, 313, 326, "#0d7a6f")}
-  {arrow_bi(550, 313, 326, "#0d7a6f")}
+  {arrow_bi(210, 313, 326, "#059669")}
+  {arrow_bi(550, 313, 326, "#405bff")}
 
   <!-- Layer 5 -->
-  <rect x="10" y="326" width="740" height="96" rx="6" fill="#f0fdfa" stroke="#0d7a6f" stroke-width="1.3"/>
-  <text x="20" y="342" font-size="8.2" font-weight="800" fill="#0d7a6f">{l5}</text>
-  <rect x="20" y="350" width="352" height="62" rx="5" fill="#ffffff" stroke="#0d7a6f" stroke-width="1.1"/>
-  {_multiline(30, 367, l5_a, 7.8, "#0a2540", step=14)}
-  <text x="30" y="401" font-size="7.2" fill="#0d7a6f" font-weight="700">{l5_a_foot}</text>
-  <rect x="388" y="350" width="352" height="62" rx="5" fill="#ffffff" stroke="#0052cc" stroke-width="1.1"/>
-  {_multiline(398, 367, l5_b, 7.8, "#0052cc", step=14)}
-  <text x="398" y="401" font-size="7.2" fill="#0052cc" font-weight="700">{l5_b_foot}</text>
+  <rect x="10" y="326" width="740" height="96" rx="6" fill="#fafafd" stroke="#059669" stroke-width="1.2"/>
+  <text x="20" y="342" font-size="8.2" font-weight="800" fill="#059669">{l5}</text>
+  <rect x="20" y="350" width="352" height="62" rx="5" fill="#ffffff" stroke="#059669" stroke-width="1.1"/>
+  {_multiline(30, 367, l5_a, 7.8, "#15161d", step=14)}
+  <text x="30" y="401" font-size="7.2" fill="#059669" font-weight="700">{l5_a_foot}</text>
+  <rect x="388" y="350" width="352" height="62" rx="5" fill="#ffffff" stroke="#405bff" stroke-width="1.1"/>
+  {_multiline(398, 367, l5_b, 7.8, "#405bff", step=14)}
+  <text x="398" y="401" font-size="7.2" fill="#405bff" font-weight="700">{l5_b_foot}</text>
 </svg>
 """
