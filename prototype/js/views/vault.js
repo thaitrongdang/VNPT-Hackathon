@@ -1,168 +1,131 @@
 import { PRIVACY_LEGAL_NOTE, VAULT_PERSONNEL } from '../data.js';
-import { ICON_LOCK, ICON_SEARCH } from '../icons.js?v=7.0';
+import { escapeHtml, icon } from '../ui.js';
+
+const staffAssignments = {
+  'Phạm Q. B.': { id: 'IB2500489210-00', project: 'Đồng Nai', pending: 'Ưu tiên' },
+  'Trần Q. T.': { id: 'IB2500491044-00', project: 'Cần Thơ', pending: 'Dự phòng' }
+};
+
+function assignment(person, state) {
+  const slot = staffAssignments[person.name];
+  if (!slot) return person.allocation;
+  const assigned = state.getTenderState(slot.id).flags['RED-02'].resolved;
+  return `${assigned ? 'Đã bố trí' : slot.pending} — ${slot.project} · Q1/2027`;
+}
+
+function normalize(value) {
+  return value.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/đ/g, 'd');
+}
+
+function personRow(person, showFullId) {
+  const { name, role, certs, ekycStatus, schedule } = person;
+  const initials = name[0] + name.split(' ').at(-1)[0];
+  const [availability, project] = schedule.split(' — ');
+  return `
+    <tr>
+      <td>
+        <div class="vault-person">
+          <span class="vault-initials" aria-hidden="true">${escapeHtml(initials)}</span>
+          <div>
+            <strong>${escapeHtml(name)}</strong>
+            <small class="code-id">CCCD: ${escapeHtml(showFullId ? person.fullId : person.maskedId)}</small>
+          </div>
+        </div>
+      </td>
+      <td>
+        <span title="${escapeHtml(role)}">${escapeHtml(role.split(' (')[0])}</span>
+        <small>${escapeHtml(certs)}</small>
+      </td>
+      <td>
+        <span class="flag" title="${escapeHtml(ekycStatus)}">${icon('shield', 16)}
+          ${ekycStatus.includes('eKYC') ? 'VNPT eKYC' : 'HR nội bộ'}
+        </span>
+      </td>
+      <td>
+        <strong>${escapeHtml(availability)}</strong>
+        ${project ? `<small>${escapeHtml(project)}</small>` : ''}
+      </td>
+    </tr>`;
+}
+
+function contractRow(contract) {
+  const { code, title, ocrSource, value, completedDate, validityLabel, isValid } = contract;
+  return `
+    <tr>
+      <td>
+        <div class="vault-document">
+          <span class="code-id">${escapeHtml(code)}</span>
+          <strong>${escapeHtml(title)}</strong>
+          <small>${escapeHtml(ocrSource)}</small>
+        </div>
+      </td>
+      <td class="num"><strong>${escapeHtml(value)}</strong></td>
+      <td class="num">${escapeHtml(completedDate)}</td>
+      <td>
+        <span class="${isValid ? 'done-label' : 'vault-expired'}">
+          ${icon(isValid ? 'check' : 'clock', 16)} ${escapeHtml(validityLabel)}
+        </span>
+      </td>
+    </tr>`;
+}
 
 export function renderVault(state) {
   const tender = state.getActiveTender();
-  const canUnmask = state.role === 'admin';
-  const showFullId = canUnmask && !state.maskPii;
-  const minValLabel = String(tender.nl03MinBillion).replace('.', ',');
-  const query = (state.vaultSearch || '').trim().toLowerCase();
-
-  const filteredPersonnel = VAULT_PERSONNEL.filter(p => {
-    if (!query) return true;
-    return (
-      p.name.toLowerCase().includes(query) ||
-      p.role.toLowerCase().includes(query) ||
-      p.certs.toLowerCase().includes(query) ||
-      p.allocation.toLowerCase().includes(query)
-    );
-  });
-
-  const personnelRows = filteredPersonnel.map(p => `
-    <tr>
-      <td>
-        <div class="row-title">${p.name}</div>
-        <div class="row-sub">CCCD: <span class="code-id">${showFullId ? p.fullId : p.maskedId}</span></div>
-      </td>
-      <td>
-        <div style="color:var(--text-primary); font-weight:500;">${p.role}</div>
-        <div class="row-sub">${p.certs}</div>
-      </td>
-      <td>
-        <span class="status-inline">
-          <span class="status-dot ${p.ekycStatus.includes('eKYC') ? 'dot-info' : 'dot-ok'}"></span>
-          <span>${p.ekycStatus}</span>
-        </span>
-      </td>
-      <td>
-        <span class="status-inline">
-          <span class="status-dot ${p.available ? 'dot-ok' : 'dot-err'}"></span>
-          <span class="${p.available ? 'text-ok' : 'text-err'}">${p.allocation}</span>
-        </span>
-      </td>
-    </tr>
-  `).join('');
-
-  const contractsWithEval = state.getEvaluatedContracts();
-  const validCount = contractsWithEval.filter(c => c.isValid).length;
-
-  const filteredContracts = contractsWithEval.filter(c => {
-    if (!query) return true;
-    return (
-      c.code.toLowerCase().includes(query) ||
-      c.title.toLowerCase().includes(query) ||
-      c.completedDate.toLowerCase().includes(query) ||
-      c.validityLabel.toLowerCase().includes(query)
-    );
-  });
-
-  const contractRows = filteredContracts.map(c => `
-    <tr>
-      <td class="code-id" style="color:var(--accent-link); white-space:nowrap;">${c.code}</td>
-      <td>
-        <div class="row-title">${c.title}</div>
-        <div class="row-sub">${c.ocrSource}</div>
-      </td>
-      <td class="num-col num" style="font-weight:500; white-space:nowrap; color:var(--text-bright);">${c.value}</td>
-      <td class="num" style="white-space:nowrap; color:var(--text-secondary);">${c.completedDate}</td>
-      <td>
-        <span class="status-inline">
-          <span class="status-dot ${c.isValid ? 'dot-ok' : 'dot-err'}"></span>
-          <span class="${c.isValid ? 'text-ok' : 'text-err'}">${c.validityLabel}</span>
-        </span>
-      </td>
-    </tr>
-  `).join('');
+  const showFullId = state.role === 'admin' && !state.maskPii;
+  const query = normalize(state.vaultSearch.trim());
+  const matches = (...fields) => !query || fields.some(value => normalize(value).includes(query));
+  const people = VAULT_PERSONNEL
+    .map(p => ({ ...p, schedule: assignment(p, state) }))
+    .filter(p => matches(p.name, p.role, p.certs, p.ekycStatus, p.schedule));
+  const contracts = state.getEvaluatedContracts();
+  const validCount = contracts.filter(c => c.isValid).length;
+  const results = contracts.filter(c => matches(c.code, c.title, c.completedDate, c.value, c.validityLabel));
+  const minimum = tender.nl03MinBillion.toLocaleString('vi-VN');
 
   return `
     <div class="page-bar">
       <div>
-        <h1 class="page-title">Kho năng lực &amp; Nhân sự</h1>
-        <div class="page-meta">
-          <span class="meta-item">Lưu trữ trên <strong>${state.cloud === 'vnpt' ? 'VNPT Cloud (ATTT Cấp 3)' : 'AWS Private VPC (GAPV)'}</strong></span>
-          <span class="meta-item">${PRIVACY_LEGAL_NOTE}</span>
-        </div>
+        <div class="eyebrow">${state.cloud === 'vnpt' ? 'VNPT Cloud · ATTT cấp 3' : 'AWS Private VPC · GAPV'}</div>
+        <h1 class="page-title">Kho năng lực</h1>
       </div>
-      <div class="page-actions">
-        <button class="btn btn-secondary" type="button" data-action="toggle-pii">
-          ${ICON_LOCK}<span>Hiển thị CCCD gốc (Chỉ Admin)</span>
+      <label class="search-field">
+        <span class="search-icon">${icon('search')}</span>
+        <input class="search-input" type="search" data-search="vault"
+               value="${escapeHtml(state.vaultSearch)}" placeholder="Tìm người, chứng chỉ, hợp đồng…"
+               aria-label="Tìm kiếm trong kho năng lực">
+      </label>
+    </div>
+
+    <section class="slab vault-people" aria-labelledby="staff-heading">
+      <div class="block-head">
+        <h2 id="staff-heading">Nhân sự chủ chốt <span class="vault-count num">${people.length}</span></h2>
+        <button class="btn btn-secondary btn-sm" type="button" data-action="toggle-pii"
+                title="${escapeHtml(PRIVACY_LEGAL_NOTE)}" aria-pressed="${showFullId}">
+          ${icon('shield')} ${showFullId ? 'Ẩn số CCCD' : 'Xem CCCD · Admin'}
         </button>
       </div>
-    </div>
-
-    <div class="toolbar-row">
-      <div class="search-field">
-        ${ICON_SEARCH}
-        <input
-          type="search"
-          class="search-input"
-          data-search="vault"
-          value="${state.vaultSearch.replace(/"/g, '&quot;')}"
-          placeholder="Tìm nhân sự, chứng chỉ, số hợp đồng..."
-          aria-label="Tìm kiếm trong Kho năng lực"
-        />
-      </div>
-      <span class="num" style="font-size:var(--fs-xs); color:var(--text-muted);">
-        Đang tính hiệu lực 36 tháng theo gói <span class="code-id" style="color:var(--text-primary);">${tender.id}</span> (${tender.cutoff36m} – ${tender.closingDate})
-      </span>
-    </div>
-
-    <section class="panel" aria-label="Danh sách nhân sự chủ chốt">
-      <div class="panel-header">
-        <div style="display:flex; align-items:center; gap:10px;">
-          <span class="ld-index-chip ld-chip-cyan">NS</span>
-          <div>
-            <h2 class="panel-title">Nhân sự chủ chốt &amp; Xác thực hồ sơ (${VAULT_PERSONNEL.length})</h2>
-            <div class="panel-sub">Tách bạch hồ sơ nhân sự nội bộ (HR) và chuyên gia liên danh xác thực qua VNPT eKYC</div>
-          </div>
-        </div>
-        <span class="status-inline"><span class="status-dot dot-ok"></span><span>Đang che số CCCD theo NĐ 356/2025</span></span>
-      </div>
-      <div class="table-wrap">
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th>Họ tên &amp; Định danh</th>
-              <th>Chức danh &amp; Chứng chỉ</th>
-              <th>Nguồn xác thực</th>
-              <th>Lịch phân bổ dự án</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${personnelRows || '<tr><td colspan="4" class="empty-cell">Không tìm thấy nhân sự khớp từ khóa.</td></tr>'}
-          </tbody>
-        </table>
-      </div>
+      <table class="vault-table" aria-labelledby="staff-heading">
+        <thead><tr><th>Nhân sự</th><th>Chuyên môn</th><th>Xác thực</th><th>Lịch phân bổ</th></tr></thead>
+        <tbody>${people.map(p => personRow(p, showFullId)).join('') ||
+            '<tr><td colspan="4">Không tìm thấy nhân sự phù hợp.</td></tr>'}</tbody>
+      </table>
     </section>
 
-    <section class="panel" aria-label="Danh mục hợp đồng tương tự">
-      <div class="panel-header">
+    <section class="paper vault-contracts" aria-labelledby="contracts-heading">
+      <div class="block-head">
         <div>
-          <h2 class="panel-title num">Hợp đồng tương tự — Đối chiếu gói ${tender.id}</h2>
-          <div class="panel-sub num">
-            Yêu cầu NL-03: Nghiệm thu từ ${tender.cutoff36m} đến ${tender.closingDate} và giá trị ≥ ${minValLabel} tỷ VNĐ · Hiện đạt <strong>${validCount}/2 hợp đồng</strong>
-          </div>
+          <h2 id="contracts-heading">Hợp đồng tương tự <span class="vault-count num">${validCount}/2</span></h2>
+          <p class="num">NL-03 yêu cầu hai hợp đồng từ ${minimum} tỷ đồng, nghiệm thu trong kỳ ${tender.cutoff36m} – ${tender.closingDate}.</p>
         </div>
-        ${validCount < 2
-          ? '<button class="btn btn-primary btn-sm" type="button" data-action="add-valid-contract">Bổ sung HĐ 09/2024 (15/05/2024)</button>'
-          : '<span class="status-inline"><span class="status-dot dot-ok"></span><span class="text-ok">Đủ 2/2 hợp đồng hợp lệ</span></span>'}
+        ${validCount < 2 && !state.getTenderState().standbyContractAdded
+          ? `<button class="btn btn-primary" type="button" data-action="add-valid-contract">${icon('plus')} Bổ sung HĐ 09/2024</button>`
+          : validCount >= 2 ? `<span class="done-label">${icon('check')} Đủ hợp đồng</span>`
+            : '<strong>Chưa đủ hợp đồng hợp lệ</strong>'}
       </div>
-      <div class="table-wrap">
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th>Số hợp đồng</th>
-              <th>Tên dự án &amp; Nguồn đối chiếu</th>
-              <th class="num-col">Giá trị nghiệm thu</th>
-              <th>Hoàn thành</th>
-              <th>Kết luận hiệu lực</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${contractRows || '<tr><td colspan="5" class="empty-cell">Không tìm thấy hợp đồng khớp từ khóa.</td></tr>'}
-          </tbody>
-        </table>
-      </div>
-    </section>
-  `;
+      <table class="vault-table" aria-labelledby="contracts-heading">
+        <thead><tr><th>Hợp đồng và nguồn</th><th>Giá trị</th><th>Nghiệm thu</th><th>Đối chiếu</th></tr></thead>
+        <tbody>${results.map(contractRow).join('') ||
+            '<tr><td colspan="4">Không tìm thấy hợp đồng phù hợp.</td></tr>'}</tbody>
+      </table>
+    </section>`;
 }

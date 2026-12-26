@@ -1,5 +1,17 @@
 # AegisBid OS v3.1 — VNPT AI Hackathon 2026 (Track 1 · Topic 06)
 
+## Xem thử giao diện
+
+Chạy `python -m http.server 8080 --bind 127.0.0.1 --directory prototype` từ thư mục gốc rồi mở [AegisBid](http://127.0.0.1:8080/). Bản thử dùng dữ liệu mô phỏng.
+
+Trong **Tổng quan** của gói Đồng Nai, chọn **Thêm HĐ 09/2024**. Số việc cần xử lý sẽ giảm từ 4 xuống 3. Chọn **Đối chiếu** để chuyển tới mục bảo lãnh trong màn **Kiểm tra**.
+
+[Xem giao diện điện thoại](docs/ui/mobile.png)
+
+![Tổng quan gói Đồng Nai với điểm phù hợp và các việc cần xử lý](docs/ui/overview.png)
+
+---
+
 > **Hệ điều hành Đấu thầu Có Chủ quyền & Kiểm toán Phản biện Đa tác nhân AI cho Doanh nghiệp Việt Nam**  
 > *Sovereign Bidding Intelligence & Multi-Agent Adversarial Tender Audit OS for Vietnamese Enterprises*
 
@@ -29,9 +41,8 @@
 ## 2. Chạy Interactive Prototype v3.1 & Bộ Kiểm thử Tự động (`tests/`)
 
 ```powershell
-cd prototype
-python -m http.server 8080
-# Mở http://localhost:8080/index.html
+python -m http.server 8080 --bind 127.0.0.1 --directory prototype
+# Mở http://127.0.0.1:8080/
 ```
 
 ### Các bảo đảm kỹ thuật đã kiểm thử tự động trên v3.1
@@ -45,6 +56,7 @@ python -m http.server 8080
 
 ```powershell
 python tests/test_prototype_e2e.py
+python tests/test_workspace_ui.py
 ```
 
 ---

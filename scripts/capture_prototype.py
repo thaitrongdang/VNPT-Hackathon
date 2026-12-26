@@ -125,10 +125,13 @@ def main():
 
         # Quick responsive check at 375px mobile width
         page.set_viewport_size({"width": 375, "height": 812})
-        page.click('button[data-view="overview"]', force=True)
+        page.click('#mobileMenuBtn')
+        page.click('button[data-view="overview"]')
+        page.locator('main[data-screen="overview"] h1').wait_for()
         page.wait_for_timeout(200)
         overflow_x = page.evaluate("document.documentElement.scrollWidth > document.documentElement.clientWidth + 4")
         print(f"Mobile 375px horizontal overflow: {overflow_x}")
+        assert not overflow_x, "Overview overflows the 375px viewport"
 
         browser.close()
 

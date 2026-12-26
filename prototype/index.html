@@ -1,135 +1,71 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AegisBid — Quản lý &amp; Kiểm tra Hồ sơ Dự thầu</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111214'/%3E%3Crect x='2' y='2' width='28' height='28' rx='5' fill='%23d2ff37'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%23111214' font-family='sans-serif' font-weight='700' font-size='13'%3EAB%3C/text%3E%3C/svg%3E" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles/tokens.css?v=8.0" />
-  <link rel="stylesheet" href="./styles/layout.css?v=8.0" />
-  <link rel="stylesheet" href="./styles/components.css?v=8.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0e0e0e">
+  <title>AegisBid · Tổng quan</title>
+  <link rel="icon" href="./logo.svg">
+  <link rel="preload" href="./fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fonts/inter-vietnamese-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./styles/tokens.css">
+  <link rel="stylesheet" href="./styles/layout.css">
+  <link rel="stylesheet" href="./styles/components.css">
+  <link rel="stylesheet" href="./styles/overview.css">
+  <link rel="stylesheet" href="./styles/editor.css">
+  <link rel="stylesheet" href="./styles/vault.css">
+  <link rel="stylesheet" href="./styles/tenders.css">
 </head>
 <body>
-  <div class="app-frame">
-    <!-- Left Jet-Black Mission-Control Rail (LaunchDarkly 2026 Chrome) -->
-    <aside class="sidebar" id="sidebar" aria-label="Điều hướng chính">
-      <div class="rail-header">
-        <div class="brand-row">
-          <span class="brand-logo" aria-hidden="true">
-            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8h10M8.5 3.5 13 8l-4.5 4.5"/><path d="M5 4.5 8.5 8 5 11.5"/></svg>
-          </span>
-          <span class="brand-name">AegisBid</span>
-        </div>
-
-        <label class="switcher-field">
-          <span class="switcher-label">Hồ sơ đang mở</span>
-          <select id="activeTenderSelect" class="rail-select" aria-label="Chuyển nhanh gói thầu đang làm việc">
-            <option value="IB2500489210-00">Đồng Nai · 48,5 tỷ (9210-00)</option>
-            <option value="IB2500491044-00">Cần Thơ · 22,0 tỷ (1044-00)</option>
-          </select>
-        </label>
-      </div>
-
-      <nav class="sidebar-nav" role="navigation" aria-label="Phân hệ nghiệp vụ">
-        <div class="nav-group">
-          <div class="nav-group-title">Danh mục chung</div>
-          <button class="nav-item" data-view="triage">
-            <span class="nav-item-label">Danh sách gói thầu</span>
-            <span class="nav-count num">5</span>
-          </button>
-          <button class="nav-item" data-view="vault">
-            <span class="nav-item-label">Kho năng lực &amp; Nhân sự</span>
-            <span class="nav-count num">4</span>
-          </button>
-        </div>
-
-        <div class="nav-group">
-          <div class="nav-group-title" id="rail-tender-heading">Chi tiết hồ sơ</div>
-          <button class="nav-item" data-view="overview" aria-current="page">
-            <span class="nav-item-label">Tổng quan &amp; Điều kiện</span>
-            <span class="nav-count num" id="nav-fit-score">86/100</span>
-          </button>
-          <button class="nav-item" data-view="shredder">
-            <span class="nav-item-label">Rà soát E-HSMT</span>
-            <span class="nav-count num" id="nav-trap-count">2 lưu ý</span>
-          </button>
-          <button class="nav-item" data-view="drafting">
-            <span class="nav-item-label">Soạn thảo trả lời</span>
-            <span class="nav-count num" id="nav-draft-count">1 khóa</span>
-          </button>
-          <button class="nav-item" data-view="audit">
-            <span class="nav-item-label">Kiểm tra &amp; Xuất hồ sơ</span>
-            <span class="nav-count danger num" id="nav-audit-count">4 lỗi</span>
-          </button>
-        </div>
+  <a class="skip" href="#appContent">Đến nội dung</a>
+  <header class="mast wrap">
+    <div class="bar">
+      <button class="brand" id="homeBtn" aria-label="AegisBid, về Tổng quan">
+        <img src="./logo.svg" alt="" width="34" height="34">AegisBid
+      </button>
+      <nav id="navigation" aria-label="Điều hướng chính">
+        <button data-view="triage" data-icon="folder">Gói thầu</button>
+        <button data-view="overview" data-icon="overview" aria-current="page">Tổng quan</button>
+        <button data-view="shredder" data-icon="search">Rà soát</button>
+        <button data-view="drafting" data-icon="pen">Soạn thảo</button>
+        <button data-view="audit" data-icon="shield">Kiểm tra <span id="nav-audit-count"></span></button>
+        <button data-view="vault" data-icon="vault">Kho năng lực</button>
       </nav>
-
-      <div class="rail-footer">
-        <label class="rail-setting">
-          <span>Góc nhìn (SmartUX)</span>
-          <select id="roleSelect" class="rail-select" aria-label="Chọn vai trò người dùng SmartUX">
-            <option value="bid_manager">Bid Manager / Kỹ sư giải pháp</option>
-            <option value="executive">Giám đốc Kinh doanh</option>
-            <option value="legal">Pháp chế &amp; Kiểm toán</option>
+      <div class="preferences">
+        <label class="cloud" title="Môi trường dữ liệu" data-icon="cloud">
+          <select id="cloudSelect" aria-label="Môi trường dữ liệu">
+            <option value="vnpt">VNPT Cloud</option>
+            <option value="aws">AWS Private VPC</option>
           </select>
         </label>
-        <label class="rail-setting">
-          <span>Môi trường dữ liệu</span>
-          <select id="cloudSelect" class="rail-select" aria-label="Chọn hạ tầng triển khai có chủ quyền">
-            <option value="vnpt">VNPT Cloud (ATTT Cấp 3)</option>
-            <option value="aws">AWS Private VPC (GAPV)</option>
+        <label class="role" title="Chọn vai trò">
+          <span id="avatar">BM</span><span data-icon="down"></span>
+          <select id="roleSelect" aria-label="Vai trò người dùng">
+            <option value="bid_manager">Quản lý thầu</option>
+            <option value="executive">Giám đốc kinh doanh</option>
+            <option value="legal">Pháp chế</option>
           </select>
         </label>
-        <div class="rail-status" id="sovereign-indicator">
-          <span class="status-dot dot-ok" aria-hidden="true"></span>
-          <span>VNPT Cloud · ATTT Cấp 3</span>
-        </div>
+        <button id="mobileMenuBtn" aria-label="Mở điều hướng" aria-controls="navigation" aria-expanded="false" data-icon="menu"></button>
       </div>
-    </aside>
-    <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
-
-    <!-- Main Bright Editorial Workspace -->
-    <div class="workspace-main">
-      <header class="app-topbar">
-        <div class="topbar-left">
-          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Mở menu điều hướng">
-            <svg class="ui-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/></svg>
-          </button>
-          <div class="breadcrumb-bar">
-            <button class="crumb-link" id="topBackTriageBtn" type="button">Gói thầu</button>
-            <span class="crumb-sep" aria-hidden="true">/</span>
-            <span class="tender-code-row code-id" id="topTenderCode">IB2500489210-00</span>
-            <span class="crumb-sep" id="topbarNameSep" aria-hidden="true">/</span>
-            <span class="tender-name" id="topTenderName">48,5 tỷ VNĐ · Đóng 08/01/2027</span>
-          </div>
-        </div>
-
-        <div class="topbar-right" id="topbarPrimarySlot"></div>
-      </header>
-
-      <main class="workspace-content" id="appContent" tabindex="-1"></main>
     </div>
-  </div>
-
-  <!-- Document / Detail Modal -->
-  <div class="modal-backdrop" id="modalBackdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  </header>
+  <div id="mobileShade" hidden></div>
+  <main class="wrap" id="appContent" tabindex="-1"></main>
+  <footer class="wrap">
+    <span>AegisBid <span class="sep">/</span> Dữ liệu mô phỏng</span>
+    <span id="sovereign-indicator"></span>
+  </footer>
+  <dialog id="modalBackdrop" aria-labelledby="modalTitle">
     <div class="modal-panel">
       <div class="modal-header">
-        <div class="modal-title-wrap">
-          <h2 class="modal-title" id="modalTitle">Tiêu đề</h2>
-          <div class="modal-subtitle" id="modalSubtitle"></div>
-        </div>
-        <button class="btn btn-secondary btn-sm" id="modalCloseBtn" aria-label="Đóng hộp thoại">Đóng</button>
+        <div><h2 id="modalTitle"></h2><p id="modalSubtitle"></p></div>
+        <button class="btn btn-secondary" id="modalCloseBtn" aria-label="Đóng hộp thoại" data-icon="close"></button>
       </div>
-      <div class="modal-body" id="modalBody"></div>
+      <div id="modalBody"></div>
     </div>
-  </div>
-
-  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
-
-  <script type="module" src="./js/app.js?v=8.0"></script>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="./js/app.js"></script>
 </body>
 </html>

@@ -1,3 +1,4 @@
+import { icon, place } from './ui.js';
 import {
   BASE_REQUIREMENTS,
   BATCH_OPPORTUNITIES,
@@ -8,12 +9,12 @@ import {
   TENDER_PROFILES,
   buildClarificationLetter
 } from './data.js';
-import { renderTriage } from './views/triage.js?v=8.0';
-import { renderOverview } from './views/overview.js?v=8.0';
-import { renderShredder } from './views/shredder.js?v=8.0';
-import { renderDrafting } from './views/drafting.js?v=8.0';
-import { renderAudit } from './views/audit.js?v=8.0';
-import { renderVault } from './views/vault.js?v=8.0';
+import { renderTriage } from './views/triage.js';
+import { renderOverview } from './views/overview.js';
+import { renderShredder } from './views/shredder.js';
+import { renderDrafting } from './views/drafting.js';
+import { renderAudit } from './views/audit.js';
+import { renderVault } from './views/vault.js';
 
 function parseVnDate(str) {
   const [d, m, y] = str.split('/').map(Number);
@@ -56,8 +57,8 @@ const state = {
   role: 'bid_manager',
   cloud: 'vnpt',
   sharedArchitectResolved: false,
+  overviewFilter: 'todo',
   voiceBriefPlaying: false,
-  voiceElapsedSec: 0,
   maskPii: true,
   triageSearch: '',
   triageRecFilter: 'all',
@@ -148,21 +149,23 @@ const state = {
 };
 
 const appContent = document.getElementById('appContent');
-const sidebar = document.getElementById('sidebar');
-const sidebarBackdrop = document.getElementById('sidebarBackdrop');
-const activeTenderSelect = document.getElementById('activeTenderSelect');
-const topBackTriageBtn = document.getElementById('topBackTriageBtn');
-const topbarPrimarySlot = document.getElementById('topbarPrimarySlot');
+const nav = document.getElementById('navigation');
+const mobileButton = document.getElementById('mobileMenuBtn');
+const shade = document.getElementById('mobileShade');
 const modalBackdrop = document.getElementById('modalBackdrop');
 const modalTitle = document.getElementById('modalTitle');
 const modalSubtitle = document.getElementById('modalSubtitle');
 const modalBody = document.getElementById('modalBody');
 const modalCloseBtn = document.getElementById('modalCloseBtn');
 const toastEl = document.getElementById('toast');
+const views = {
+  triage: renderTriage, overview: renderOverview, shredder: renderShredder,
+  drafting: renderDrafting, audit: renderAudit, vault: renderVault
+};
 
 let toastTimer;
 let voiceInterval;
-
+let lastScreen;
 function showToast(msg) {
   clearTimeout(toastTimer);
   toastEl.textContent = msg;
@@ -174,135 +177,88 @@ function openModal(title, subtitle, html) {
   modalTitle.textContent = title;
   modalSubtitle.textContent = subtitle;
   modalBody.innerHTML = html;
-  modalBackdrop.hidden = false;
+  modalBackdrop.showModal();
+  modalBody.scrollTop = 0;
   modalCloseBtn.focus();
 }
 
-function closeSidebarDrawer() {
-  sidebar.classList.remove('is-open');
+function mobileMenu(open) {
+  mobileButton.setAttribute('aria-expanded', String(open));
+  mobileButton.setAttribute('aria-label', open ? 'Đóng điều hướng' : 'Mở điều hướng');
+  mobileButton.innerHTML = icon(open ? 'close' : 'menu', 22);
+  nav.classList.toggle('is-open', open);
+  shade.hidden = !open;
+  if (open) nav.querySelector('[aria-current]').focus();
 }
 
-function toggleSidebarDrawer() {
-  sidebar.classList.toggle('is-open');
+function tenderContext() {
+  const t = state.getActiveTender();
+  return `<div class="context">
+    <label class="switcher" title="Đổi gói thầu">
+      ${icon('folder', 17)} ${place(t)} ${icon('down', 15)}
+      <select id="activeTenderSelect" aria-label="Chọn hồ sơ đang mở">
+        ${Object.values(TENDER_PROFILES).map(item =>
+          `<option value="${item.id}" ${t.id === item.id ? 'selected' : ''}>${place(item)} · ${item.budgetShort}</option>`).join('')}
+      </select>
+    </label>
+    <span class="code-id">${t.id}</span>
+    ${state.view === 'overview' ? '' : `<small>Đóng thầu ${t.closingDate}</small>`}
+  </div>`;
 }
 
-function closeModal() {
-  modalBackdrop.hidden = true;
-}
-
-function updateTopbarAndNav() {
-  const tender = state.getActiveTender();
-  const tState = state.getTenderState();
-  const reqs = state.getRequirements();
-  const openBlockers = state.getOpenBlockerCount();
-
-  if (activeTenderSelect && activeTenderSelect.value !== state.activeTenderId) {
-    activeTenderSelect.value = state.activeTenderId;
-  }
-
-  const railHeading = document.getElementById('rail-tender-heading');
-  if (railHeading) {
-    railHeading.textContent = `Chi tiết hồ sơ (${tender.id.slice(-7)})`;
-  }
-
-  const codeRow = document.getElementById('topTenderCode');
-  if (codeRow) {
-    codeRow.textContent = tender.id;
-  }
-
-  const nameEl = document.getElementById('topTenderName');
-  if (nameEl) {
-    nameEl.textContent = `${tender.budgetShort} · Đóng ${tender.closingDate} · ${tender.shortName}`;
-    nameEl.title = tender.name;
-  }
-
-  const fitBadge = document.getElementById('nav-fit-score');
-  if (fitBadge) fitBadge.textContent = `${tender.goNoGoScore}/100`;
-
-  const trapBadge = document.getElementById('nav-trap-count');
-  if (trapBadge) {
-    trapBadge.textContent = tender.trapCount > 0 ? `${tender.trapCount} lưu ý` : `${reqs.length} mục`;
-    trapBadge.classList.toggle('danger', tender.trapCount > 0);
-  }
-
-  const auditBadge = document.getElementById('nav-audit-count');
-  if (auditBadge) {
-    auditBadge.textContent = openBlockers === 0 ? 'Đạt' : `${openBlockers} lỗi`;
-    auditBadge.classList.toggle('danger', openBlockers > 0);
-  }
-
-  const draftBadge = document.getElementById('nav-draft-count');
-  if (draftBadge) {
-    draftBadge.textContent = tState.flags['RED-03'].resolved
-      ? `${tender.totalTechItems}/${tender.totalTechItems}`
-      : (tState.kt14Status === 'pending_review' ? 'Chờ OCR' : '1 khóa');
-  }
-
-  const sovereignEl = document.getElementById('sovereign-indicator');
-  if (sovereignEl) {
-    sovereignEl.innerHTML = `<span class="status-dot dot-ok" aria-hidden="true"></span><span>${
-      state.cloud === 'vnpt' ? 'VNPT Cloud · ATTT Cấp 3' : 'AWS Private VPC · GAPV'
-    }</span>`;
-  }
-
-  if (topbarPrimarySlot) {
-    if (state.view === 'audit') {
-      topbarPrimarySlot.innerHTML = `<span class="status-inline"><span class="status-dot ${openBlockers === 0 ? 'dot-ok' : 'dot-warn'}"></span><span>${openBlockers === 0 ? 'Đủ điều kiện xuất hồ sơ' : `Đang kiểm tra (${openBlockers} mục chặn)`}</span></span>`;
-    } else {
-      topbarPrimarySlot.innerHTML = `<button class="btn btn-secondary btn-sm" type="button" data-top-action="go-audit">${
-        openBlockers === 0 ? 'Kiểm tra & Xuất hồ sơ' : `Kiểm tra trước nộp (${openBlockers} lỗi)`
-      }</button>`;
-    }
-  }
-
-  document.querySelectorAll('.nav-item').forEach(btn => {
-    if (btn.dataset.view === state.view) btn.setAttribute('aria-current', 'page');
-    else btn.removeAttribute('aria-current');
+function updateNavigation() {
+  const profile = document.getElementById('roleSelect');
+  document.getElementById('avatar').textContent = { bid_manager: 'BM', executive: 'GĐ', legal: 'PC' }[state.role];
+  profile.parentElement.title = 'Vai trò · ' + profile.selectedOptions[0].textContent;
+  const cloudName = state.cloud === 'vnpt' ? 'VNPT Cloud · ATTT Cấp 3' : 'AWS Private VPC · GAPV';
+  document.getElementById('cloudSelect').parentElement.title = 'Hạ tầng · ' + cloudName;
+  document.getElementById('sovereign-indicator').textContent = cloudName;
+  document.getElementById('nav-audit-count').textContent = state.getOpenBlockerCount() || '✓';
+  nav.querySelectorAll('button').forEach(btn => {
+    if (btn.dataset.view === state.view) {
+      btn.setAttribute('aria-current','page');
+      document.title = 'AegisBid · ' + btn.dataset.label;
+    } else btn.removeAttribute('aria-current');
   });
 }
 
 function render() {
-  const activeEl = document.activeElement;
-  let focusDescriptor = null;
-  if (activeEl && appContent.contains(activeEl)) {
-    if (activeEl.dataset.search) {
-      focusDescriptor = {
-        selector: `[data-search="${activeEl.dataset.search}"]`,
-        start: activeEl.selectionStart,
-        end: activeEl.selectionEnd
-      };
-    } else if (activeEl.dataset.draftEdit) {
-      focusDescriptor = {
-        selector: `[data-draft-edit="${activeEl.dataset.draftEdit}"]`,
-        start: activeEl.selectionStart,
-        end: activeEl.selectionEnd
-      };
-    }
+  const screen = state.view + state.activeTenderId;
+  const changed = lastScreen !== screen;
+  if (changed) {
+    clearInterval(voiceInterval);
+    state.voiceBriefPlaying = false;
+    state.overviewFilter = 'todo';
+    toastEl.hidden = true;
   }
+  lastScreen = screen;
+  const el = document.activeElement;
+  const refocus = !changed && appContent.contains(el) && el !== appContent;
+  const opened = refocus ? [...appContent.querySelectorAll('details[open][id]')].map(d => d.id) : [];
+  const key = refocus && [...el.attributes].filter(attr => attr.name.startsWith('data-'))
+    .map(a => `[${a.name}="${CSS.escape(a.value)}"]`).join('');
+  updateNavigation();
+  const context = state.view === 'triage' ? '' : tenderContext();
+  appContent.dataset.screen = state.view;
+  appContent.innerHTML = context + views[state.view](state);
 
-  updateTopbarAndNav();
-  const views = {
-    triage: renderTriage,
-    overview: renderOverview,
-    shredder: renderShredder,
-    drafting: renderDrafting,
-    audit: renderAudit,
-    vault: renderVault
-  };
-  appContent.innerHTML = views[state.view](state);
+  if (changed) {
+    window.scrollTo(0, 0);
+    if (el.closest('main,nav')) appContent.focus({preventScroll:true});
+  } else {
+    opened.forEach(id => { const box = document.getElementById(id); if (box) box.open = true; });
+    if (!key) return;
+    const next = appContent.querySelector(key);
+    next?.focus({preventScroll:true});
+    if (next && typeof el.selectionStart === 'number') next.setSelectionRange(el.selectionStart, el.selectionEnd);
+  }
+}
 
-  if (focusDescriptor) {
-    const nextEl = appContent.querySelector(focusDescriptor.selector);
-    if (nextEl) {
-      nextEl.focus({ preventScroll: true });
-      if (typeof focusDescriptor.start === 'number' && typeof nextEl.setSelectionRange === 'function') {
-        try {
-          nextEl.setSelectionRange(focusDescriptor.start, focusDescriptor.end);
-        } catch (_) {
-          // Ignore non-text inputs
-        }
-      }
-    }
+function chooseRequirement(id) {
+  state.getTenderState().selectedReqId = id;
+  render();
+  if (matchMedia('(max-width:780px)').matches) {
+    document.getElementById('requirementDetail')?.scrollIntoView({block:'start'});
   }
 }
 
@@ -376,8 +332,9 @@ function openClarificationLetter() {
      </div>`
   );
   document.getElementById('copyLetterBtn')?.addEventListener('click', () => {
-    navigator.clipboard?.writeText(letterText);
-    showToast('Đã sao chép dự thảo Công văn làm rõ vào bộ nhớ tạm.');
+    navigator.clipboard?.writeText(letterText).then(() => {
+      document.getElementById('copyLetterBtn').textContent = 'Đã sao chép';
+    }).catch(() => { document.getElementById('copyLetterBtn').textContent = 'Vui lòng chọn và sao chép thủ công'; });
   });
 }
 
@@ -412,45 +369,45 @@ function downloadAuditPackage() {
   showToast(`Đã xuất tệp báo cáo kiểm toán AegisBid_Audit_Package_${tender.id}.json.`);
 }
 
-// Navigation & Topbar listeners
-document.querySelectorAll('.nav-item').forEach(btn => {
-  btn.addEventListener('click', () => {
-    state.view = btn.dataset.view;
-    closeSidebarDrawer();
-    render();
-  });
+document.querySelectorAll('[data-icon]').forEach(node => {
+  if (node.dataset.view) node.dataset.label = node.textContent.trim();
+  node.insertAdjacentHTML('afterbegin', icon(node.dataset.icon, 19));
 });
-
-activeTenderSelect?.addEventListener('change', e => {
-  const nextId = e.target.value;
-  if (TENDER_PROFILES[nextId]) {
-    state.activeTenderId = nextId;
-    closeSidebarDrawer();
-    render();
-    showToast(`Đã chuyển hồ sơ làm việc sang gói ${nextId}.`);
-  }
-});
-
-topBackTriageBtn?.addEventListener('click', () => {
-  state.view = 'triage';
-  closeSidebarDrawer();
+nav.addEventListener('click', event => {
+  const btn = event.target.closest('[data-view]');
+  if (!btn) return;
+  state.view = btn.dataset.view;
+  mobileMenu(false);
   render();
+  window.scrollTo(0, 0);
 });
-
-topbarPrimarySlot?.addEventListener('click', e => {
-  const btn = e.target.closest('[data-top-action="go-audit"]');
-  if (btn) {
-    state.view = 'audit';
-    closeSidebarDrawer();
-    render();
+document.getElementById('homeBtn').addEventListener('click', () => {
+  state.view = 'overview';
+  mobileMenu(false);
+  render();
+  window.scrollTo(0, 0);
+});
+mobileButton.addEventListener('click', () => mobileMenu(shade.hidden));
+shade.addEventListener('click', () => mobileMenu(false));
+matchMedia('(max-width:1050px)').addEventListener('change', () => mobileMenu(false));
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !shade.hidden) {
+    mobileMenu(false);
+    mobileButton.focus();
   }
 });
-
-document.getElementById('mobileMenuBtn').addEventListener('click', () => {
-  toggleSidebarDrawer();
+document.addEventListener('focusin', e => {
+  if (!shade.hidden && !e.target.closest('.mast')) mobileMenu(false);
 });
 
-sidebarBackdrop?.addEventListener('click', closeSidebarDrawer);
+appContent.addEventListener('change', e => {
+  if (e.target.id === 'activeTenderSelect' && TENDER_PROFILES[e.target.value]) {
+    state.activeTenderId = e.target.value;
+    state.shredderSearch = '';
+    render();
+    document.getElementById('activeTenderSelect')?.focus({preventScroll: true});
+  }
+});
 
 document.getElementById('roleSelect').addEventListener('change', e => {
   state.role = e.target.value;
@@ -465,9 +422,8 @@ document.getElementById('cloudSelect').addEventListener('change', e => {
   showToast(`Đã chuyển môi trường lưu trữ sang ${state.cloud === 'vnpt' ? 'VNPT Cloud (ATTT Cấp 3)' : 'AWS Private VPC (GAPV)'}.`);
 });
 
-modalCloseBtn.addEventListener('click', closeModal);
-modalBackdrop.addEventListener('click', e => { if (e.target === modalBackdrop) closeModal(); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modalBackdrop.hidden) closeModal(); });
+modalCloseBtn.addEventListener('click', () => modalBackdrop.close());
+modalBackdrop.addEventListener('click', e => { if (e.target === modalBackdrop) modalBackdrop.close(); });
 
 appContent.addEventListener('input', e => {
   const searchType = e.target.dataset?.search;
@@ -507,8 +463,7 @@ appContent.addEventListener('keydown', e => {
   const reqRow = e.target.closest('[data-select-req]');
   if (reqRow) {
     e.preventDefault();
-    state.getTenderState().selectedReqId = reqRow.dataset.selectReq;
-    render();
+    chooseRequirement(reqRow.dataset.selectReq);
   }
 });
 
@@ -531,8 +486,7 @@ appContent.addEventListener('click', e => {
 
   const reqRow = e.target.closest('[data-select-req]');
   if (reqRow && !e.target.closest('button')) {
-    tState.selectedReqId = reqRow.dataset.selectReq;
-    render();
+    chooseRequirement(reqRow.dataset.selectReq);
     return;
   }
 
@@ -540,23 +494,80 @@ appContent.addEventListener('click', e => {
   if (!actionBtn) return;
   const action = actionBtn.dataset.action;
 
-  if (action === 'go-audit') { state.view = 'audit'; render(); }
+  if (action === 'overview-filter') {
+    state.overviewFilter = actionBtn.dataset.filter;
+    render();
+  }
+  else if (action === 'go-audit') {
+    state.view = 'audit';
+    render();
+    if (actionBtn.dataset.check) {
+      const row = document.getElementById(actionBtn.dataset.check);
+      row?.scrollIntoView({block:'center'});
+      row?.querySelector(':scope > button')?.focus({preventScroll:true});
+    }
+  }
   else if (action === 'go-triage') { state.view = 'triage'; render(); }
   else if (action === 'go-shredder') {
     if (actionBtn.dataset.reqId) {
       tState.selectedReqId = actionBtn.dataset.reqId;
+      tState.shredderFilter = 'all';
+      state.shredderSearch = '';
     }
     state.view = 'shredder';
-    render();
+    if (actionBtn.dataset.reqId) chooseRequirement(actionBtn.dataset.reqId);
+    else render();
   }
-  else if (action === 'go-drafting') { state.view = 'drafting'; render(); }
+  else if (action === 'go-drafting') {
+    state.view = 'drafting';
+    render();
+    if (actionBtn.dataset.check) {
+      const section = document.getElementById('draft-' + actionBtn.dataset.check);
+      section?.scrollIntoView({block:'center'});
+      section?.focus({preventScroll:true});
+    }
+  }
   else if (action === 'go-vault') { state.view = 'vault'; render(); }
   else if (action === 'go-overview') {
     if (actionBtn.dataset.tenderId && TENDER_PROFILES[actionBtn.dataset.tenderId]) {
       state.activeTenderId = actionBtn.dataset.tenderId;
     }
     state.view = 'overview';
+    state.shredderSearch = '';
     render();
+  }
+  else if (action === 'open-summary') {
+    const tender = state.getActiveTender();
+    const count = state.getOpenBlockerCount();
+    openModal('Tóm tắt hồ sơ', tender.investor,
+      `<div class="brief">
+        <p>Gói thầu trị giá <b>${tender.budgetShort}</b>, đóng lúc ${tender.deadline}. Điểm phù hợp với năng lực doanh nghiệp là ${tender.goNoGoScore}/100.</p>
+        <p>${count ? `Còn ${count} điều kiện bắt buộc cần xử lý.` : 'Đã đạt đủ điều kiện xuất báo cáo.'} Có ${state.getValidContractsForTender().length}/2 hợp đồng hợp lệ và ${tender.trapCount} điều khoản cần làm rõ.</p>
+        <div class="voice"><button class="btn btn-secondary btn-sm" id="voicePlay">Phát mô phỏng</button>
+        <progress value="0" max="90" aria-label="Tiến độ bản tin"></progress>
+        <span id="voiceTimer" class="code-id">00:00 / 01:30</span></div>
+        <small>SmartVoice · Mô phỏng thời lượng, chưa có âm thanh.</small>
+      </div>`);
+    const play = document.getElementById('voicePlay');
+    const timer = document.getElementById('voiceTimer');
+    const bar = modalBody.querySelector('progress');
+    const stop = () => {
+      clearInterval(voiceInterval);
+      state.voiceBriefPlaying = false;
+      play.textContent = bar.value >= 90 ? 'Phát lại' : 'Phát mô phỏng';
+    };
+    play.onclick = () => {
+      if (state.voiceBriefPlaying) return stop();
+      if (bar.value >= 90) bar.value = 0;
+      state.voiceBriefPlaying = true;
+      play.textContent = 'Tạm dừng';
+      voiceInterval = setInterval(() => {
+        bar.value++;
+        timer.textContent = new Date(bar.value * 1000).toISOString().slice(14,19) + ' / 01:30';
+        if (bar.value >= 90) stop();
+      }, 1000);
+    };
+    modalBackdrop.addEventListener('close', stop, {once:true});
   }
   else if (action === 'reset-draft-text') {
     const code = actionBtn.dataset.code;
@@ -601,30 +612,10 @@ appContent.addEventListener('click', e => {
            <div class="doc-label"><span>Tên gói thầu</span></div>
            <div class="row-title" style="margin-bottom:12px;">${t.name}</div>
            <div class="doc-label"><span>Phân tích thiếu hụt &amp; Khuyến nghị</span></div>
-           <div class="prose-measure" style="color:var(--text-secondary);">${t.gapSummary}</div>
+           <div class="prose-measure" style="color:#ccccd7;">${t.gapSummary}</div>
          </div>`
       );
     }
-  }
-  else if (action === 'toggle-voice') {
-    state.voiceBriefPlaying = !state.voiceBriefPlaying;
-    clearInterval(voiceInterval);
-    if (state.voiceBriefPlaying) {
-      if (state.voiceElapsedSec >= 90) state.voiceElapsedSec = 0;
-      voiceInterval = setInterval(() => {
-        state.voiceElapsedSec = (state.voiceElapsedSec + 1) % 91;
-        const timerEl = document.getElementById('voiceTimer');
-        if (timerEl) {
-          const m = String(Math.floor(state.voiceElapsedSec / 60)).padStart(2, '0');
-          const s = String(state.voiceElapsedSec % 60).padStart(2, '0');
-          timerEl.textContent = `${m}:${s} / 01:30`;
-        }
-      }, 1000);
-      showToast('Đang phát bản tin âm thanh tóm tắt hồ sơ (SmartVoice TTS).');
-    } else {
-      showToast('Đã tạm dừng phát âm thanh.');
-    }
-    render();
   }
   else if (action === 'toggle-pii') {
     if (state.role !== 'admin') {
@@ -717,8 +708,8 @@ appContent.addEventListener('click', e => {
       'Đối chiếu trích dẫn gốc trong Kho năng lực (Sovereign Capability Vault)',
       `<div class="doc-section">
          <div class="doc-label"><span>Định danh nguồn lưu trữ</span></div>
-         <div class="code-id" style="color:var(--accent-link); margin-bottom:10px;">${cit}</div>
-         <div class="prose-measure" style="color:var(--text-secondary);">
+         <div class="code-id" style="color:#b8c2ff; margin-bottom:10px;">${cit}</div>
+         <div class="prose-measure" style="color:#ccccd7;">
            Tài liệu được lưu trữ và kiểm soát truy cập trên môi trường <strong>${state.cloud === 'vnpt' ? 'VNPT Cloud (ATTT Cấp 3)' : 'AWS Private VPC (GAPV)'}</strong>. Mọi câu trả lời kỹ thuật đều bắt buộc trỏ về đúng số trang của hồ sơ gốc trước khi cho phép xuất E-HSDT.
          </div>
        </div>`
