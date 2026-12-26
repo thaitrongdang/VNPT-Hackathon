@@ -150,8 +150,10 @@ def generate_time_motion_chart() -> Path:
     ax.tick_params(axis="x", labelsize=8.5, colors="#475569")
 
     for i in range(len(stages)):
-        ax.text(manual[i] + 0.35, y[i] + h / 2, f"{manual[i]:.1f}h", va="center", fontsize=8.2, color="#475569", fontweight="bold")
-        ax.text(ai_tgt[i] + 0.35, y[i] - h / 2, f"{ai_tgt[i]:.1f}h  ({pcts[i]})", va="center", fontsize=8.3, color="#047857", fontweight="bold")
+        m_vi = f"{manual[i]:.1f}".replace(".", ",")
+        a_vi = f"{ai_tgt[i]:.1f}".replace(".", ",")
+        ax.text(manual[i] + 0.35, y[i] + h / 2, f"{m_vi}h", va="center", fontsize=8.2, color="#475569", fontweight="bold")
+        ax.text(ai_tgt[i] + 0.35, y[i] - h / 2, f"{a_vi}h  ({pcts[i]})", va="center", fontsize=8.3, color="#047857", fontweight="bold")
 
     ax.legend(loc="lower right", frameon=True, facecolor="#f8fafc", edgecolor="#e2e8f0", fontsize=8.0)
     fig.text(0.02, 0.01, "*Khâu 4 giữ 55% thời gian kỹ sư Solutions Architect cho thiết kế giải pháp & phê duyệt người.", fontsize=7.2, color="#64748b", style="italic")
@@ -184,8 +186,16 @@ def generate_arr_chart() -> Path:
         v_vi = f"{v:.2f}".replace(".", ",")
         ax.text(bar.get_x() + bar.get_width() / 2, v + 1.8, f"{v_vi} Tỷ\n({u})", ha="center", va="bottom", fontsize=9.2, fontweight="bold", color="#0a2540")
 
-    ax.annotate("3,5x", xy=(0.55, 16), xytext=(0.45, 26), fontsize=8.5, fontweight="bold", color="#0052cc", ha="center")
-    ax.annotate("2,7x", xy=(1.55, 42), xytext=(1.45, 48), fontsize=8.5, fontweight="bold", color="#0d7a6f", ha="center")
+    ax.annotate(
+        "", xy=(0.76, 30.5), xytext=(0.24, 19.5),
+        arrowprops=dict(arrowstyle="->", color="#0052cc", lw=1.4, connectionstyle="arc3,rad=-0.22"),
+    )
+    ax.text(0.42, 31.8, "3,5x", fontsize=8.6, fontweight="bold", color="#0052cc", ha="center")
+    ax.annotate(
+        "", xy=(1.76, 58.0), xytext=(1.24, 37.0),
+        arrowprops=dict(arrowstyle="->", color="#0d7a6f", lw=1.4, connectionstyle="arc3,rad=-0.20"),
+    )
+    ax.text(1.40, 53.5, "2,7x", fontsize=8.6, fontweight="bold", color="#0d7a6f", ha="center")
     plt.tight_layout()
     fig.savefig(path, facecolor="white")
     plt.close(fig)
@@ -244,7 +254,7 @@ def generate_gm_chart() -> Path:
     ax.set_ylim(0, 106)
     ax.set_xlim(-0.55, 2.82)
     ax.axhline(70, color="#64748b", linestyle=":", linewidth=1.15)
-    ax.text(2.36, 70, "Chuẩn\nSaaS 70%", fontsize=7.2, fontweight="bold", color="#64748b", ha="left", va="center")
+    ax.text(2.35, 72.5, "Chuẩn\nSaaS 70%", fontsize=7.2, fontweight="bold", color="#64748b", ha="left", va="bottom")
     ax.set_title("Độ nhạy Biên Gộp Gói Pro (6 Tr/tháng · COGS ~189,4k/gói)", fontsize=9.4, fontweight="bold", color="#0a2540", pad=9)
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
@@ -523,7 +533,7 @@ def main():
         add_text(s1, cx + 0.08, 5.75, cw - 0.16, 0.24, ct, size=8.4, bold=True, color=RGBColor(226, 232, 240), align=PP_ALIGN.CENTER)
 
     add_rect(s1, 0.85, 6.26, 11.77, 0.012, RGBColor(42, 86, 134), shape=MSO_SHAPE.RECTANGLE)
-    add_text(s1, 0.85, 6.42, 7.2, 0.52, "Đội thi Hustler: Thái Trọng Đăng (Leader) · Vi Tuấn Khoa · Lê Huỳnh Tấn Vũ\nHồ sơ Song ngữ: Proposal VN (14p) · Proposal EN (14p) · Executive Deck (14s) · Excel Model", size=9.6, color=RGBColor(148, 163, 184))
+    add_text(s1, 0.85, 6.42, 8.8, 0.52, "Đội thi Hustler: Thái Trọng Đăng (Leader) · Vi Tuấn Khoa · Lê Huỳnh Tấn Vũ\nHồ sơ Song ngữ: Proposal VN (14 trang) · Proposal EN (14 trang) · Executive Deck (14 slide) · Excel Model (6 sheet)", size=9.4, color=RGBColor(148, 163, 184))
     add_text(s1, 10.6, 6.46, 2.0, 0.38, "12 / 2026", size=11, bold=True, color=C_SKY, align=PP_ALIGN.RIGHT, font_name=FONT_MONO)
 
     # ========================================================================
@@ -575,22 +585,22 @@ def main():
 
     # Right: 4 Sovereign Modules Stacked Cleanly
     mods = [
-        ("01 · SOVEREIGN CAPABILITY VAULT", "SmartReader + VNPT eKYC", C_TEAL,
+        ("01 · SOVEREIGN CAPABILITY VAULT", "SmartReader · VNPT eKYC", C_TEAL,
          "Kho HĐ tương tự, Datasheet & lịch 4 nhân sự; eKYC chuyên gia liên danh; ẩn danh CCCD theo RBAC chuẩn NĐ 356/2025."),
-        ("02 · BATCH TRIAGE & ADDENDUM DIFF", "SmartReader + SmartBot+ TT 79/2025", C_BLUE,
+        ("02 · BATCH TRIAGE & ADDENDUM DIFF", "SmartReader · SmartBot+", C_BLUE,
          "Xếp hạng lô 5 gói, phân 2 KTS độc lập cho 2 gói GO; khoanh đúng 2/7 điều khoản đổi khi có Phụ lục v1.1 & dựng công văn."),
-        ("03 · CITATION-LOCK & WAR-ROOM", "SmartBot+ RAG + SmartVoice STT/TTS", C_NAVY,
+        ("03 · CITATION-LOCK & WAR-ROOM", "SmartBot+ · SmartVoice", C_NAVY,
          "Soạn thuyết minh bắt buộc gắn thẻ [File#Page]; tách tệp ngoài chờ OCR chống bịa; họp War-Room đồng bộ 3 đầu việc."),
-        ("04 · ADVERSARIAL 3-AGENT AUDIT", "Deterministic Python + SmartUX SDK", C_RED,
+        ("04 · ADVERSARIAL 3-AGENT AUDIT", "Python · SmartUX SDK", C_RED,
          "Giả lập Tổ Chấm thầu 3 Agent; kiểm 100% mốc 36 tháng, giá trị NL-03, Webform↔PDF & khóa cứng Cổng Xuất JSON."),
     ]
     for i, (title, tag, clr, desc) in enumerate(mods):
         y = 1.34 + i * 1.40
         add_rect(s3, 7.62, y, 5.16, 1.28, C_SLATE_BG, border_color=C_BORDER)
         add_rect(s3, 7.62, y, 0.09, 1.28, clr, shape=MSO_SHAPE.RECTANGLE)
-        add_text(s3, 7.82, y + 0.10, 3.05, 0.26, title, size=9.6, bold=True, color=clr)
-        add_pill(s3, 10.62, y + 0.08, 2.04, 0.26, tag, C_WHITE, C_NAVY, size=7.3)
-        add_text(s3, 7.82, y + 0.42, 4.82, 0.78, desc, size=9.4, color=C_TEXT)
+        add_text(s3, 7.80, y + 0.11, 2.96, 0.26, title, size=8.9, bold=True, color=clr)
+        add_pill(s3, 10.80, y + 0.08, 1.88, 0.28, tag, C_WHITE, C_NAVY, size=7.2)
+        add_text(s3, 7.80, y + 0.43, 4.86, 0.78, desc, size=9.3, color=C_TEXT)
 
     # ========================================================================
     # SLIDE 4: WALKTHROUGH 1/3 (BATCH TRIAGE & ADDENDUM DIFF)
@@ -711,12 +721,12 @@ def main():
     add_text(s7, 9.06, 4.42, 3.50, 1.60,
              "R1 [NL-03]: dt∈[T_close-36m, T_close]\n"
              "            ∧ val ≥ V_min (24,25T)\n"
-             "R2 [Bond]:  exp ≥ T_close+D ∧ <50Tr\n"
+             "R2 [Bond]:  exp ≥ T_close+D ∧ val ≥ B_min\n"
+             "            (hoặc cam kết Webform <50Tr)\n"
              "R3 [Price]: |P_webform - P_pdf| == 0\n"
              "R4 [Staff]: ¬overlap(A,B) · 1 GO/KTS\n"
-             "Diff [v1.1]: AlignTree(v1.0,v1.1)\n"
-             "  -> Chỉ ép kiểm lại 2/7 nhánh đổi",
-             size=7.6, color=RGBColor(167, 243, 208), font_name=FONT_MONO)
+             "Diff [v1.1]: AlignTree -> kiểm 2/7 nhánh",
+             size=7.4, color=RGBColor(167, 243, 208), font_name=FONT_MONO)
     add_text(s7, 8.98, 6.16, 3.66, 0.66, "Chạy 100% Python (0đ token · 100% chính xác biên ngày/giá); tiết kiệm ~71% công sức rà lại khi có Phụ lục.", size=8.8, color=C_MUTED)
 
     # ========================================================================
@@ -908,7 +918,7 @@ def main():
     add_rect(s12, 6.96, 1.32, 5.82, 3.60, C_WHITE, border_color=C_BORDER)
     s12.shapes.add_picture(str(gm_chart), Inches(7.10), Inches(1.38), width=Inches(5.54))
     add_rect(s12, 7.12, 4.02, 5.50, 0.78, C_BLUE_BG, border_color=C_BLUE_BDR)
-    add_text(s12, 7.24, 4.08, 5.26, 0.26, "Kinh tế SaaS Dự phóng (Blended ARPA 75,6 Tr/năm · 36 tháng)", size=8.4, bold=True, color=C_BLUE)
+    add_text(s12, 7.24, 4.08, 5.26, 0.26, "Kinh tế SaaS Dự phóng (Blended ARPA 75,6 Tr/năm Y1 · 36 tháng)", size=8.4, bold=True, color=C_BLUE)
     add_text(s12, 7.24, 4.35, 5.26, 0.38, "LTV:CAC 6,8x–9,4x   ·   CAC Payback 4–5 tháng   ·   Gói 3 / 6 / 15 Tr/th", size=10.2, bold=True, color=C_NAVY)
 
     # Bottom: 3-Stage Co-Sell GTM Flow

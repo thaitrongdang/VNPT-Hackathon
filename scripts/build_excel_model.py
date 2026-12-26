@@ -174,7 +174,7 @@ def build_sheet0_dashboard(wb):
         ("Quy mô Thị trường", "TAM — Toàn bộ nhà thầu e-GP Việt Nam (220.360 DN)", "='1_TAM_SAM_SOM'!E29", "#,##0.0", "Tỷ VNĐ / năm", "1_TAM_SAM_SOM (E29)", "220.360 nhà thầu e-GP × 24 Tr/năm (~208,2 triệu USD)"),
         ("Quy mô Thị trường", "SAM — DN CNTT/SI đấu thầu tích cực (Phễu 18% = 13.590 DN)", "='1_TAM_SAM_SOM'!E30", "#,##0.0", "Tỷ VNĐ / năm", "1_TAM_SAM_SOM (E30)", "75.500 DN công nghệ số × 40% B2B/B2G × 45% đấu thầu thường xuyên"),
         ("Quy mô Thị trường", "SOM Năm 3 (2029 · 650 DN · 4,78% SAM)", "='1_TAM_SAM_SOM'!E31", "#,##0.00", "Tỷ VNĐ ARR", "1_TAM_SAM_SOM (E31)", "Lộ trình 80 DN (Y1) → 260 DN (Y2) → 650 DN (Y3 · ~2,22M USD)"),
-        ("Năng suất Công suất", "Mức rút ngắn giờ công lập 01 bộ E-HSDT 186 trang (Mục tiêu)", "='2_Customer_ROI_Unit_Econ'!E11", "0.0%", "% Giảm giờ công", "2_Customer_ROI (E11)", "52,0h → 20,8h (-60%, giữ 55% thời gian kỹ sư SA); Thận trọng: 26,0h (-50%)"),
+        ("Năng suất Công suất", "Biến động giờ công lập 01 bộ E-HSDT 186 trang (Mục tiêu)", "='2_Customer_ROI_Unit_Econ'!E11", "0.0%", "% Biến động", "2_Customer_ROI (E11)", "52,0h → 20,8h (-60%, giữ 55% thời gian kỹ sư SA); Thận trọng: 26,0h (-50%)"),
         ("Hiệu quả Khách hàng", "Tỷ lệ Lợi ích Ròng / Phí thuê bao — Kịch bản Thận trọng", "='2_Customer_ROI_Unit_Econ'!D30", '0.0"x"', "Lần phí (x)", "2_Customer_ROI (D30)", "72 gói/năm (1,5x), 0% tính trùng giờ tái đầu tư; hoàn vốn ~1,0 tháng"),
         ("Hiệu quả Khách hàng", "Tỷ lệ Lợi ích Ròng / Phí thuê bao — Kịch bản Mục tiêu", "='2_Customer_ROI_Unit_Econ'!C30", '0.0"x"', "Lần phí (x)", "2_Customer_ROI (C30)", "96 gói/năm (2,0x), 0% tính trùng giờ tái đầu tư; hoàn vốn ~0,6 tháng"),
         ("Stress Test CFO", "Tỷ lệ Lợi ích Ròng CHỈ TỪ LỢI NHUẬN MỚI (Giờ dư = 0đ · Thận trọng)", "='2_Customer_ROI_Unit_Econ'!D31", '0.0"x"', "Lần phí (x)", "2_Customer_ROI (D31)", "Mục tiêu đạt 15,6x — vững chắc ngay cả khi không định giá giờ công dư"),
@@ -182,7 +182,7 @@ def build_sheet0_dashboard(wb):
         ("Unit Economics AI", "Biên Lợi nhuận Gộp Gói Pro (Mức Mục tiêu 8 gói/tháng)", "='2_Customer_ROI_Unit_Econ'!E48", "0.00%", "% Biên gộp", "2_Customer_ROI (E48)", "Độ nhạy 6 / 8 / 10 gói/tháng: 81,06% / 74,75% / 68,43%"),
         ("Kinh tế SaaS", "Tỷ lệ LTV : CAC Dự phóng (Kênh Co-Sell · CAC Thận trọng 25 Tr)", "='2_Customer_ROI_Unit_Econ'!C58", '0.0"x"', "Lần (LTV:CAC)", "2_Customer_ROI (C58)", "Biên độ 6,8x–9,4x (CAC 18–25 Tr · Retention 36 tháng · Payback 4–5 th)"),
         ("Lợi thế Cạnh tranh", "Chênh lệch tối thiểu trên riêng 9 Năng lực Lõi thuần đấu thầu", "=MIN('3_Competitive_Matrix'!E24:H24)", "0.0%", "% Khác biệt lõi", "3_Competitive (E24:H24)", "Biên độ 72,2%–88,9% (75,0%–87,5% khi tính đủ 12 năng lực)"),
-        ("Quản trị Rủi ro", "Mức giảm Điểm Rủi ro Trung bình trên 7 Rủi ro Trọng yếu", "='5_Risk_Compliance_Register'!I13", "0.0%", "% Giảm rủi ro", "5_Risk_Register (I13)", "Giảm từ 17,1/25 xuống 2,9/25; kèm danh mục 0-AGPL Open-Source"),
+        ("Quản trị Rủi ro", "Biến động Điểm Rủi ro Trung bình trên 7 Rủi ro Trọng yếu", "='5_Risk_Compliance_Register'!I13", "0.0%", "% Biến động", "5_Risk_Register (I13)", "Giảm từ 17,1/25 xuống 2,9/25; kèm danh mục 0-AGPL Open-Source"),
     ]
     for idx, (grp, lbl, formula, fmt, unit, src, note) in enumerate(kpis, start=8):
         ws.cell(idx, 1, grp).font = FONT_BOLD
@@ -291,7 +291,7 @@ def build_sheet1_tam(wb):
     ws.cell(20, 2, "Cơ cấu dự kiến Giai đoạn Beachhead")
     ws.cell(20, 3, "=SUMPRODUCT(C17:C19,F17:F19)").number_format = "#,##0.00"
     ws.cell(20, 4, "=SUMPRODUCT(D17:D19,F17:F19)").number_format = "#,##0.00"
-    ws.cell(20, 5, "Tương đương 6,30 Tr/tháng (75,60 Tr/năm)")
+    ws.cell(20, 5, "Tự tính động theo cơ cấu tỷ trọng F17:F19")
     ws.cell(20, 6, "=SUM(F17:F19)").number_format = "0.0%"
     ws.cell(20, 7, "Benchmark công khai: DauThau.info ~14–21 Tr/module/năm (chỉ săn tin)")
     apply_row_style(ws, 20, 7, fill_hex=TEAL_BG, bold=True, total=True)
@@ -537,7 +537,7 @@ def build_sheet2_roi(wb):
 
     ws.cell(44, 1, "BIÊN LỢI NHUẬN GỘP SAAS TẠI MỨC Ô B35 (%)")
     ws.cell(44, 5, "=(E43-E42)/E43").number_format = "0.00%"
-    ws.cell(44, 6, "Tại 10 gói/tháng (mức tải cao) đạt 68,43%")
+    ws.cell(44, 6, "Thay đổi ô B35 (6/8/10) để kiểm thử động biên gộp tại sản lượng tùy chọn")
     apply_row_style(ws, 44, 6, fill_hex=TEAL_BG, bold=True, total=True)
     for r in (42, 43, 44):
         ws.row_dimensions[r].height = 24
@@ -570,13 +570,13 @@ def build_sheet2_roi(wb):
     ws.merge_cells("E52:F52")
 
     saas_rows = [
-        ("Blended ARPA / Năm (Liên kết ô D20 Sheet 1)", "='1_TAM_SAM_SOM'!D20", "='1_TAM_SAM_SOM'!D20", "#,##0.0", "Tr VNĐ / năm", "6,30 Tr VNĐ/tháng bình quân 3 gói Starter / Pro / Enterprise"),
-        ("Biên lợi nhuận gộp trung vị (Liên kết dòng 48)", "=E48", "=E48", "0.00%", "%", "Sử dụng mức mục tiêu 8 gói/tháng (74,75%)"),
+        ("Blended ARPA / Năm (Liên kết ô D20 Sheet 1)", "='1_TAM_SAM_SOM'!D20", "='1_TAM_SAM_SOM'!D20", "#,##0.0", "Tr VNĐ / năm", "ARPA năm bình quân gia quyền 3 gói Starter / Pro / Enterprise (Y1)"),
+        ("Biên lợi nhuận gộp trung vị (Liên kết dòng 48)", "=E48", "=E48", "0.00%", "%", "Dùng GM gói Pro (ô E48) làm xấp xỉ bảo thủ cho Blended GM 3 gói (Starter/Enterprise ~75–81%)"),
         ("Vòng đời khách hàng kỳ vọng (Retention)", 36, 36, "#,##0", "Tháng", "Đặc thù B2B doanh nghiệp đấu thầu lưu kho năng lực dài hạn (3 năm)"),
-        ("Giá trị trọn đời gộp (Gross LTV)", "=(B53/12)*B54*B55", "=(C53/12)*C54*C55", "#,##0.0", "Tr VNĐ / DN", "ARPA/tháng × Biên gộp × 36 tháng (~169,5 Tr VNĐ/DN)"),
+        ("Giá trị trọn đời gộp (Gross LTV)", "=(B53/12)*B54*B55", "=(C53/12)*C54*C55", "#,##0.0", "Tr VNĐ / DN", "Tự tính động: (Blended ARPA / 12) × Biên gộp × Vòng đời Retention"),
         ("Chi phí thu hút khách hàng kênh Co-Sell (CAC)", 18.0, 25.0, "#,##0.0", "Tr VNĐ / DN", "Kênh đồng bán ấm cùng VNPT Cloud & G-AsiaPacific (18–25 Tr/DN)"),
-        ("TỶ LỆ LTV : CAC DỰ PHÓNG", "=B56/B57", "=C56/C57", '0.0"x"', "Lần (x)", "Đạt 6,8x – 9,4x (vượt xa ngưỡng chuẩn SaaS B2B lành mạnh ≥ 3,0x)"),
-        ("THỜI GIAN HOÀN VỐN CAC (CAC Payback)", "=B57/((B53/12)*B54)", "=C57/((C53/12)*C54)", '0.0" tháng"', "Tháng", "Hoàn vốn CAC sau ~3,8 – 5,3 tháng (~4–5 tháng)"),
+        ("TỶ LỆ LTV : CAC DỰ PHÓNG", "=B56/B57", "=C56/C57", '0.0"x"', "Lần (x)", "Tự tính động LTV / CAC (chuẩn SaaS B2B lành mạnh ≥ 3,0x)"),
+        ("THỜI GIAN HOÀN VỐN CAC (CAC Payback)", "=B57/((B53/12)*B54)", "=C57/((C53/12)*C54)", '0.0" tháng"', "Tháng", "Tự tính động: CAC / (Lợi nhuận gộp bình quân mỗi tháng)"),
     ]
     for idx, (lbl, v1, v2, fmt, unit, note) in enumerate(saas_rows, start=53):
         ws.merge_cells(start_row=idx, start_column=5, end_row=idx, end_column=6)
@@ -599,21 +599,19 @@ def build_sheet2_roi(wb):
     wr_ups = [0.00, 0.01, 0.02, 0.04]
     # Use helper inputs row? Even better: direct self-contained formulas referencing Baseline B18, B20, B23, B24, B25, B26, C28!
     stress_rows = [
-        (6, 26.0, "6 gói/tháng (Thận trọng · 26,0h/gói)", "Ngay cả khi Win Rate giữ 18% (+0%), nhờ công suất + thêm 24 gói vẫn đạt 8,7x!"),
-        (7, 23.4, "7 gói/tháng (Trung bình · 23,4h/gói)", "Cân bằng giữa công suất giải phóng và tăng trưởng số gói dự thầu."),
-        (8, 20.8, "8 gói/tháng (Mục tiêu · 20,8h/gói)", "Kịch bản chuẩn: 18,8x ở +4% Win Rate; vẫn đạt 13,6x ngay cả khi Win Rate +0%."),
+        (6, "$D$11", "6 gói/tháng (Giờ công Thận trọng · ô D11)", "Tự cập nhật khi đổi Phần A: ngay cả khi Win Rate +0% vẫn giữ tỷ lệ rất cao."),
+        (7, "AVERAGE($C$11,$D$11)", "7 gói/tháng (Giờ công Trung bình C11–D11)", "Cân bằng giữa công suất giải phóng và tăng trưởng số gói dự thầu."),
+        (8, "$C$11", "8 gói/tháng (Giờ công Mục tiêu · ô C11)", "Tự cập nhật khi đổi Phần A: kiểm tra độ bền từ +0% đến +4% Win Rate."),
     ]
-    for r_off, (b_mo, h_bid, lbl, note) in enumerate(stress_rows, start=62):
-        ws.cell(r_off, 1, lbl).font = FONT_BOLD
+    for r_off, (b_mo, h_bid, lbl_txt, note_txt) in enumerate(stress_rows, start=62):
+        ws.cell(r_off, 1, lbl_txt).font = FONT_BOLD
         for c_off, dw in enumerate(wr_ups, start=2):
-            # Spare hours = 2496 - (b_mo*12*h_bid); Spare val = spare_h * 0.45
-            # Incremental wins = (b_mo*12*(0.18+dw) - B23); Profit credit = inc_wins * 8000 * 0.08 * 0.15
             fml = f"=((($B$18-({b_mo}*12*{h_bid}))*$B$20)+((({b_mo}*12*($B$22+{dw}))-$B$23)*$B$24*$B$25*$B$26)-$C$28)/$C$28"
             c = ws.cell(r_off, c_off, fml)
             c.number_format = '0.0"x"'
             c.alignment = Alignment(horizontal="center", vertical="center")
             c.font = FONT_BOLD
-        ws.cell(r_off, 6, note).font = FONT_NOTE
+        ws.cell(r_off, 6, note_txt).font = FONT_NOTE
         apply_row_style(ws, r_off, 6, fill_hex=SLATE_BG if r_off % 2 else WHITE, total=(r_off == 64))
         ws.row_dimensions[r_off].height = 30
 
@@ -664,7 +662,7 @@ def build_sheet3_competitive(wb):
         (4, "Batch Opportunity Triage + Điều phối 2 gói GO dùng 2 KTS độc lập", "Proto+V2", 1.0, 0.5, 0.5, 1.0, 0.0),
         (5, "Soạn thảo E-HSDT & Bảng Đáp ứng có Khóa Nguồn Citation Lock (tách tệp ngoài)", "Proto+V2", 1.0, 0.0, 1.0, 0.5, 0.0),
         (6, "Giả lập Tổ Chấm thầu 3 Agent phản biện + Cổng Xuất JSON tách rời điểm rà soát", "Proto+V2", 1.0, 0.0, 0.5, 0.0, 0.0),
-        (7, "Deterministic Rule Engine: Webform↔PDF độc lập, bảo lãnh (<50Tr), mốc 36 tháng & NL-03", "Proto+V2", 1.0, 0.0, 0.0, 0.5, 0.0),
+        (7, "Deterministic Rule Engine: Webform↔PDF độc lập, bảo lãnh (cam kết <50Tr), mốc 36 tháng & NL-03", "Proto+V2", 1.0, 0.0, 0.0, 0.5, 0.0),
         (8, "Phát hiện Xung đột Lịch Huy động Nhân sự đa gói (Cross-Bid Personnel Graph)", "Proto+V2", 1.0, 0.0, 0.0, 0.0, 0.0),
         (9, "Triển khai Có Chủ quyền tại Việt Nam (VNPT Cloud ATTT L3 / AWS Private VPC)", "MVP V2", 1.0, 1.0, 0.0, 0.0, 0.0),
         (10, "[Mở rộng P1] VNPT eKYC xác thực chuyên gia thuê ngoài/liên danh & RBAC NĐ 356/2025", "Proto+V2", 1.0, 0.0, 0.0, 0.0, 0.0),

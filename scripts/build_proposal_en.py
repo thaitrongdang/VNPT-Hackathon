@@ -83,7 +83,7 @@ def build_en_html() -> str:
     <div>
       <strong>Team:</strong> {TEAM_NAME}<br/>
       <strong>Members:</strong> {TEAM_MEMBERS}<br/>
-      <strong>Companion Files:</strong> Proposal VN · Executive Deck (14 slides) · Excel Model (.xlsx) · Dec 2026
+      <strong>Companion Files:</strong> Proposal VN · Executive Deck (14 slides) · Excel Model (6 sheets) · Dec 2026
     </div>
   </div>
 </section>
@@ -130,7 +130,7 @@ def build_en_html() -> str:
     <tr>
       <td><strong>Section 1.</strong> Context &amp; Problem</td>
       <td>Why domestic tendering requires Sovereign AI · ICT/SI beachhead &amp; 3 personas · Official 2024–2025 e-GP stats + <strong>52.0h → 20.8h Time-Motion Breakdown</strong>.</td>
-      <td>Pages 3–4 · Sheet <span class="mono">1_TAM_SAM_SOM</span>.</td>
+      <td>Pages 3–4 · Sheets <span class="mono">0_Dashboard</span> &amp; <span class="mono">1_TAM_SAM_SOM</span>.</td>
     </tr>
     <tr>
       <td><strong>Section 2.</strong> Value &amp; Market</td>
@@ -611,7 +611,7 @@ Step 3 [Hard Abstention]:
   <div class="algo-box">
     <h3>2. Four Formal Deterministic Rules &amp; Addendum Dependency Graph</h3>
     <div class="code-pill">R1 [NL-03]: dt ∈ [T_close-36m, T_close] ∧ val ≥ V_min
-R2 [Bond]:  exp ≥ T_close+D_req ∧ amt ≥ B_min (&lt;50M)
+R2 [Bond]:  exp ≥ T_close+D ∧ val ≥ B_min (pledge &lt;50M)
 R3 [Price]: |P_webform - P_pdf| == 0 (same VAT/unit)
 R4 [Staff]: ¬overlap(A, B) · max 1 GO tender / SA
 Diff [v1.1]: AlignTree(v1.0,v1.1) -&gt; Delta(KT-11,NL-03)

@@ -83,7 +83,7 @@ def build_vn_html() -> str:
     <div>
       <strong>Đội thi:</strong> {TEAM_NAME}<br/>
       <strong>Thành viên:</strong> {TEAM_MEMBERS}<br/>
-      <strong>Phụ lục đi kèm:</strong> Proposal EN · Pitch Deck (14 slide) · Excel Model (.xlsx) · 12/2026
+      <strong>Phụ lục đi kèm:</strong> Proposal EN · Pitch Deck (14 slide) · Excel Model (6 sheet) · 12/2026
     </div>
   </div>
 </section>
@@ -130,7 +130,7 @@ def build_vn_html() -> str:
     <tr>
       <td><strong>Phần 1.</strong> Bối cảnh &amp; Bài toán Thực tế</td>
       <td>Nhu cầu AI có chủ quyền trong đấu thầu · Phân khúc khởi đầu CNTT/SI &amp; 3 nhóm người dùng · Số liệu e-GP 2025 &amp; <strong>Bảng phân rã giờ công 52,0h → 20,8h</strong>.</td>
-      <td>Trang 3–4 · Sheet <span class="mono">1_TAM_SAM_SOM</span>.</td>
+      <td>Trang 3–4 · Sheet <span class="mono">0_Dashboard</span> &amp; <span class="mono">1_TAM_SAM_SOM</span>.</td>
     </tr>
     <tr>
       <td><strong>Phần 2.</strong> Giá trị &amp; Quy mô Thị trường</td>
@@ -611,7 +611,7 @@ Step 3 [Hard Abstention]:
   <div class="algo-box">
     <h3>2. Bốn Quy tắc Tất định (Python) &amp; Đồ thị Phụ lục v1.0→v1.1</h3>
     <div class="code-pill">R1 [NL-03]: dt ∈ [T_close-36m, T_close] ∧ val ≥ V_min
-R2 [Bond]:  exp ≥ T_close+D_req ∧ amt ≥ B_min (&lt;50Tr)
+R2 [Bond]:  exp ≥ T_close+D ∧ val ≥ B_min (cam kết&lt;50Tr)
 R3 [Price]: |P_webform - P_pdf| == 0 (cùng VAT/ĐVT)
 R4 [Staff]: ¬overlap(A, B) · tối đa 1 gói GO / KTS
 Diff [v1.1]: AlignTree(v1.0,v1.1) -&gt; Delta(KT-11,NL-03)

@@ -399,7 +399,7 @@ tbody tr:nth-child(even) { background: #f8fafc; }
     <div>
       <strong>Team:</strong> Hustler<br/>
       <strong>Members:</strong> Thai Trong Dang (Leader) · Vi Tuan Khoa · Le Huynh Tan Vu<br/>
-      <strong>Companion Files:</strong> Proposal VN · Executive Deck (14 slides) · Excel Model (.xlsx) · Dec 2026
+      <strong>Companion Files:</strong> Proposal VN · Executive Deck (14 slides) · Excel Model (6 sheets) · Dec 2026
     </div>
   </div>
 </section>
@@ -446,7 +446,7 @@ tbody tr:nth-child(even) { background: #f8fafc; }
     <tr>
       <td><strong>Section 1.</strong> Context &amp; Problem</td>
       <td>Why domestic tendering requires Sovereign AI · ICT/SI beachhead &amp; 3 personas · Official 2024–2025 e-GP stats + <strong>52.0h → 20.8h Time-Motion Breakdown</strong>.</td>
-      <td>Pages 3–4 · Sheet <span class="mono">1_TAM_SAM_SOM</span>.</td>
+      <td>Pages 3–4 · Sheets <span class="mono">0_Dashboard</span> &amp; <span class="mono">1_TAM_SAM_SOM</span>.</td>
     </tr>
     <tr>
       <td><strong>Section 2.</strong> Value &amp; Market</td>
@@ -979,7 +979,7 @@ Step 3 [Hard Abstention]:
   <div class="algo-box">
     <h3>2. Four Formal Deterministic Rules &amp; Addendum Dependency Graph</h3>
     <div class="code-pill">R1 [NL-03]: dt ∈ [T_close-36m, T_close] ∧ val ≥ V_min
-R2 [Bond]:  exp ≥ T_close+D_req ∧ amt ≥ B_min (&lt;50M)
+R2 [Bond]:  exp ≥ T_close+D ∧ val ≥ B_min (pledge &lt;50M)
 R3 [Price]: |P_webform - P_pdf| == 0 (same VAT/unit)
 R4 [Staff]: ¬overlap(A, B) · max 1 GO tender / SA
 Diff [v1.1]: AlignTree(v1.0,v1.1) -&gt; Delta(KT-11,NL-03)
@@ -1250,7 +1250,7 @@ Diff [v1.1]: AlignTree(v1.0,v1.1) -&gt; Delta(KT-11,NL-03)
   <text x="274" y="156.0" font-size="7.6" font-weight="700" fill="#b91c1c">Deterministic & 3-Agent Core</text>
 <text x="274" y="167.8" font-size="7.6" font-weight="400" fill="#334155">(Python 100% + SmartBot+ RAG)</text>
 <text x="274" y="179.6" font-size="7.6" font-weight="400" fill="#334155">• NL-03 36m+val · Webform↔PDF</text>
-<text x="274" y="191.4" font-size="7.6" font-weight="400" fill="#334155">• Bid bond (<50M) & JV format</text>
+<text x="274" y="191.4" font-size="7.6" font-weight="400" fill="#334155">• Bid bond (pledge <50M) & JV</text>
 <text x="274" y="203.2" font-size="7.6" font-weight="400" fill="#334155">• Addendum Diff & 2-GO Staff</text>
   <line x1="494" y1="182" x2="512" y2="182" stroke="#475569" stroke-width="1.5"/>
   <polygon points="508,178 514,182 508,186" fill="#475569"/>

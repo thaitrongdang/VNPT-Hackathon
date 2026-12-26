@@ -24,7 +24,7 @@ Trong **Tổng quan** của gói Đồng Nai, chọn **Thêm HĐ 09/2024**. Số
 
 ---
 
-## 1. Bộ Hồ sơ Nộp Cổng Vòng 1 (`submission_round1/` — Tổng 9,15 MB / 50 MB)
+## 1. Bộ Hồ sơ Nộp Cổng Vòng 1 (`submission_round1/` — Tổng 9,18 MB / 50 MB)
 
 > **Lưu ý nộp cổng:** Mục 2 (`Tài liệu dự thi`) chỉ tải lên **4 tệp số 1–4** (`.pdf`, `.pptx`, `.xlsx`). Tệp số 5 (`.md`) là kịch bản quay video 150 giây để dán link YouTube/Google Drive vào Mục 3 (`Video thuyết minh`).
 
