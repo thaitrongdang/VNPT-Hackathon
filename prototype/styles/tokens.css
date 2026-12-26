@@ -1,165 +1,73 @@
-/* ==========================================================================
-   AegisBid v8.0 — LaunchDarkly 2026 Design System
-   Grounded directly in live launchdarkly.com (Rebrand):
-   - Display & Metrics: Space Grotesk (Bold 700, tight -0.03em tracking)
-   - Interface & Vietnamese Copy: Be Vietnam Pro (crisp Swiss-grotesk clarity)
-   - Technical IDs ONLY: IBM Plex Mono
-   - Official Letter Sheet: Noto Serif
-   - Palette: Crisp White (#FFFFFF / #F6F7F5) + Jet Black (#111214) + Acid Lime (#D2FF37)
-   ========================================================================== */
+/* Inter Variable, OFL. Keep both Latin and Vietnamese glyphs available offline. */
+@font-face {
+  font-family: Inter;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../fonts/inter-latin-ext-wght-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: Inter;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../fonts/inter-latin-wght-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: Inter;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../fonts/inter-vietnamese-wght-normal.woff2') format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
 
 :root {
-  /* --- Light-First Editorial Workspace Surfaces --- */
-  --bg-app: #f5f6f3;           /* Subtle warm architectural off-white canvas */
-  --bg-surface: #ffffff;       /* Crisp pure white card & table surface */
-  --bg-surface-2: #f1f2ef;     /* Soft tonal hover / secondary fill */
-  --bg-input: #ffffff;         /* Clean white input with crisp border */
-  --bg-selected: #f2f7d8;      /* Subtle lime-tinted selection row */
-  --bg-paper: #ffffff;
-
-  /* --- Jet-Black Mission-Control Chrome & Contrast Consoles --- */
-  --ink-black: #111214;        /* LaunchDarkly Jet Black shell & primary ink */
-  --ink-surface: #191b1f;      /* Dark console card surface */
-  --ink-surface-2: #23262c;    /* Dark control hover */
-  --ink-border: #2c2f36;       /* Dark panel hairline */
-  --ink-muted: #9ca3af;        /* Secondary text on dark surfaces */
-
-  /* --- Crisp Architectural Hairlines on Light --- */
-  --border-subtle: #e4e6e9;
-  --border-default: #d2d5db;
-  --border-strong: #111214;    /* LaunchDarkly crisp ink outline on key controls */
-  --border-focus: #405bff;
-
-  /* --- High-Contrast Ink Text Hierarchy --- */
-  --text-bright: #111214;      /* Primary headings & key figures */
-  --text-primary: #181a1f;     /* Table titles & primary UI */
-  --text-secondary: #4a4e57;   /* Comfortable long-session Vietnamese copy */
-  --text-muted: #6b707b;       /* Column headers, metadata, captions */
-  --text-faint: #8e939e;       /* Placeholders & subtle dividers */
-
-  /* --- LaunchDarkly 2026 Electric Accents --- */
-  --ld-lime: #d2ff37;          /* Signature Electric Acid Lime CTA & active highlight */
-  --ld-lime-hover: #c3f51c;
-  --ld-lime-soft: #eefcc2;
-  --ld-violet: #6272ff;        /* AgentControl Cobalt-Violet badge */
-  --ld-coral: #ff6b4a;         /* CodeControl Coral badge */
-  --ld-cyan: #38bdf8;          /* eKYC / Telemetry Sky Cyan */
-  --accent-link: #364fc7;      /* Crisp accessible cobalt for clickable codes on white */
-
-  /* --- Semantic Status Tones (WCAG AA/AAA on White) --- */
-  --status-ok: #059669;
-  --status-ok-bg: #ecfdf5;
-  --status-warn: #d97706;
-  --status-warn-bg: #fffbeb;
-  --status-err: #dc2626;
-  --status-err-bg: #fef2f2;
-  --status-info: #405bff;
-  --status-info-bg: #eef2ff;
-
-  /* --- Typography System (LaunchDarkly Bold Tight Grotesk + Vietnamese Clarity) --- */
-  --font-display: "Space Grotesk", "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-sans: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
-  --font-serif: "Noto Serif", Georgia, "Times New Roman", serif;
-
-  --fs-2xs: 0.71875rem;   /* 11.5px - column headers & overlines */
-  --fs-xs: 0.75rem;       /* 12px   - metadata, captions */
-  --fs-sm: 0.8125rem;     /* 13px   - buttons, inputs, secondary prose */
-  --fs-base: 0.84375rem;  /* 13.5px - primary table text */
-  --fs-md: 0.96875rem;    /* 15.5px - bold LaunchDarkly panel titles */
-  --fs-lg: 1.5rem;        /* 24px   - bold tight-tracked page headline */
-  --fs-metric: 1.75rem;   /* 28px   - punchy Space Grotesk KPI figures */
-
-  /* --- Spacing Scale --- */
-  --s-1: 4px;
-  --s-2: 8px;
-  --s-3: 12px;
-  --s-4: 16px;
-  --s-5: 20px;
-  --s-6: 24px;
-  --s-8: 32px;
-
-  /* --- LaunchDarkly Crisp Geometric Radii --- */
-  --r-sm: 8px;
-  --r-md: 12px;
-  --r-lg: 16px;
-
-  --rail-width: 252px;
-  --topbar-height: 54px;
+  color-scheme: dark;
+  --bg: #0e0e0e;
+  --panel: #191919;
+  --line: #323236;
+  --muted: #adadb8;
+  --blue: #405bff;
+  --violet: #8595ff;
+  --paper: #fafafd;
+  --ink: #15161d;
+  --sub: #565966;
+  --hair: #dedfe7;
+  --mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  --nav-offset: 98px;
+  --space: clamp(20px, 2.3vw, 34px);
 }
 
-*, *::before, *::after {
-  box-sizing: border-box;
-}
-
-html, body {
+* { box-sizing: border-box; }
+html { scroll-padding-top: var(--nav-offset); }
+body {
   margin: 0;
-  padding: 0;
-  background: var(--bg-app);
-  color: var(--text-primary);
-  font-family: var(--font-sans);
-  font-size: var(--fs-base);
-  font-weight: 400;
-  line-height: 1.55;
+  font: 450 16px/1.5 Inter, 'Segoe UI', sans-serif;
+  letter-spacing: -.015em;
+  background: var(--bg);
+  color: #fff;
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
-  color-scheme: light;
 }
-
-h1, h2, h3, h4, p {
-  margin: 0;
-}
-
-button, input, select, textarea {
-  font-family: var(--font-sans);
-  font-size: inherit;
-}
-
-strong, b {
-  font-weight: 600;
-  color: var(--text-bright);
-}
-
-:focus-visible {
-  outline: 2px solid var(--border-focus);
-  outline-offset: 2px;
-}
-
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  border: 0;
-}
-
-.num {
-  font-variant-numeric: tabular-nums;
-  font-feature-settings: "tnum" 1;
-}
-
-.code-id,
-.mono {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  font-variant-numeric: tabular-nums;
-}
-
-.prose-measure {
-  max-width: 64ch;
-  line-height: 1.6;
-}
-
-.ui-icon {
-  width: 14px;
-  height: 14px;
-  flex-shrink: 0;
-  display: inline-block;
-  vertical-align: -2px;
+body:has(dialog[open]) { overflow: hidden; }
+button, input, select, textarea { font: inherit; letter-spacing: inherit; color: inherit; }
+button, select, summary { cursor: pointer; }
+button { background: none; padding: 0; border: 0; }
+button, a, summary { -webkit-tap-highlight-color: transparent; }
+button, a, input, select, summary { transition: color .17s, background-color .17s, border-color .17s, transform .17s; }
+button:disabled { cursor: default; opacity: .58; }
+svg { flex: none; vertical-align: middle; }
+h1,h2,h3,h4,p,dl,dd { margin: 0; }
+h1,h2,h3,h4 { text-wrap: balance; line-height: 1.2; letter-spacing: -.04em; }
+p { text-wrap: pretty; }
+strong, b { font-weight: 680; }
+[hidden] { display: none !important; }
+:focus-visible, label:has(select:focus-visible) { outline: 3px solid #899aff; outline-offset: 4px; }
+:focus:not(:focus-visible), main:focus { outline: 0; }
+.sr-only, .skip:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip:focus { position: fixed; inset: 8px auto auto 16px; z-index: 100; background: white; color: var(--ink); padding: 12px; }
+.num { font-variant-numeric: tabular-nums; }
+.code-id, .mono { font: 500 13px/1.4 var(--mono); letter-spacing: .005em; }
+.ui-icon { width: 18px; height: 18px; }
+.eyebrow { color: var(--violet); font: bold 12px/1.5 var(--mono); text-transform: uppercase; letter-spacing: .1em; margin-bottom: 9px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }

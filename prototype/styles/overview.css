@@ -1,0 +1,103 @@
+/* The tender summary and score share one open canvas. */
+main[data-screen=overview] { position: relative; isolation: isolate; }
+main[data-screen=overview] .context { margin: 0; position: relative; z-index: 1; width: max-content; max-width: 100%; }
+.hero { display: grid; grid-template-columns: 55% 45%; align-items: center; margin: 0 0 44px; }
+.hero-copy { padding-top: 21px; z-index: 1; }
+.hero h1 { font-size: clamp(48px,5.05vw,72px); line-height: 1.08; letter-spacing: -.057em; font-weight: 720; }
+.hero h1.long-title { font-size: clamp(38px,4.7vw,66px); }
+.hero h1 span { color: #8797ff; background: linear-gradient(172deg,#abb6ff -10%,#788bff 55%,#556aff 108%); background-clip: text; -webkit-text-fill-color: transparent; }
+.hero-meta, .hero-meta span, .hero-actions, .legal-line { display: flex; align-items: center; }
+.hero-meta { gap: 22px; margin: 22px 0 30px; flex-wrap: wrap; color: #dadbe4; font-size: 16px; }
+.hero-meta span { gap: 10px; }
+.hero-meta svg { color: #aeaebc; }
+.hero-meta span + span { border-left: 1px solid #40404a; padding-left: 22px; }
+.hero-actions { gap: 12px; }
+.hero-actions .btn { min-height: 50px; padding: 13px 23px; gap: 12px; font-size: 16px; }
+.hero-actions .btn-primary { box-shadow: 0 0 30px #405bff27; }
+.hero-art { display: grid; place-items: center; position: relative; pointer-events: none; margin-top: -40px; }
+.hero-art::before, .hero-art::after { content: ''; position: absolute; z-index: -1; inset: -9% max(-7%, -3.6vw) -10% -36%; }
+.hero-art::before { background: radial-gradient(ellipse at 61% 52%, #4358ff42, #435bff12 42%, transparent 69%); }
+.hero-art::after {
+  background: url(../mesh.svg) center / 100% 100% no-repeat;
+  mask-image: radial-gradient(ellipse at 56% 50%, transparent 10%, #0008 31%, #000 41%, transparent 72%);
+}
+.dial { position: relative; width: clamp(310px,26vw,385px); text-align: center; }
+.dial > svg { width: 100%; }
+.ticks { color: #7589ff; filter: drop-shadow(0 0 5px #4a62ff88); }
+.dial-value, .dial-label { position: absolute; left: 50%; transform: translateX(-50%); white-space: nowrap; }
+.dial-value { top: 31%; display: grid; gap: 3px; color: #d0d5fb; font-size: 16px; font-weight: 550; }
+.dial-value b { font-size: clamp(76px,6.8vw,102px); color: white; line-height: 1.1; letter-spacing: -.075em; font-weight: 690; }
+.dial-value small { font-size: 21px; font-weight: 520; color: #a5acce; letter-spacing: -.04em; margin-left: 7px; }
+.dial-label { bottom: 18%; background: #687aff1c; border: 1px solid #8294ff61; color: #c3ccff; font-size: 14px; font-weight: 610; display: flex; align-items: center; gap: 7px; padding: 6px 13px; border-radius: 24px; }
+.worklist h2 { display: flex; align-items:center; gap: 12px; }
+.worklist .kpi-card { display: inline-grid; place-items: center; border-radius: 50%; background: #e5e9ff; color: #364ad1; width: 30px; height: 30px; font-size: 16px; }
+.worklist .code-id { margin-left: 11px; font-size: 12px; color: #686b7a; }
+.worklist .action-row .btn { gap: 8px; }
+.filter-group { display: flex; border-radius: 32px; padding: 4px; background: #eaeaf0; }
+.filter-group button { font-size: 14px; font-weight: 590; padding: 7px 16px; border-radius: 24px; color: #595c69; }
+.filter-group button:hover { color: black; }
+.filter-group [aria-pressed=true] { background: #fff; color: var(--ink); box-shadow: 0 1px 4px #0001; }
+.legal-line { margin-top: 26px; gap: 13px; color: #bfc1cf; font-size: 15px; }
+.legal-line b { color: white; }
+.legal-line .btn { margin-left: auto; }
+.more-info { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: start; margin-top: 26px; }
+.more-info details { background: #1a1a1c; padding: 0 24px; border: 1px solid var(--line); border-radius: 20px; }
+.more-info summary { display:flex; align-items:center; gap: 10px; padding-block: 21px; font-weight: 620; }
+.more-info summary svg { color: var(--violet); }
+.more-info dl, .more-info .btn { margin-bottom: 22px; }
+.more-info dl > div, .capability { display: grid; grid-template-columns: 30% 1fr; gap: 10px; border-top: 1px solid #343438; padding: 13px 0; font-size: 14px; }
+.capability { grid-template-columns: 35% 1fr 36px; align-items: center; }
+.capability b { text-align: right; }
+.more-info dt { color: #adaeb8; }
+.brief p { margin-bottom: 15px; }
+.brief small { color: var(--muted); }
+.voice { display: flex; align-items: center; gap: 12px; margin: 20px 0 9px; flex-wrap: wrap; }
+.voice progress { flex: 1; accent-color: var(--violet); min-width: 64px; }
+@media(max-width: 1000px) {
+  .hero-art { margin: -15px 0 0; }
+  .hero-meta { gap: 12px; font-size: 14px; }
+  .hero-meta span + span { padding-left: 12px; }
+  .hero h1 { font-size: 5.5vw; }
+}
+@media(max-width: 800px) {
+  .hero { grid-template-columns: 1fr 35%; margin: 0 0 32px; }
+  .dial { width: 100%; }
+  .hero h1.long-title { font-size: 5.4vw; }
+  .dial-value { font-size: 13px; }
+  .dial-value b { font-size: 8vw; }
+  .dial-value small { font-size: 14px; }
+  .dial-label { font-size: 12px; padding: 4px 9px; bottom: 15%; }
+  .hero-actions .btn { font-size: 14px; min-height: 46px; padding-inline: 16px; gap: 8px; }
+}
+@media(max-width: 650px) {
+  .hero { position: relative; display: block; }
+  .hero h1 { font-size: clamp(25px,7.6vw,48px); line-height: 1.16; }
+  .hero-art { position:absolute; top: 15px; right: -4px; width: 30%; margin: 0; }
+  .hero h1 { width: 70%; }
+  .hero h1.long-title { font-size: 6.7vw; line-height: 1.32; }
+  .hero-art::before, .hero-art::after { inset: -14% 0 -10% -20%; }
+  .dial-value { font-size: clamp(9px,2.6vw,13px); gap: 2px; top: 29%; }
+  .dial-value b { font-size: 8.5vw; }
+  .dial-value small { font-size: 11px; margin-left: 2px; }
+  .dial-label { bottom: 0; font-size: clamp(11px,2.8vw,14px); gap: 3px; border: 0; background: none; padding: 0; }
+  .dial-label svg { display: none; }
+  .hero-meta { margin: 12vw 0 21px; gap: 10px; font-size: 13px; }
+  .hero-meta span { gap: 6px; }
+  .hero-meta span + span { padding-left: 10px; }
+  .hero-meta svg { width: 16px; }
+  .hero-actions .btn { flex: 1 0 auto; padding-inline: 11px; }
+  .more-info { grid-template-columns: 1fr; gap: 12px; }
+  .legal-line { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: start; }
+  .legal-line > span { flex: 1; }
+  .legal-line .btn { grid-column: 2; justify-self: start; margin-left: 0; }
+  .worklist .block-head { gap: 12px; }
+  .filter-group button { padding: 6px 11px; font-size: 13px; }
+  .worklist .code-id { display: inline-block; margin-left: 8px; }
+}
+@media(max-width: 380px) {
+  .hero-meta { gap: 7px; font-size: 12px; }
+  .hero-actions { gap: 6px; }
+  .hero-actions .btn { font-size: 13px; padding-inline: 8px; }
+  .hero-meta span + span { padding-left: 7px; }
+  .dial-label { font-size: 10px; }
+}
