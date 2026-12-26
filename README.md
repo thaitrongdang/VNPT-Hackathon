@@ -1,4 +1,4 @@
-# AegisBid OS v3.1 — VNPT AI Hackathon 2026 (Track 1 · Topic 06)
+# AegisBid OS v4.0 — VNPT AI Hackathon 2026 (Track 1 · Topic 06)
 
 ## Xem thử giao diện
 
@@ -24,14 +24,14 @@ Trong **Tổng quan** của gói Đồng Nai, chọn **Thêm HĐ 09/2024**. Số
 
 ---
 
-## 1. Bộ Hồ sơ Nộp Cổng Vòng 1 (`submission_round1/` — Tổng ~6,1 MB / 50 MB)
+## 1. Bộ Hồ sơ Nộp Cổng Vòng 1 (`submission_round1/` — Tổng 7,14 MB / 50 MB)
 
 > **Lưu ý nộp cổng:** Mục 2 (`Tài liệu dự thi`) chỉ tải lên **4 tệp số 1–4** (`.pdf`, `.pptx`, `.xlsx`). Tệp số 5 (`.md`) là kịch bản quay video 150 giây để dán link YouTube/Google Drive vào Mục 3 (`Video thuyết minh`).
 
-| STT | File | Nội dung chính (v3.1 Final Lock) |
+| STT | File | Nội dung chính (Proposal v4.0 · Prototype v3.1 Focus UX) |
 | :---: | :--- | :--- |
-| **1** | [`submission_round1/01_AegisBid_OS_Proposal_VN.pdf`](submission_round1/01_AegisBid_OS_Proposal_VN.pdf) | Bản Proposal Tiếng Việt (**11 trang A4**, không trang thừa), map 1–1 đủ **6 nhóm / 17 tiêu chí con**, cập nhật khung pháp lý **TT 79/2025/TT-BTC** & **Luật 91/2025 · NĐ 356/2025**, bổ sung **Điều phối 2 gói GO dùng 2 KTS độc lập**, **Theo dõi tác động Phụ lục sửa đổi E-HSMT (v1.0→v1.1)**, giao thức **kiểm thử đổi chéo 10 hồ sơ ẩn danh**, nhúng 4 ảnh Prototype v3.1 & sơ đồ kiến trúc 5 tầng. |
-| **2** | [`submission_round1/02_AegisBid_OS_Proposal_EN.pdf`](submission_round1/02_AegisBid_OS_Proposal_EN.pdf) | Bản English Proposal đầy đủ (**11 trang A4**), đồng bộ 100% cấu trúc, pháp lý & số liệu với bản VN (đáp ứng yêu cầu song ngữ bắt buộc). |
+| **1** | [`submission_round1/01_AegisBid_OS_Proposal_VN.pdf`](submission_round1/01_AegisBid_OS_Proposal_VN.pdf) | Bản Proposal Tiếng Việt **v4.0** (**14 trang A4** cân đối, không trang thừa), map 1–1 đủ **6 nhóm / 17 tiêu chí con**; bổ sung **Time-Motion `52h → 20,8h`**, phễu SAM `18%`, **Biểu đồ SVG 2.496h (0% tính trùng)**, **Pipeline AI lai 5 chặng**, đặc tả **3-Agent JSON**, **Citation Lock 3 bước**, **4 quy tắc Deterministic**, **6 Failure Modes**, **Luồng Focus UX 6 màn hình + đủ 7 ảnh chụp Prototype mới**, **Kiến trúc 5 tầng có Async Queue + Bảng ánh xạ Chủ quyền Kép VNPT Cloud ↔ AWS Private VPC (G-AsiaPacific)**, Sprint 4 ngày P0/P1 & danh mục **0-AGPL OSS**. |
+| **2** | [`submission_round1/02_AegisBid_OS_Proposal_EN.pdf`](submission_round1/02_AegisBid_OS_Proposal_EN.pdf) | Bản English Proposal **v4.0** đầy đủ (**14 trang A4**), đối chiếu 1–1 toàn bộ sơ đồ SVG, 7 ảnh chụp Focus UX, pháp lý **TT 79/2025 & NĐ 356/2025** và số liệu với bản VN (đáp ứng yêu cầu song ngữ bắt buộc). |
 | **3** | [`submission_round1/03_AegisBid_OS_Executive_Deck.pptx`](submission_round1/03_AegisBid_OS_Executive_Deck.pptx) | Executive Pitch Deck **12 slide (16:9)**, thống nhất 100% số liệu (`48 → 72–96 hồ sơ/năm`, giảm `50–60% giờ công/gói`, tỷ lệ lợi ích ròng/phí dự phóng `10,6x–18,8x`, hoàn vốn quy đổi `0,6–1,0 tháng`, giảm rủi ro `17,1 → 2,9 / -83,3%`, gắn rõ nhãn `Prototype · Dữ liệu mô phỏng`). |
 | **4** | [`submission_round1/04_AegisBid_OS_Market_ROI_Eval_Model.xlsx`](submission_round1/04_AegisBid_OS_Market_ROI_Eval_Model.xlsx) | Excel **5 sheet công thức động, liên kết chéo Sheet 1 → Sheet 2, 0% tính trùng giờ công**: `1_TAM_SAM_SOM` (TAM 5.288,6 tỷ · SAM 1.027,4 tỷ · SOM Y3 56,51 tỷ), `2_Customer_ROI_Unit_Econ` (đối chiếu trần `2.496h/năm`, Net Benefit-to-Fee `10,6x–18,8x`, kiểm tra chặt chỉ tính lợi nhuận mới `6,7x–15,6x`, độ nhạy biên gộp 6/8/10 gói: `81,06% / 74,75% / 68,43%`), `3_Competitive_Matrix_30pct` (kiểm chứng 9 tính năng lõi `72,2%–88,9%`), `4_AI_Eval_Metrics_KPI` (giao thức 10 hồ sơ đối chứng) và `5_Risk_Compliance_Register` (`17,1 → 2,9`). |
 | **5** | [`submission_round1/05_Video_Demo_Script_Storyboard.md`](submission_round1/05_Video_Demo_Script_Storyboard.md) | Kịch bản quay Video demo chuẩn **5 nhịp / 150 giây** (Voiceover VN + Phụ đề EN, khớp 100% tên nhân sự, mã gói `IB2500487712-00` 31,5 tỷ và số liệu trên màn hình) & phụ lục Q&A. |
